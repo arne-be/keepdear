@@ -10,3 +10,4 @@ Ideas we want to keep but **won't act on now**. Add new ones at the bottom.
 | **More editing** (crop, captions) | — | For now, date editing is the only edit allowed. |
 | **Sharing** (albums or photos with others) | — | Out of scope for now. |
 | **Shared libraries** (several people on the same photos) | Couples and families. | Explicitly not needed now. Each account has its own library. |
+| **More log-in methods** (magic link, Sign in with Apple) | Less friction, no password to remember. | v1 uses email + password only. |

@@ -1,6 +1,6 @@
 # Keepdear — User Journeys
 
-_Status: draft v2 (2026-12-05). The open questions are marked ❓._
+_Status: draft v3 (2026-12-05). The open questions are marked ❓._
 
 The 🌐 web app comes first. The 📱 iPhone app follows.
 Storage (Backblaze and AWS) is set up by us in the background. Users never see storage keys.
@@ -25,7 +25,7 @@ Storage (Backblaze and AWS) is set up by us in the background. Users never see s
 ## 0. Sign up and log in 🌐 📱
 - Each user has their **own account and their own library**. There are no shared libraries and no multiple people on the same photos.
 - For now, the only user is me, but sign-up and log-in exist from day one.
-- ❓ Log-in method: email + password, a magic link, or "Sign in with Apple"?
+- **Log-in: email + password** (decided). Other methods are a [future feature](future-features.md).
 
 ## 1. First setup: bring your photos home 🌐
 1. Welcome: "All your favorite moments, in one place you own."
@@ -67,7 +67,7 @@ On every opening, Keepdear suggests one thing. You can always **ignore it** and 
 | No new photos, and at least **X hours** since the last opening | → **Rediscovery** (journey 4): "Now look back at December 2011" |
 | Otherwise | → Straight to the home screen (favorites) |
 
-- ❓ What should X be? (e.g. 12 h? 24 h?)
+- ❓ What should X be? Kept open on purpose, to be tuned in prototyping.
 
 ## 3. The swipe ritual: "since last time" 📱 (🌐 too)
 1. The suggestion: "47 new photos since 12 November". **Start** or **Later**.
@@ -110,10 +110,8 @@ A separate view next to Favorites and Map (in the side menu or tab bar).
    - from a photo's full-screen view ("Add to album"), or
    - by selecting several photos in a grid.
 4. **Inside an album:** photos sorted by date, with the option to remove a photo from the album (the photo itself stays in your library).
-5. Album photos are kept **in full size on fast storage**, just like favorites. Adding a photo that is only in the archive triggers the 12–48 h restore (→ journey 9).
-
-- ❓ Rename and delete albums: in for v1? (Proposal: yes, both are tiny.)
-- ❓ Is a photo in an album automatically a favorite, or are the two independent? (Proposal: independent.)
+5. Album photos are kept **in full size on fast storage**, just like favorites. But being in an album does **not** make a photo a favorite. The two are independent. Adding a photo that is only in the archive triggers the 12–48 h restore (→ journey 9).
+6. **Rename or delete an album.** Deleting an album never deletes its photos.
 
 ## 8. Fixing a date 🌐 📱
 - The **only editing feature** for now. Everything else (cropping, filters, captions) is out.
