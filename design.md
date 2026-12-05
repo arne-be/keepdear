@@ -65,10 +65,16 @@ The other pairs:
 - slate on ceiling white: 5.2:1
 - body text: about 16.8:1 in both modes
 
-- **C1 · Vermilion:** brighter and more energetic, the closest match to the tiles.
-- **C2 · Brick:** deeper and calmer, closer to the original Bordeaux idea.
+**Decided (2026-12-05):** palette C with **C1 · Vermilion**. It replaces the original Bordeaux idea.
 
-❓ **Bordeaux.** The first brain dump mentioned Bordeaux as the accent. The photos point to vermilion or orange-red instead. Does the vermilion replace Bordeaux, or should Bordeaux stay as the deep accent?
+### Color roles ❓
+Red as the *primary* color (every button) felt odd. Vermilion becomes the **accent**: the favorite heart, swipe-right and favorite counts. Three options for the primary color (buttons, main actions):
+
+| Option | Primary (buttons) | Vermilion | Other highlight | Feel |
+|---|---|---|---|---|
+| **R1 · Black primary** | Tile black `#131415` (light) / ceiling white `#F5F4F1` (dark) | favorites | orange + yellow for progress | cleanest, most editorial, photos stand out most |
+| **R2 · Orange primary** | Gerbera orange `#EE8A1A` with black text (7.3:1) | favorites | yellow for progress | warmest, friendliest |
+| **R3 · Yellow primary** | Sun yellow `#F2BC1B` with black text (10.5:1) | favorites | orange for progress | most playful, most "Berlin U-Bahn" |
 
 ## Logo
 - Idea: a **hand-drawn bouquet of flowers**. Gerberas would tie it to the inspiration photo.
