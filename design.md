@@ -247,6 +247,8 @@ More ideas (not drawn yet):
 - Try it: [design/nav-icons-options.html](design/nav-icons-options.html) (drag the phone).
 
 ## Swipe ritual screen ❓ (in progress)
+**First question: how many photos at once?** Six working prototypes in [design/swipe-prototypes.html](design/swipe-prototypes.html): one at a time, blocks of 6, smart groups + Next, smart groups as a vertical scroll (TikTok-like), scroll and tap (a feed where scrolling past means pass), and big photo + filmstrip. "Smart groups" are photos taken within a few minutes of each other (one moment). The goal: see each photo properly and decide easily, without endless swiping.
+
 Options in [design/swipe-options.html](design/swipe-options.html): the layout (full photo / print on the table / calm card), the buttons (round icons / words / just swiping), how a swipe looks while dragging (stamp / blooming flower / quiet tilt), and the finish screen (collage / prints on the table / bouquet).
 
 ## Still to define (later)
