@@ -76,7 +76,18 @@ Contrast checks (WCAG minimum for normal text is 4.5:1):
 | Bloom | C4 | G4 | each flower is one round wash with a darker rim. Abstract and very simple. |
 | Tilted | C5 | G5 | flowers seen at an angle. More natural, like a real bouquet. |
 
-❓ Which variant(s) to take forward?
+Feedback: **Loose** (few petals, simple) and **Fine** (thin petals, not crowded) are liked, but Loose was too blurry. Round 3 combines fewer or thinner petals with sharp edges and bold color:
+
+| Version | Paper cone | One gerbera | What it is |
+|---|---|---|---|
+| A · Loose, sharp | C-A | G-A | 7 broad petals, crisp edges |
+| B · Loose, saturated | C-B | G-B | 7 broad petals, strong pigment, darker edges |
+| C · Sparse fine | C-C | G-C | 12 thin petals in one layer, golden ring around the center |
+| D · Fine, saturated | C-D | G-D | 18 thin petals, strong color, fine dark edges |
+| E · Layered | C-E | G-E | pale wash of 6 broad petals with 12 thin saturated ones on top |
+| F · Starburst | C-F | G-F | 9 long, thin petals, the most open |
+
+❓ Which version(s) to take forward?
 
 The wordmark is lowercase **keepdear** next to the flowers. The typeface will be chosen together with typography.
 
