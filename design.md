@@ -178,7 +178,7 @@ More ideas (not drawn yet):
 | Role | Font | Examples |
 |---|---|---|
 | **Voice:** wordmark, titles, dates as headings | **Georgia** Regular | "keepdear", "December 2011", "Your last 3 weeks" |
-| **Worker:** everything functional | **Nunito** Regular / SemiBold | buttons, counts, labels, body text, tab bar, settings |
+| **Worker:** everything functional | **Nunito** Regular / SemiBold | buttons, counts, labels, body text, menu, settings |
 
 - Georgia's oldstyle numbers ("2011" at lowercase height) are part of the look. Keep them.
 - Nunito's rounded ends make the small text soft and cozy, which fits the watercolor flower.
@@ -226,7 +226,7 @@ More ideas (not drawn yet):
   - opening the app: "47 new photos since 12 November. Take a few minutes to keep the best ones."
   - after swiping: "Your last 3 weeks. 9 favorites kept."
   - nothing new: "Nothing new since last time. Take a look back at December 2011."
-- ❓ **Language:** English only, or English + German? (Write all texts so German can be added later.)
+- **Language: English only** (decided 2026-12-05). All texts live in one file, so German can be added later.
 
 ## Motion ✅ (decided 2026-12-05)
 **Almost none.** The app is static and instant. The simplest option.
@@ -234,5 +234,10 @@ More ideas (not drawn yet):
 - The swipe movement itself stays, because it's the core interaction.
 - With "reduce motion" on, the loader shows a static flower.
 
+## Navigation ✅ (decided 2026-12-05)
+**Timeline first.** The timeline is the app. Everything else (look back, map, albums, import, settings) sits in a **side menu you can hide**. There's no tab bar. How the menu opens and looks is still open: see [design/nav-icons-options.html](design/nav-icons-options.html).
+
 ## Still to define (later)
-Swipe interaction feel (in prototyping), the full icon set (the tab bar icons and the flower glyph exist).
+- **Map style:** explicitly postponed (2026-12-05).
+- **Icon style:** options in [design/nav-icons-options.html](design/nav-icons-options.html). The flower glyph exists.
+- **Swipe interaction feel:** in prototyping.

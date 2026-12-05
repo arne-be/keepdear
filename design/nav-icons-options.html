@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keepdear — side menu and icon options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap">
+<style>
+  :root { --bg:#F5F4F1; --panel:#FFFFFF; --ink:#131415; --sub:#61676A; --pri:#EE8A1A; --line:#E2E0DC; --tint:rgba(238,138,26,.18); --page:#FFFFFF; --acc:#C8401E; }
+  body.dark { --bg:#131415; --panel:#1E2022; --ink:#F5F4F1; --sub:#A3A8AA; --line:#2A2C2E; --tint:rgba(238,138,26,.22); --page:#0B0C0D; --acc:#E5603A; }
+  body { margin:0; padding:28px; background:var(--page); color:var(--ink); font-family:'Nunito',sans-serif; }
+  h1 { font:400 30px Georgia,serif; margin:0 0 6px; }
+  h2 { font:400 23px Georgia,serif; margin:34px 0 4px; }
+  .intro { color:var(--sub); font-size:14px; margin:0 0 14px; max-width:760px; line-height:1.5; }
+  .toggle { border:1px solid var(--sub); background:none; color:var(--ink); font:600 13px 'Nunito',sans-serif; padding:6px 14px; border-radius:999px; cursor:pointer; }
+  .row { display:flex; flex-wrap:wrap; gap:22px; }
+  .card { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card h3 { font:600 15px 'Nunito',sans-serif; margin:12px 0 2px; }
+  .card p { font-size:13px; color:var(--sub); margin:0; max-width:440px; line-height:1.45; }
+  .pair { display:flex; gap:14px; }
+  .lbl { font-size:11px; color:var(--sub); text-align:center; margin-top:5px; }
+
+  .phone { width:200px; height:410px; border-radius:28px; border:6px solid #2a2c2e; overflow:hidden; background:var(--bg); position:relative; }
+  .scr { position:absolute; inset:0; padding:26px 12px 0; background:var(--bg); transition:none; }
+  .top { display:flex; align-items:center; gap:8px; height:26px; color:var(--ink); }
+  .brand { display:inline-flex; align-items:center; gap:5px; font:400 17px Georgia,serif; color:var(--ink); }
+  .inv { background:var(--panel); border-radius:10px; padding:9px 10px; margin:8px 0 12px; font-size:10.5px; line-height:1.4; }
+  .inv b { display:inline-block; margin-top:6px; background:var(--pri); color:#131415; font-weight:600; padding:3px 10px; border-radius:999px; }
+  .mt { font:400 17px Georgia,serif; margin:0; }
+  .ms { font-size:10px; color:var(--sub); margin:2px 0 6px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+  .grid i { aspect-ratio:1; border-radius:4px; display:block; }
+
+  .dim { position:absolute; inset:0; background:rgba(0,0,0,.38); }
+  .drawer { position:absolute; top:0; bottom:0; left:0; width:150px; background:var(--panel); padding:28px 10px 0; box-shadow:4px 0 18px rgba(0,0,0,.15); }
+  .drawer .brand, .under .brand { margin:0 0 14px 6px; display:flex; }
+  .item { display:flex; align-items:center; gap:9px; font-size:12.5px; padding:7px 8px; border-radius:999px; color:var(--ink); }
+  .item.on { background:var(--tint); font-weight:600; }
+  .sep { height:1px; background:var(--line); margin:8px 6px; }
+  .under { position:absolute; inset:0; background:var(--bg); padding:28px 10px 0; }
+  .pushed { position:absolute; top:40px; bottom:40px; left:128px; width:188px; border-radius:18px; overflow:hidden; box-shadow:-6px 0 22px rgba(0,0,0,.18); }
+  .pushed .scr { padding-top:16px; }
+  .rail { position:absolute; top:0; bottom:0; left:0; width:44px; background:var(--panel); border-right:1px solid var(--line); padding:30px 0 0; display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--ink); }
+  .rail .r { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; }
+  .rail .r.on { background:var(--tint); }
+  .rail.wide { width:140px; align-items:stretch; padding:30px 8px 0; }
+
+  .strip { display:flex; gap:14px; align-items:center; margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--panel); color:var(--ink); }
+  .strip.inv2 { background:var(--ink); color:var(--bg); }
+  .ic { display:block; flex:none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<h1>Side menu &amp; icons</h1>
+<p class="intro">The timeline is the app. Everything else lives in a side menu you can hide. Pick how the menu opens (1) and which icon style it uses (2). They combine freely.</p>
+<button class="toggle" onclick="document.body.classList.toggle('dark');render()">Light / dark</button>
+
+<h2>1 · How the menu opens</h2>
+<p class="intro">All three use the rounded outline icons, so you only compare the movement and layout.</p>
+<div class="row" id="menus"></div>
+
+<h2>2 · Icon style</h2>
+<p class="intro">Each one is shown in the slide-over menu, then large, and at real size (24 px) on light and dark. Active item: a soft orange pill, because orange is for doing (red stays for favorites).</p>
+<div class="row" id="icons"></div>
+
+<script>
+// Icons on a 24 px grid. `tone` is the shape that gets the soft orange fill in the duotone style.
+const ICONS = {
+  menu:     { s: '<path d="M4 7h16M4 12h16M4 17h10"/>' },
+  timeline: { s: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>', tone: '<rect x="4" y="5" width="16" height="15" rx="3"/>' },
+  lookback: { s: '<path d="M9 3.5h8a3 3 0 0 1 3 3v10"/><rect x="4" y="7" width="12" height="14" rx="2.5"/>', tone: '<rect x="4" y="7" width="12" height="14" rx="2.5"/>' },
+  map:      { s: '<path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>', tone: '<path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/>' },
+  albums:   { s: '<path d="M6 4h11a2 2 0 0 1 2 2v14H7.5A2.5 2.5 0 0 1 5 17.5V5a1 1 0 0 1 1-1z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H19"/>', tone: '<path d="M6 4h11a2 2 0 0 1 2 2v9H7.5A2.5 2.5 0 0 0 5 17.5V5a1 1 0 0 1 1-1z"/>' },
+  import:   { s: '<path d="M12 4v10M8 10.5l4 4 4-4M4.5 15v2.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V15"/>', tone: '<path d="M4.5 15v2.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V15z"/>' },
+  settings: { s: '<path d="M4 7h16M4 12h16M4 17h16"/><circle class="k" cx="9" cy="7" r="2"/><circle class="k" cx="15" cy="12" r="2"/><circle class="k" cx="8" cy="17" r="2"/>' },
+};
+const STYLES = {
+  outline: { name: 'Rounded outline', note: 'Soft, round line ends that match Nunito and the outline flower. Calm and friendly.',
+             g: 'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"' },
+  thin:    { name: 'Thin & sharp', note: 'Lighter lines with square ends, close to the iPhone system look. Neutral, lets the photos lead.',
+             g: 'stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"' },
+  hand:    { name: 'Hand-drawn', note: 'The same shapes with a slight wobble, like ink on paper. Closest to the watercolor logo.',
+             g: 'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble)"' },
+  duo:     { name: 'Duotone', note: 'Rounded outline with a soft orange wash inside, like the watercolor petals. Most colorful.',
+             g: 'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"', tone: true },
+};
+function icon(name, style = 'outline', size = 18) {
+  const st = STYLES[style], ic = ICONS[name];
+  const tone = st.tone && ic.tone ? `<g fill="#EE8A1A" fill-opacity=".38" stroke="none">${ic.tone}</g>` : '';
+  const s = ic.s.replaceAll('class="k"', `fill="${st.tone ? '#F3B56E' : 'var(--knob,var(--panel))'}"`);
+  return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24">${tone}<g fill="none" stroke="currentColor" ${st.g}>${s}</g></svg>`;
+}
+const MENU = [['timeline', 'Timeline'], ['lookback', 'Look back'], ['map', 'Map'], ['albums', 'Albums'], 'sep', ['import', 'Import'], ['settings', 'Settings']];
+// below 24 px the logo rules say: flat glyph instead of watercolor, plus the Georgia wordmark
+const GLYPH = `<svg width="18" height="18" viewBox="0 0 24 24">${[0,1,2,3,4,5,6,7].map(i => `<ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(${i * 45} 12 12)" fill="#EE8A1A"/>`).join('')}<circle cx="12" cy="12" r="3.2" fill="var(--acc)"/></svg>`;
+const brand = () => `<span class="brand">${GLYPH}keepdear</span>`;
+const TILE = ['#C6B2A6', '#DEC5AA', '#E3D4B8', '#D6C8B4', '#CEC2D0', '#DEB992', '#A2AFB6', '#ABB5A0', '#C4C0B2', '#D8BFA8', '#B7C1C4', '#E0CFA8', '#C9B6B0', '#BFC7B3', '#D9CBB9'];
+const TILE_DARK = ['#5E534D', '#6B5D4E', '#6E6553', '#655D52', '#5F5864', '#6E5841', '#4A5257', '#4F5649', '#5C5A52', '#665A4E', '#535A5C', '#6B6249', '#5D534F', '#555B4F', '#665D53'];
+const items = (style, rail) => MENU.map(m => m === 'sep' ? '<div class="sep"></div>'
+  : `<div class="item${m[0] === 'timeline' ? ' on' : ''}">${icon(m[0], style)}${rail ? '' : m[1]}</div>`).join('');
+
+function timeline(style = 'outline', bar = true) {
+  const t = document.body.classList.contains('dark') ? TILE_DARK : TILE;
+  return `<div class="scr">
+    ${bar ? `<div class="top">${icon('menu', style, 20)}${brand()}</div>` : ''}
+    <div class="inv">47 new photos since 12 November. Take a few minutes to keep the best ones.<br><b>Start</b></div>
+    <p class="mt">December 2011</p><p class="ms">214 photos · Berlin</p>
+    <div class="grid">${t.map(c => `<i style="background:${c}"></i>`).join('')}</div></div>`;
+}
+const drawer = (style) => `<div class="drawer">${brand()}${items(style)}</div>`;
+const phone = (inner, label) => `<div><div class="phone">${inner}</div><div class="lbl">${label}</div></div>`;
+
+function render() {
+  const M = [
+    ['A · Slide over', 'Tap the menu icon (or swipe from the left edge). The menu slides over the timeline, which dims behind it. The most common pattern.',
+      phone(timeline(), 'closed'), phone(timeline() + '<div class="dim"></div>' + drawer('outline'), 'open')],
+    ['B · Push aside', 'The timeline slides to the right and shrinks a little, revealing the menu underneath, like moving a photo aside on a table.',
+      phone(timeline(), 'closed'), phone(`<div class="under">${brand()}${items('outline')}</div><div class="pushed">${timeline('outline', false)}</div>`, 'open')],
+    ['C · Icon rail', 'A thin strip of icons stays on the left and widens to show labels. Scrolling the timeline hides it completely.',
+      phone(timeline('outline', false).replace('class="scr"', 'class="scr" style="left:44px;padding-left:8px"') + `<div class="rail">${MENU.filter(m => m !== 'sep').map(m => `<div class="r${m[0] === 'timeline' ? ' on' : ''}">${icon(m[0])}</div>`).join('')}</div>`, 'rail'),
+      phone(timeline('outline', false).replace('class="scr"', 'class="scr" style="left:44px;padding-left:8px"') + '<div class="dim"></div>' + `<div class="rail wide">${items('outline')}</div>`, 'widened')],
+  ];
+  document.getElementById('menus').innerHTML = M.map(([t, p, a, b]) => `<div class="card"><div class="pair">${a}${b}</div><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+  const names = Object.keys(ICONS).filter(n => n !== 'menu');
+  document.getElementById('icons').innerHTML = Object.entries(STYLES).map(([k, st], i) => `<div class="card">
+      ${phone(timeline(k) + '<div class="dim"></div>' + drawer(k), 'menu open')}
+      <div class="strip" style="gap:8px">${['timeline', 'lookback', 'map', 'albums'].map(n => icon(n, k, 44)).join('')}</div>
+      <div class="strip">${['menu', ...names].map(n => icon(n, k, 24)).join('')}</div>
+      <div class="strip inv2" style="--knob:var(--ink)">${['menu', ...names].map(n => icon(n, k, 24)).join('')}</div>
+      <h3>${i + 1} · ${st.name}</h3><p style="max-width:220px">${st.note}</p></div>`).join('');
+}
+render();
+</script>
+</body>
+</html>
