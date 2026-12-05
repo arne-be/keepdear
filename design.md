@@ -38,23 +38,35 @@ Sunny and optimistic. ⚠️ Orange and yellow need **dark text** on top (white 
 
 Bold, graphic and confident. White text on vermilion passes (5.0:1).
 
-### C · Combined: warm but clean
+### C · Combined: warm but clean (favorite so far)
+The neutrals come from the stairwell: ceiling white, slate and tile black. Orange and yellow are used sparingly as warm highlights, e.g. progress and the rediscovery suggestion. Two versions of the lead red are being tried:
+
 | Role | Name | Light mode | Dark mode |
 |---|---|---|---|
-| Primary (buttons, favorite heart) | Keepdear red | `#B83A1B` | `#E5603A` |
+| Primary (buttons, favorite heart) | **C1: Tile vermilion** | `#C8401E` | `#E5603A` (lifted) |
+| | **C2: Brick shadow** | `#9A2F16` | `#D4705A` (lifted to terracotta) |
 | Warm highlight | Gerbera orange | `#EE8A1A` | `#EE8A1A` |
 | Sunny highlight | Sun yellow | `#F2BC1B` | `#F2BC1B` |
-| Background | Warm white / warm black | `#F8F4EE` | `#141312` |
-| Secondary text, borders | Slate | `#61676A` | `#9C9590` |
-| Text | Ink | `#161515` | `#F3EEE8` |
+| Background | Ceiling white / tile black | `#F5F4F1` | `#131415` |
+| Secondary text, borders | Slate | `#61676A` | `#A3A8AA` |
+| Text | Tile black / ceiling white | `#131415` | `#F5F4F1` |
 
-Red leads, orange and yellow are used sparingly as warm highlights (e.g. progress, the rediscovery suggestion), and the neutrals keep it clean.
+Contrast checks (WCAG minimum for normal text is 4.5:1):
 
-Contrast checks:
-- white on red: 5.7:1
-- dark red on warm black: 5.4:1
-- slate on warm white: 5.2:1
-- body text: about 16:1 in both modes
+| Pair | C1 · Vermilion | C2 · Brick |
+|---|---|---|
+| White on the red | 5.0:1 | 7.5:1 |
+| The red as text on ceiling white | 4.5:1 | 6.8:1 |
+| Dark-mode red on tile black | 5.3:1 | 5.5:1 |
+
+Both pass. The original reds can't be used as text in dark mode (vermilion 3.7:1, brick 2.5:1), which is why the dark-mode reds are lifted.
+
+The other pairs:
+- slate on ceiling white: 5.2:1
+- body text: about 16.8:1 in both modes
+
+- **C1 · Vermilion:** brighter and more energetic, the closest match to the tiles.
+- **C2 · Brick:** deeper and calmer, closer to the original Bordeaux idea.
 
 ❓ **Bordeaux.** The first brain dump mentioned Bordeaux as the accent. The photos point to vermilion or orange-red instead. Does the vermilion replace Bordeaux, or should Bordeaux stay as the deep accent?
 
