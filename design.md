@@ -66,6 +66,18 @@ Contrast checks (WCAG minimum for normal text is 4.5:1):
 | **W2** | A single orange gerbera on a stem | simplest, most legible as a small app icon |
 | **W3** | Five small flowers tied with a vermilion ribbon | delicate, a hand-picked bunch |
 
+**Shortlist (2026-12-05):** W1 (paper cone) and W2 (one gerbera). Each was explored in five painting styles:
+
+| Style | Paper cone | One gerbera | What it is |
+|---|---|---|---|
+| Loose | C1 | G1 | few big, wet strokes that bleed into each other. Airy and spontaneous. |
+| Bold | C2 | G2 | thick, saturated pigment with dark edges, almost gouache. Strong at small sizes. |
+| Fine | C3 | G3 | many thin petals in two layers. Detailed and delicate. |
+| Bloom | C4 | G4 | each flower is one round wash with a darker rim. Abstract and very simple. |
+| Tilted | C5 | G5 | flowers seen at an angle. More natural, like a real bouquet. |
+
+❓ Which variant(s) to take forward?
+
 The wordmark is lowercase **keepdear** next to the flowers. The typeface will be chosen together with typography.
 
 ## Still to define (later)
