@@ -110,7 +110,17 @@ The color sweep (P3) is reminiscent of the color circle in photography: the colo
 
 ⚠️ **Stay clear of Apple's Photos icon.** It is a pinwheel of rainbow petals. A pinwheel or color-sweep flower (L5, and to a degree L1) could look like a copy, which is a trademark risk and confusing next to it on the home screen. Keeping to the palette colors (no full rainbow) and the watercolor texture helps.
 
-❓ Which direction(s) to take forward?
+**Shortlist (2026-12-05):** P3 · Color sweep, L5 · Shutter swirl, P5 · Sun behind, G-B · Loose saturated.
+
+Combinations of the shortlist:
+
+| Version | Name | Idea |
+|---|---|---|
+| M1 | Loose sweep | G-B's 7 broad saturated petals, colored in the P3 sweep |
+| M2 | Swirl in the sun | L5's shutter swirl over P5's yellow sun, with a vermilion heart |
+| M3 | Saturated sun | G-B's loose saturated orange flower over P5's sun, with a vermilion heart |
+
+❓ Final pick
 
 The wordmark is lowercase **keepdear** next to the flowers. The typeface will be chosen together with typography.
 
