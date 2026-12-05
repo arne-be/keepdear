@@ -5,8 +5,8 @@
 <title>Keepdear — side menu and icon options</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap">
 <style>
-  :root { --bg:#F5F4F1; --panel:#FFFFFF; --ink:#131415; --sub:#61676A; --pri:#EE8A1A; --line:#E2E0DC; --tint:rgba(238,138,26,.18); --page:#FFFFFF; --acc:#C8401E; }
-  body.dark { --bg:#131415; --panel:#1E2022; --ink:#F5F4F1; --sub:#A3A8AA; --line:#2A2C2E; --tint:rgba(238,138,26,.22); --page:#0B0C0D; --acc:#E5603A; }
+  :root { --bg:#F5F4F1; --panel:#FFFFFF; --ink:#131415; --sub:#61676A; --pri:#EE8A1A; --line:#E2E0DC; --tint:rgba(238,138,26,.18); --page:#FFFFFF; --acc:#C8401E; --frame:#FFFFFF; }
+  body.dark { --bg:#131415; --panel:#1E2022; --ink:#F5F4F1; --sub:#A3A8AA; --line:#2A2C2E; --tint:rgba(238,138,26,.22); --page:#0B0C0D; --acc:#E5603A; --frame:#E9E6E0; }
   body { margin:0; padding:28px; background:var(--page); color:var(--ink); font-family:'Nunito',sans-serif; }
   h1 { font:400 30px Georgia,serif; margin:0 0 6px; }
   h2 { font:400 23px Georgia,serif; margin:34px 0 4px; }
@@ -39,6 +39,13 @@
   .under { position:absolute; inset:0; background:var(--bg); padding:28px 10px 0; }
   .pushed { position:absolute; top:40px; bottom:40px; left:128px; width:188px; border-radius:18px; overflow:hidden; box-shadow:-6px 0 22px rgba(0,0,0,.18); }
   .pushed .scr { padding-top:16px; }
+  .print { border:6px solid var(--frame); border-bottom-width:24px; border-radius:3px; }
+  .big { display:block; font:400 18px Georgia,serif; color:var(--sub); padding:6px 6px; }
+  .big.on { color:var(--ink); display:flex; align-items:center; gap:6px; }
+  .bar { height:3px; border-radius:2px; background:var(--line); margin:3px 8px 4px 35px; }
+  .bar i { display:block; height:3px; width:23%; border-radius:2px; background:#F2BC1B; }
+  .note { font-size:9.5px; color:var(--sub); margin:0 8px 0 35px; }
+  .foot { position:absolute; bottom:18px; left:16px; font-size:9.5px; color:var(--sub); line-height:1.4; }
   .rail { position:absolute; top:0; bottom:0; left:0; width:44px; background:var(--panel); border-right:1px solid var(--line); padding:30px 0 0; display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--ink); }
   .rail .r { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; }
   .rail .r.on { background:var(--tint); }
@@ -56,11 +63,15 @@
 <p class="intro">The timeline is the app. Everything else lives in a side menu you can hide. Pick how the menu opens (1) and which icon style it uses (2). They combine freely.</p>
 <button class="toggle" onclick="document.body.classList.toggle('dark');render()">Light / dark</button>
 
-<h2>1 · How the menu opens</h2>
+<h2>Push aside, variations</h2>
+<p class="intro">Chosen so far: <b>push aside</b> and <b>hand-drawn icons</b>. Here are six ways the pushed timeline and the menu underneath could look. The first phone is the closed state they all share.</p>
+<div class="row" id="push"></div>
+
+<h2>1 · How the menu opens <span style="font-size:15px;color:var(--sub)">· B chosen</span></h2>
 <p class="intro">All three use the rounded outline icons, so you only compare the movement and layout.</p>
 <div class="row" id="menus"></div>
 
-<h2>2 · Icon style</h2>
+<h2>2 · Icon style <span style="font-size:15px;color:var(--sub)">· 3 chosen</span></h2>
 <p class="intro">Each one is shown in the slide-over menu, then large, and at real size (24 px) on light and dark. Active item: a soft orange pill, because orange is for doing (red stays for favorites).</p>
 <div class="row" id="icons"></div>
 
@@ -112,6 +123,24 @@ const drawer = (style) => `<div class="drawer">${brand()}${items(style)}</div>`;
 const phone = (inner, label) => `<div><div class="phone">${inner}</div><div class="lbl">${label}</div></div>`;
 
 function render() {
+  const H = 'hand', under = (inner) => `<div class="under">${brand()}${inner ?? items(H)}</div>`;
+  const pushed = (style = '', cls = '') => `<div class="pushed ${cls}" style="${style}">${timeline(H, false)}</div>`;
+  const bigMenu = MENU.filter(m => m !== 'sep').map(m => m[0] === 'timeline'
+    ? `<span class="big on">${GLYPH.replace('width="18" height="18"', 'width="13" height="13"')}${m[1]}</span>` : `<span class="big">${m[1]}</span>`).join('');
+  const withProgress = MENU.map(m => m === 'sep' ? '<div class="sep"></div>'
+    : `<div class="item${m[0] === 'timeline' ? ' on' : ''}">${icon(m[0], H)}${m[1]}</div>` + (m[0] === 'lookback' ? '<div class="bar"><i></i></div><p class="note">23% of your past</p>' : '')).join('')
+    + '<p class="foot">214 GB kept<br>about €1.10 this month</p>';
+  const P = [
+    ['1 · Shrink and round', 'The timeline shrinks a little and gets rounded corners, like a card lifted off the table.', under() + pushed()],
+    ['2 · Slide, full height', 'The timeline keeps its size and simply slides right. Plainer and more direct.', under() + pushed('top:0;bottom:0;left:140px;width:200px;border-radius:0;box-shadow:-4px 0 14px rgba(0,0,0,.15)')],
+    ['3 · Tilted print', 'The timeline tilts slightly as it moves away, like a photo pushed aside on a table.', under() + pushed('left:138px;transform:rotate(-5deg)')],
+    ['4 · Polaroid frame', 'The pushed timeline becomes a print with a white border, thicker at the bottom.', under() + pushed('left:134px;top:46px;bottom:46px', 'print')],
+    ['5 · Big type menu', 'No icons in the menu: large Georgia words, the current one marked with the flower. The timeline sits smaller.', under(bigMenu) + pushed('top:70px;bottom:70px;left:150px')],
+    ['6 · Menu with a little status', 'Same as 1, but the menu also shows how much of your past you\'ve looked back at, and what the storage costs.', under(withProgress) + pushed()],
+  ];
+  document.getElementById('push').innerHTML = `<div class="card">${phone(timeline(H), 'closed')}<h3>Closed</h3><p style="max-width:200px">Tap the menu icon or swipe from the left edge.</p></div>`
+    + P.map(([t, p, inner]) => `<div class="card">${phone(inner, 'open')}<h3>${t}</h3><p style="max-width:200px">${p}</p></div>`).join('');
+
   const M = [
     ['A · Slide over', 'Tap the menu icon (or swipe from the left edge). The menu slides over the timeline, which dims behind it. The most common pattern.',
       phone(timeline(), 'closed'), phone(timeline() + '<div class="dim"></div>' + drawer('outline'), 'open')],

@@ -234,10 +234,13 @@ More ideas (not drawn yet):
 - The swipe movement itself stays, because it's the core interaction.
 - With "reduce motion" on, the loader shows a static flower.
 
+## Icons ✅ (decided 2026-12-05)
+**Hand-drawn.** Rounded line icons with a slight wobble, like ink on paper, so they belong with the watercolor logo. Line width 1.6 on a 24 px grid. In the preview the wobble comes from an SVG displacement filter (see [design/nav-icons-options.html](design/nav-icons-options.html)). For the real app the icons should be drawn once as fixed paths, so they look the same everywhere and stay sharp.
+
 ## Navigation ✅ (decided 2026-12-05)
-**Timeline first.** The timeline is the app. Everything else (look back, map, albums, import, settings) sits in a **side menu you can hide**. There's no tab bar. How the menu opens and looks is still open: see [design/nav-icons-options.html](design/nav-icons-options.html).
+**Timeline first.** The timeline is the app. Everything else (look back, map, albums, import, settings) sits in a **side menu you can hide**. There's no tab bar.
+- **The menu opens by pushing the timeline aside** (chosen over slide-over and icon rail). The exact variation is still open: see [design/nav-icons-options.html](design/nav-icons-options.html).
 
 ## Still to define (later)
 - **Map style:** explicitly postponed (2026-12-05).
-- **Icon style:** options in [design/nav-icons-options.html](design/nav-icons-options.html). The flower glyph exists.
 - **Swipe interaction feel:** in prototyping.
