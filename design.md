@@ -120,6 +120,8 @@ Combinations of the shortlist:
 | M2 | Swirl in the sun | L5's shutter swirl over P5's yellow sun, with a vermilion heart |
 | M3 | Saturated sun | G-B's loose saturated orange flower over P5's sun, with a vermilion heart |
 
+**Final comparison:** P5 · Sun behind vs. **P5 · Without sun** (same orange flower and vermilion heart, no yellow wash).
+
 ❓ Final pick
 
 The wordmark is lowercase **keepdear** next to the flowers. The typeface will be chosen together with typography.
