@@ -54,8 +54,19 @@ Contrast checks (WCAG minimum for normal text is 4.5:1):
 </details>
 
 ## Logo
-- Idea: a **hand-drawn bouquet of flowers**. Gerberas would tie it to the inspiration photo.
-- ❓ To be explored after the palette is settled.
+- A **bouquet of flowers that looks painted in watercolor** (decided 2026-12-05): soft translucent washes, uneven edges, a little paper grain. No hard ink outlines.
+- Gerberas, which tie it to the inspiration photo, in the palette colors: orange, yellow and vermilion. The stems and leaves are a muted sage green.
+- Watercolor needs a **light background**. On tile black the washes lose their glow, so the app icon will most likely be ceiling white or white.
+- The final logo should ideally be **painted for real** (by hand or by an illustrator), then scanned and cleaned up. The SVG sketches only set the direction.
+
+### Directions ❓ (pick one)
+| | Concept | Feel |
+|---|---|---|
+| **W1** | Three gerberas (yellow, orange, vermilion) in a kraft-paper cone | the most "bouquet". The red flower is the favorite. |
+| **W2** | A single orange gerbera on a stem | simplest, most legible as a small app icon |
+| **W3** | Five small flowers tied with a vermilion ribbon | delicate, a hand-picked bunch |
+
+The wordmark is lowercase **keepdear** next to the flowers. The typeface will be chosen together with typography.
 
 ## Still to define (later)
 Typography, photo presentation, swipe interaction feel, motion, iconography, tone of voice.
