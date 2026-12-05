@@ -73,8 +73,14 @@ def glyph(filled):
     if filled:
         petals = "".join(f'<ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate({i * 45} 12 12)" fill="{ORANGE}"/>' for i in range(8))
         return petals + f'<circle cx="12" cy="12" r="3.2" fill="{VERMILION}"/>'
+    # outer silhouette only (a double-width stroke masked by the filled petals), so overlapping petals show no
+    # crossing lines; then one divider per petal pair, from the notch where they meet (r 6.27) to the heart.
     petals = "".join(f'<ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate({i * 45} 12 12)"/>' for i in range(8))
-    return f'<g fill="none" stroke="currentColor" stroke-width="1.3">{petals}<circle cx="12" cy="12" r="3.2"/></g>'
+    dividers = "".join(f'<line x1="12" y1="5" x2="12" y2="8.8" transform="rotate({i * 45 + 22.5} 12 12)"/>' for i in range(8))
+    return (f'<mask id="kd-glyph-outline" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">'
+            f'<g fill="none" stroke="#fff" stroke-width="2.6">{petals}</g><g fill="#000">{petals}<circle cx="12" cy="12" r="3.2"/></g></mask>'
+            f'<rect width="24" height="24" fill="currentColor" mask="url(#kd-glyph-outline)"/>'
+            f'<g fill="none" stroke="currentColor" stroke-width="1.3">{dividers}<circle cx="12" cy="12" r="3.2"/></g>')
 
 
 FILES = {
