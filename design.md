@@ -170,7 +170,25 @@ More ideas (not drawn yet):
 - **Whole year rediscovered:** a short shower of petals.
 - Respect "reduce motion": the animations turn off.
 
-## Typography (in progress)
+## Typography ✅ (decided 2026-12-05)
+**Georgia + Nunito.** Preview: [design/typography-options.html](design/typography-options.html) (card G7).
+
+| Role | Font | Examples |
+|---|---|---|
+| **Voice:** wordmark, titles, dates as headings | **Georgia** Regular | "keepdear", "December 2011", "Your last 3 weeks" |
+| **Worker:** everything functional | **Nunito** Regular / SemiBold | buttons, counts, labels, body text, tab bar, settings |
+
+- Georgia's oldstyle numbers ("2011" at lowercase height) are part of the look. Keep them.
+- Nunito's rounded ends make the small text soft and cozy, which fits the watercolor flower.
+- **Availability:**
+  - Georgia is built into iOS and macOS.
+  - Nunito is free (SIL Open Font License) and gets bundled with the app and served on the web.
+  - On the web, Georgia is missing on Android and Linux. Use **Gelasio** (a free Georgia look-alike) as the fallback: `font-family: Georgia, Gelasio, serif`.
+- ❓ Type scale (exact sizes and weights) is defined during prototyping.
+
+<details>
+<summary>How we got here</summary>
+
 - **Georgia** (decided 2026-12-05) for the **wordmark** and for **titles** such as "December 2011".
 - **Why two typefaces:** a serif with personality for the few big, emotional moments (the name, dates, titles), and a quiet partner for the many small functional bits (buttons, counts, labels). The partner is plain on purpose: at 11–14 px, a font with lots of character gets harder to read and starts competing with the photos. Contrast between the two also makes the hierarchy clear without extra colors or sizes.
 - The generic partners (Inter, SF Pro, DM Sans) felt too basic. Options with more character, all with Georgia:
@@ -185,8 +203,10 @@ More ideas (not drawn yet):
 | G6 | Georgia + DM Mono for dates and counts | film-camera date stamp, the photography angle |
 | G7 | Nunito | rounded, cozy |
 
-- ❓ Which partner for the rest of the UI?
 - **Licensing:** Georgia is built into iOS and macOS, so the iPhone app can use it directly. On the web it's missing on Android and Linux, and serving it as a webfont needs a license. Plan a close fallback (e.g. Gelasio, a free Georgia look-alike).
+
+
+</details>
 
 ## Still to define (later)
 Photo presentation, swipe interaction feel, motion, iconography, tone of voice.
