@@ -25,27 +25,42 @@
   .brand { display:inline-flex; align-items:center; gap:5px; font:400 17px Georgia,serif; color:var(--ink); }
   .inv { background:var(--panel); border-radius:10px; padding:9px 10px; margin:8px 0 12px; font-size:10.5px; line-height:1.4; }
   .inv b { display:inline-block; margin-top:6px; background:var(--pri); color:#131415; font-weight:600; padding:3px 10px; border-radius:999px; }
-  .mt { font:400 17px Georgia,serif; margin:0; }
-  .ms { font-size:10px; color:var(--sub); margin:2px 0 6px; }
+  .scr p.mt { font:400 22px Georgia,serif; margin:0; }
+  .scr p.ms { font-size:10px; color:var(--sub); margin:2px 0 6px; }
   .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
   .grid i { aspect-ratio:1; border-radius:4px; display:block; }
 
   .dim { position:absolute; inset:0; background:rgba(0,0,0,.38); }
   .drawer { position:absolute; top:0; bottom:0; left:0; width:150px; background:var(--panel); padding:28px 10px 0; box-shadow:4px 0 18px rgba(0,0,0,.15); }
   .drawer .brand, .under .brand { margin:0 0 14px 6px; display:flex; }
-  .item { display:flex; align-items:center; gap:9px; font-size:12.5px; padding:7px 8px; border-radius:999px; color:var(--ink); }
-  .item.on { background:var(--tint); font-weight:600; }
+  .item { display:flex; align-items:center; gap:9px; font:400 13.5px Georgia,serif; padding:7px 8px; border-radius:999px; color:var(--ink); }
+  .item.on { background:var(--tint); }
   .sep { height:1px; background:var(--line); margin:8px 6px; }
   .under { position:absolute; inset:0; background:var(--bg); padding:28px 10px 0; }
   .pushed { position:absolute; top:40px; bottom:40px; left:128px; width:188px; border-radius:18px; overflow:hidden; box-shadow:-6px 0 22px rgba(0,0,0,.18); }
   .pushed .scr { padding-top:16px; }
+  .sheet { position:absolute; inset:0; overflow:hidden; background:var(--bg); transform-origin:left center; touch-action:none; cursor:grab; user-select:none; }
+  .win { width:760px; height:470px; border-radius:12px; border:1px solid var(--line); overflow:hidden; background:var(--bg); position:relative; box-shadow:0 8px 28px rgba(0,0,0,.12); }
+  .win .tb { height:26px; background:var(--panel); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:6px; padding:0 10px; }
+  .win .tb i { width:10px; height:10px; border-radius:50%; background:var(--line); display:block; }
+  .win .area { position:absolute; top:27px; left:0; right:0; bottom:0; }
+  .dside { position:absolute; left:0; top:0; bottom:0; width:178px; padding:18px 12px; border-right:1px solid var(--line); background:var(--panel); }
+  .dside .brand { margin:0 0 16px 6px; display:flex; }
+  .dt { position:absolute; inset:0; padding:16px 22px; background:var(--bg); overflow:hidden; }
+  .dt .top { margin-bottom:10px; }
+  .dt .inv { display:flex; align-items:center; justify-content:space-between; font-size:12px; margin:0 0 16px; padding:10px 14px; }
+  .dt .inv b { margin:0; }
+  .dt p.mt { font:400 28px Georgia,serif; margin:0; color:var(--ink); }
+  .dt p.ms { font-size:12px; color:var(--sub); margin:3px 0 10px; }
+  .dt .grid { grid-template-columns:repeat(7,1fr); }
+  .dpush { position:absolute; top:22px; bottom:22px; left:210px; width:540px; border-radius:14px; overflow:hidden; transform:rotate(-2deg); box-shadow:-8px 0 26px rgba(0,0,0,.18); }
   .print { border:6px solid var(--frame); border-bottom-width:24px; border-radius:3px; }
   .big { display:block; font:400 18px Georgia,serif; color:var(--sub); padding:6px 6px; }
   .big.on { color:var(--ink); display:flex; align-items:center; gap:6px; }
   .bar { height:3px; border-radius:2px; background:var(--line); margin:3px 8px 4px 35px; }
   .bar i { display:block; height:3px; width:23%; border-radius:2px; background:#F2BC1B; }
-  .note { font-size:9.5px; color:var(--sub); margin:0 8px 0 35px; }
-  .foot { position:absolute; bottom:18px; left:16px; font-size:9.5px; color:var(--sub); line-height:1.4; }
+  .under p.note { font-size:9.5px; color:var(--sub); margin:0 8px 0 35px; }
+  .under p.foot { position:absolute; bottom:18px; left:16px; font-size:9.5px; color:var(--sub); line-height:1.4; }
   .rail { position:absolute; top:0; bottom:0; left:0; width:44px; background:var(--panel); border-right:1px solid var(--line); padding:30px 0 0; display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--ink); }
   .rail .r { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; }
   .rail .r.on { background:var(--tint); }
@@ -57,13 +72,21 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<svg width="0" height="0" style="position:absolute"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <h1>Side menu &amp; icons</h1>
 <p class="intro">The timeline is the app. Everything else lives in a side menu you can hide. Pick how the menu opens (1) and which icon style it uses (2). They combine freely.</p>
 <button class="toggle" onclick="document.body.classList.toggle('dark');render()">Light / dark</button>
 
-<h2>Push aside, variations</h2>
+<h2>Chosen: tilted print, following your finger</h2>
+<p class="intro"><b>Drag the phone screen sideways</b> (or tap it). The whole screen tilts and moves right as your finger moves, like the iPhone app switcher, but pulled from the side. Let go past about 40% and it settles open. Otherwise it falls back. In the real app the drag starts at the left edge.</p>
+<div class="row" id="live"></div>
+
+<h2>On the computer</h2>
+<p class="intro">The web app comes first, so the same idea at desktop size. Wide screens have room for more columns and could keep the menu open all the time.</p>
+<div class="row" id="desk"></div>
+
+<h2>Push aside, variations <span style="font-size:15px;color:var(--sub)">· 3 chosen</span></h2>
 <p class="intro">Chosen so far: <b>push aside</b> and <b>hand-drawn icons</b>. Here are six ways the pushed timeline and the menu underneath could look. The first phone is the closed state they all share.</p>
 <div class="row" id="push"></div>
 
@@ -141,6 +164,22 @@ function render() {
   document.getElementById('push').innerHTML = `<div class="card">${phone(timeline(H), 'closed')}<h3>Closed</h3><p style="max-width:200px">Tap the menu icon or swipe from the left edge.</p></div>`
     + P.map(([t, p, inner]) => `<div class="card">${phone(inner, 'open')}<h3>${t}</h3><p style="max-width:200px">${p}</p></div>`).join('');
 
+  // live demo: the whole screen follows the finger, tilting and shrinking as it goes
+  document.getElementById('live').innerHTML = `<div class="card">${phone(under() + `<div class="sheet" id="sheet">${timeline(H)}</div>`, 'drag sideways or tap')}</div>`;
+  wire();
+
+  const T = document.body.classList.contains('dark') ? TILE_DARK : TILE;
+  const dtl = (bar = true) => `<div class="dt">${bar ? `<div class="top">${icon('menu', H, 22)}${brand()}</div>` : ''}
+    <div class="inv"><span>47 new photos since 12 November. Take a few minutes to keep the best ones.</span><b>Start</b></div>
+    <p class="mt">December 2011</p><p class="ms">214 photos · Berlin</p>
+    <div class="grid">${[...T, ...T].slice(0, 28).map(c => `<i style="background:${c}"></i>`).join('')}</div></div>`;
+  const win = (inner, title, text) => `<div class="card"><div class="win"><div class="tb"><i></i><i></i><i></i></div><div class="area">${inner}</div></div><h3>${title}</h3><p style="max-width:700px">${text}</p></div>`;
+  document.getElementById('desk').innerHTML = [
+    win(dtl(), 'Closed', 'The timeline fills the window. Open the menu with the menu icon, a two-finger swipe to the right on the trackpad, or a keyboard shortcut.'),
+    win(`<div class="under" style="padding:20px 16px">${brand()}${items(H)}</div><div class="dpush">${dtl(false)}</div>`, 'A · Tilted print, as on the phone', 'The same movement as the phone, with a smaller tilt so it doesn\'t feel wobbly on a big screen. The trackpad swipe follows your fingers the same way.'),
+    win(`<div class="dside">${brand()}${items(H)}</div>${dtl(false).replace('class="dt"', 'class="dt" style="left:179px"')}`, 'B · Menu stays open', 'On wide screens the menu stays visible as a sidebar, because there is room. It can still be hidden, and then the tilted print is used. Small windows behave like the phone.'),
+  ].join('');
+
   const M = [
     ['A · Slide over', 'Tap the menu icon (or swipe from the left edge). The menu slides over the timeline, which dims behind it. The most common pattern.',
       phone(timeline(), 'closed'), phone(timeline() + '<div class="dim"></div>' + drawer('outline'), 'open')],
@@ -159,6 +198,25 @@ function render() {
       <div class="strip">${['menu', ...names].map(n => icon(n, k, 24)).join('')}</div>
       <div class="strip inv2" style="--knob:var(--ink)">${['menu', ...names].map(n => icon(n, k, 24)).join('')}</div>
       <h3>${i + 1} · ${st.name}</h3><p style="max-width:220px">${st.note}</p></div>`).join('');
+}
+function wire() {
+  const ph = document.querySelector('#live .phone'), sh = document.getElementById('sheet'), W = 138;
+  let p = wire.p || 0, x0 = null, p0 = 0;
+  const set = (v, anim) => {
+    p = wire.p = Math.max(0, Math.min(1, v));
+    sh.style.transition = anim ? 'transform .3s cubic-bezier(.2,.8,.2,1), border-radius .3s, box-shadow .3s' : 'none';
+    sh.style.transform = `translateX(${p * W}px) rotate(${-5 * p}deg) scale(${1 - 0.18 * p})`;
+    sh.style.borderRadius = `${22 * p}px`;
+    sh.style.boxShadow = `-6px 0 22px rgba(0,0,0,${0.22 * p})`;
+  };
+  set(p);
+  ph.onpointerdown = e => { x0 = e.clientX; p0 = p; ph.setPointerCapture(e.pointerId); };
+  ph.onpointermove = e => { if (x0 !== null) set(p0 + (e.clientX - x0) / W); };
+  ph.onpointerup = e => {
+    if (x0 === null) return;
+    const moved = Math.abs(e.clientX - x0) > 4; x0 = null;
+    set(moved ? (p > 0.4 ? 1 : 0) : (p > 0.5 ? 0 : 1), true);  // a tap toggles
+  };
 }
 render();
 </script>

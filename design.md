@@ -177,8 +177,8 @@ More ideas (not drawn yet):
 
 | Role | Font | Examples |
 |---|---|---|
-| **Voice:** wordmark, titles, dates as headings | **Georgia** Regular | "keepdear", "December 2011", "Your last 3 weeks" |
-| **Worker:** everything functional | **Nunito** Regular / SemiBold | buttons, counts, labels, body text, menu, settings |
+| **Voice:** wordmark, titles, dates as headings, names of places in the app | **Georgia** Regular | "keepdear", "December 2011", "Your last 3 weeks", menu items like "Timeline", "Look back", "Albums" |
+| **Worker:** everything functional | **Nunito** Regular / SemiBold | buttons, counts, labels, body text, settings |
 
 - Georgia's oldstyle numbers ("2011" at lowercase height) are part of the look. Keep them.
 - Nunito's rounded ends make the small text soft and cozy, which fits the watercolor flower.
@@ -211,7 +211,7 @@ More ideas (not drawn yet):
 </details>
 
 ## Photo grid ✅ (decided 2026-12-05)
-**A · Tight, soft corners:** 3 px gaps and 4 px corner radius, three columns, grouped by month under a Georgia month title. Preview: [design/ui-options.html](design/ui-options.html).
+**A · Tight, soft corners:** 3 px gaps and 4 px corner radius, three columns, grouped by month under a Georgia month title. The month title is clearly the biggest text (about 22 pt on the phone, 28 px on the computer). The count and place below it are small Nunito in slate (about 10–12). On the computer the grid has more columns (about 7). Preview: [design/ui-options.html](design/ui-options.html).
 
 ## Tone of voice ✅ (decided 2026-12-05)
 **Warm and quiet.** Inviting, like a small wind-down ritual: "Take a few minutes to keep the best ones."
@@ -235,11 +235,15 @@ More ideas (not drawn yet):
 - With "reduce motion" on, the loader shows a static flower.
 
 ## Icons ✅ (decided 2026-12-05)
-**Hand-drawn.** Rounded line icons with a slight wobble, like ink on paper, so they belong with the watercolor logo. Line width 1.6 on a 24 px grid. In the preview the wobble comes from an SVG displacement filter (see [design/nav-icons-options.html](design/nav-icons-options.html)). For the real app the icons should be drawn once as fixed paths, so they look the same everywhere and stay sharp.
+**Hand-drawn.** Rounded line icons with a slight wobble, like ink on paper, so they belong with the watercolor logo. Line width 1.6 on a 24 px grid. The wobble is gentle: the lines are a little squiggly, not shaky. In the preview the wobble comes from an SVG displacement filter (see [design/nav-icons-options.html](design/nav-icons-options.html)). For the real app the icons should be drawn once as fixed paths, so they look the same everywhere and stay sharp.
 
 ## Navigation ✅ (decided 2026-12-05)
 **Timeline first.** The timeline is the app. Everything else (look back, map, albums, import, settings) sits in a **side menu you can hide**. There's no tab bar.
-- **The menu opens by pushing the timeline aside** (chosen over slide-over and icon rail). The exact variation is still open: see [design/nav-icons-options.html](design/nav-icons-options.html).
+- **The menu opens as a "tilted print"** (chosen over slide-over, icon rail and the other push-aside variations). The **whole screen** moves to the right, shrinks a little and tilts about 5°, like a photo pushed aside on a table. The menu sits underneath.
+- **It follows your finger.** Like the iPhone app switcher (pulled up from the bottom), but pulled from the **left edge**: the screen moves, shrinks and tilts continuously with the finger. Let go past about 40% and it settles open. Otherwise it falls back. Tap the pushed screen or drag it back to close.
+- **Menu items are in Georgia** with the hand-drawn icons. The current item gets a soft orange pill.
+- **On the computer:** the same tilted print, with a smaller tilt (about 2°). It opens with the menu icon, a two-finger trackpad swipe that follows the fingers, or a keyboard shortcut. ❓ Open: should wide windows keep the menu open as a sidebar instead (option B on the page)?
+- Try it: [design/nav-icons-options.html](design/nav-icons-options.html) (drag the phone).
 
 ## Still to define (later)
 - **Map style:** explicitly postponed (2026-12-05).
