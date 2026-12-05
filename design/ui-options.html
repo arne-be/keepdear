@@ -140,11 +140,14 @@ function play(i) {
     st.innerHTML = `<img class="flower" src="logo/keepdear-glyph.svg" style="width:28px" alt="">`;
     setTimeout(() => st.innerHTML = tiles(false), 1200);
   } else {
-    st.innerHTML = `<svg class="flower" viewBox="0 0 24 24" style="width:56px">${[0, 1, 2].map(layer => Array.from({length: 8}, (_, k) => {
+    st.innerHTML = `<svg class="flower" viewBox="0 0 24 24" style="width:56px"><defs><clipPath id="wedge"><polygon points="12,12 7.03,0 16.97,0"/></clipPath></defs>${[0, 1, 2].map(layer => Array.from({length: 8}, (_, k) => {
       // silhouette outline: thick gray strokes, covered by background-filled petals, so overlaps show no lines
-      const a = [' fill="none" stroke="#B4B2A9" stroke-width="1.4"', ' fill="var(--bg)"', ` fill="#EE8A1A" fill-opacity="0" style="animation:petal 1.6s ${k * 0.15}s infinite"`][layer];
+      // each fill is clipped to its 45° wedge, so neighbours meet at the divider line instead of overlapping
+      const a = [' fill="none" stroke="#B4B2A9" stroke-width="1.4"', ' fill="var(--bg)"', ` fill="#EE8A1A" fill-opacity="0" clip-path="url(#wedge)" style="animation:petal 1.6s ${k * 0.15}s infinite"`][layer];
       return `<ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(${k * 45} 12 12)"${a}/>`;
-    }).join('')).join('')}<circle cx="12" cy="12" r="3.6" fill="var(--bg)"/><circle cx="12" cy="12" r="3.2" fill="#C8401E" fill-opacity="0" stroke="#B4B2A9" stroke-width="0.7" style="animation:heart 1.6s infinite"/></svg>`;
+    }).join('')).join('')}${Array.from({length: 8}, (_, k) =>
+      // divider from the notch where two petals meet (r 6.27, plus the outline sitting outside it) in to the center
+      `<line x1="12" y1="5.0" x2="12" y2="12" transform="rotate(${k * 45 + 22.5} 12 12)" stroke="#B4B2A9" stroke-width="0.7"/>`).join('')}<circle cx="12" cy="12" r="3.6" fill="var(--bg)"/><circle cx="12" cy="12" r="3.2" fill="#C8401E" fill-opacity="0" stroke="#B4B2A9" stroke-width="0.7" style="animation:heart 1.6s infinite"/></svg>`;
     setTimeout(() => st.innerHTML = tiles(false), 3300);
   }
 }
