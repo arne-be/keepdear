@@ -72,18 +72,22 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<svg width="0" height="0" style="position:absolute"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wobble-strong"><feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wobble-light"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <h1>Side menu &amp; icons</h1>
 <p class="intro">The timeline is the app. Everything else lives in a side menu you can hide. Pick how the menu opens (1) and which icon style it uses (2). They combine freely.</p>
 <button class="toggle" onclick="document.body.classList.toggle('dark');render()">Light / dark</button>
 
-<h2>Chosen: tilted print, following your finger</h2>
+<h2>Icons: how much wobble</h2>
+<p class="intro">The hand-drawn icons at three strengths: the earlier one you found too squiggly, the current gentler one, and an even lighter one.</p>
+<div class="row" id="wob"></div>
+
+<h2>Chosen for the phone: tilted print, following your finger</h2>
 <p class="intro"><b>Drag the phone screen sideways</b> (or tap it). The whole screen tilts and moves right as your finger moves, like the iPhone app switcher, but pulled from the side. Let go past about 40% and it settles open. Otherwise it falls back. In the real app the drag starts at the left edge.</p>
 <div class="row" id="live"></div>
 
 <h2>On the computer</h2>
-<p class="intro">The web app comes first, so the same idea at desktop size. Wide screens have room for more columns and could keep the menu open all the time.</p>
+<p class="intro">Chosen: closed, the timeline fills the window. Open, the menu is a sidebar and you can keep scrolling. The tilted print is only for the phone.</p>
 <div class="row" id="desk"></div>
 
 <h2>Push aside, variations <span style="font-size:15px;color:var(--sub)">· 3 chosen</span></h2>
@@ -164,6 +168,16 @@ function render() {
   document.getElementById('push').innerHTML = `<div class="card">${phone(timeline(H), 'closed')}<h3>Closed</h3><p style="max-width:200px">Tap the menu icon or swipe from the left edge.</p></div>`
     + P.map(([t, p, inner]) => `<div class="card">${phone(inner, 'open')}<h3>${t}</h3><p style="max-width:200px">${p}</p></div>`).join('');
 
+  const allNames = ['menu', ...Object.keys(ICONS).filter(n => n !== 'menu')];
+  const wob = (f, size) => n => icon(n, H, size).replace('url(#wobble)', `url(#${f})`);
+  document.getElementById('wob').innerHTML = [['wobble-strong', 'Before · stronger', 'The version you found too squiggly.'],
+    ['wobble', 'Now · gentle', 'The current one.'], ['wobble-light', 'Lighter', 'Barely there. Reads almost like clean lines with a human touch.']]
+    .map(([f, t, p]) => `<div class="card"><div class="strip" style="gap:8px">${['timeline', 'lookback', 'map', 'albums'].map(wob(f, 52)).join('')}</div>
+      <div class="strip">${allNames.map(wob(f, 24)).join('')}</div>
+      <div class="strip inv2" style="--knob:var(--ink)">${allNames.map(wob(f, 24)).join('')}</div>
+      <div style="margin-top:10px;background:var(--panel);border-radius:10px;padding:6px">${items(H).replaceAll('url(#wobble)', `url(#${f})`)}</div>
+      <h3>${t}</h3><p style="max-width:260px">${p}</p></div>`).join('');
+
   // live demo: the whole screen follows the finger, tilting and shrinking as it goes
   document.getElementById('live').innerHTML = `<div class="card">${phone(under() + `<div class="sheet" id="sheet">${timeline(H)}</div>`, 'drag sideways or tap')}</div>`;
   wire();
@@ -175,9 +189,9 @@ function render() {
     <div class="grid">${[...T, ...T].slice(0, 28).map(c => `<i style="background:${c}"></i>`).join('')}</div></div>`;
   const win = (inner, title, text) => `<div class="card"><div class="win"><div class="tb"><i></i><i></i><i></i></div><div class="area">${inner}</div></div><h3>${title}</h3><p style="max-width:700px">${text}</p></div>`;
   document.getElementById('desk').innerHTML = [
-    win(dtl(), 'Closed', 'The timeline fills the window. Open the menu with the menu icon, a two-finger swipe to the right on the trackpad, or a keyboard shortcut.'),
-    win(`<div class="under" style="padding:20px 16px">${brand()}${items(H)}</div><div class="dpush">${dtl(false)}</div>`, 'A · Tilted print, as on the phone', 'The same movement as the phone, with a smaller tilt so it doesn\'t feel wobbly on a big screen. The trackpad swipe follows your fingers the same way.'),
-    win(`<div class="dside">${brand()}${items(H)}</div>${dtl(false).replace('class="dt"', 'class="dt" style="left:179px"')}`, 'B · Menu stays open', 'On wide screens the menu stays visible as a sidebar, because there is room. It can still be hidden, and then the tilted print is used. Small windows behave like the phone.'),
+    win(dtl(), '✓ Chosen · Closed', 'The timeline fills the window. Open the menu with the menu icon or a keyboard shortcut.'),
+    win(`<div class="dside">${brand()}${items(H)}</div>${dtl(false).replace('class="dt"', 'class="dt" style="left:179px"')}`, '✓ Chosen · Open: sidebar', 'The menu sits on the left and the timeline stays fully scrollable next to it. Closing it gives the full-window view above. Small windows behave like the phone.'),
+    win(`<div class="under" style="padding:20px 16px">${brand()}${items(H)}</div><div class="dpush">${dtl(false)}</div>`, 'Not chosen · Tilted print, as on the phone', 'Dropped for the computer: while the menu is open you can\'t keep scrolling the timeline.'),
   ].join('');
 
   const M = [
