@@ -170,5 +170,23 @@ More ideas (not drawn yet):
 - **Whole year rediscovered:** a short shower of petals.
 - Respect "reduce motion": the animations turn off.
 
+## Typography (in progress)
+- **Georgia** (decided 2026-12-05) for the **wordmark** and for **titles** such as "December 2011".
+- **Why two typefaces:** a serif with personality for the few big, emotional moments (the name, dates, titles), and a quiet partner for the many small functional bits (buttons, counts, labels). The partner is plain on purpose: at 11–14 px, a font with lots of character gets harder to read and starts competing with the photos. Contrast between the two also makes the hierarchy clear without extra colors or sizes.
+- The generic partners (Inter, SF Pro, DM Sans) felt too basic. Options with more character, all with Georgia:
+
+| Option | Partner | Feel |
+|---|---|---|
+| G1 | Georgia everywhere (italic for secondary text) | printed photo album |
+| G2 | Gill Sans (built into iOS) | classic 1920s British, bookish |
+| G3 | Avenir Next (built into iOS) | warm geometric, clean |
+| G4 | Jost | Futura-like, vintage travel poster |
+| G5 | Karla | slightly quirky, handmade |
+| G6 | Georgia + DM Mono for dates and counts | film-camera date stamp, the photography angle |
+| G7 | Nunito | rounded, cozy |
+
+- ❓ Which partner for the rest of the UI?
+- **Licensing:** Georgia is built into iOS and macOS, so the iPhone app can use it directly. On the web it's missing on Android and Linux, and serving it as a webfont needs a license. Plan a close fallback (e.g. Gelasio, a free Georgia look-alike).
+
 ## Still to define (later)
-Typography, photo presentation, swipe interaction feel, motion, iconography, tone of voice.
+Photo presentation, swipe interaction feel, motion, iconography, tone of voice.
