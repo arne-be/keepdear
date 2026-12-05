@@ -98,7 +98,19 @@ Feedback: **Loose** (few petals, simple) and **Fine** (thin petals, not crowded)
 | P5 | Sun behind | orange flower with a vermilion heart over a soft yellow wash |
 | P6 | Palette only | no green. Slate stem and leaves, and an orange, vermilion and yellow flower. |
 
-❓ Which experiment(s) to take forward?
+The color sweep (P3) is reminiscent of the color circle in photography: the color wheel, a camera aperture, and Apple's Photos icon. That led to exploring how to bring the **photography angle** into the gerbera:
+
+| Version | Name | Idea |
+|---|---|---|
+| L1 | Aperture petals | the flower head is a lens aperture: 8 blades in the color sweep, the dark opening as the center |
+| L2 | Lens heart | the color-sweep gerbera with a camera lens as its center (dark disc, ring, glint) |
+| L3 | Viewfinder | the gerbera framed by four viewfinder corners |
+| L4 | Instant photo | the gerbera painted inside a tilted instant-photo frame |
+| L5 | Shutter swirl | broad petals overlapping in a pinwheel like shutter blades, in the color sweep |
+
+⚠️ **Stay clear of Apple's Photos icon.** It is a pinwheel of rainbow petals. A pinwheel or color-sweep flower (L5, and to a degree L1) could look like a copy, which is a trademark risk and confusing next to it on the home screen. Keeping to the palette colors (no full rainbow) and the watercolor texture helps.
+
+❓ Which direction(s) to take forward?
 
 The wordmark is lowercase **keepdear** next to the flowers. The typeface will be chosen together with typography.
 
