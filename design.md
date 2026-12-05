@@ -53,13 +53,20 @@ Contrast checks (WCAG minimum for normal text is 4.5:1):
 
 </details>
 
-## Logo
+## Logo ✅ (decided 2026-12-05)
+**P5 without the sun:** a single watercolor gerbera with orange petals and a vermilion heart. The full description, variants, files and usage rules are in **[logo.md](logo.md)**.
+
+![Keepdear logo with wordmark](design/logo/keepdear-lockup.svg)
+
+<details>
+<summary>How we got here</summary>
+
 - A **bouquet of flowers that looks painted in watercolor** (decided 2026-12-05): soft translucent washes, uneven edges, a little paper grain. No hard ink outlines.
 - Gerberas, which tie it to the inspiration photo, in the palette colors: orange, yellow and vermilion. The stems and leaves are a muted sage green.
 - Watercolor needs a **light background**. On tile black the washes lose their glow, so the app icon will most likely be ceiling white or white.
 - The final logo should ideally be **painted for real** (by hand or by an illustrator), then scanned and cleaned up. The SVG sketches only set the direction.
 
-### Directions ❓ (pick one)
+### Directions
 | | Concept | Feel |
 |---|---|---|
 | **W1** | Three gerberas (yellow, orange, vermilion) in a kraft-paper cone | the most "bouquet". The red flower is the favorite. |
@@ -122,12 +129,14 @@ Combinations of the shortlist:
 
 **Final comparison:** P5 · Sun behind vs. **P5 · Without sun** (same orange flower and vermilion heart, no yellow wash).
 
-❓ Final pick
+**Final pick:** P5 without the sun.
 
 The wordmark is lowercase **keepdear** next to the flowers. The typeface will be chosen together with typography.
 
+</details>
+
 ## The brand in the app (exploration, 2026-12-05)
-Based on logo **P5** (orange gerbera, vermilion heart, optional yellow sun).
+Based on logo **P5**. The sun is dropped everywhere (decided 2026-12-05).
 
 ### Logo in dark mode
 - On dark backgrounds, watercolor can't use the "multiply" look (pigment soaking into white paper). The pigment sits **on top** instead, in slightly lighter shades:
