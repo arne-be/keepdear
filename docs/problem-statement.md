@@ -49,9 +49,9 @@ Sharing, editing (except dates), replacing the phone's camera roll, shared libra
   - Until the iPhone app exists, new phone photos don't sync automatically.
   - See [sync-and-import.md](sync-and-import.md).
 - **Google Photos: one-time Takeout import** (decided 2026-12-04). No ongoing Google sync.
-- **Accounts** (decided 2026-12-05). Sign-up and log-in from day one. Each user has their own separate library, and there are no shared libraries. For now there's only one user.
+- **Accounts** (decided 2026-12-05). Sign-up and log-in from day one, with email + password. Each user has their own separate library, and there are no shared libraries. For now there's only one user.
 - **Storage is invisible to users** (decided 2026-12-05). We set up Backblaze and AWS in the background. "Bring your own storage" is a [future feature](future-features.md).
-- **Albums are in scope** (decided 2026-12-05). Album photos are kept in full size on fast storage, like favorites.
+- **Albums are in scope** (decided 2026-12-05). Album photos are kept in full size on fast storage, like favorites, but they are not automatically favorites. Albums can be created, renamed and deleted.
 - **The only edit is the date** (decided 2026-12-05). Dates come from metadata, then from folder or file names, otherwise "Date unknown" for the user to fill in.
 - **The daily suggestion can always be ignored** (decided 2026-12-05). New photos lead to the swipe ritual. No new photos and X hours since the last visit lead to rediscovery of a random unfinished month. See [user-journeys.md](user-journeys.md).
 
