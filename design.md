@@ -157,7 +157,7 @@ Based on logo **P5**. The sun is dropped everywhere (decided 2026-12-05).
 | Where | Idea |
 |---|---|
 | Header | small watercolor flower + **keepdear** wordmark, profile icon on the right, Favorites / All toggle (active = orange) |
-| Tab bar (footer) | Favorites = flower glyph, All = grid, Map = pin, Albums = stacked cards |
+| Tab bar (footer) | ~~Favorites = flower glyph, All = grid, Map = pin, Albums = stacked cards~~ → no tab bar, replaced by the side menu (see Navigation) |
 | Favorites | **a flower instead of a heart.** Tapping makes the petals pop open one by one ("bloom"). |
 | Pull to refresh | ~~bobbing watercolor flower~~ → replaced by the petal-by-petal loader (see Motion) |
 | Swipe ritual | dragging a card right shows a "Keep" stamp with the flower, and left shows "Pass" |
@@ -235,7 +235,7 @@ More ideas (not drawn yet):
 - With "reduce motion" on, the loader shows a static flower.
 
 ## Icons ✅ (decided 2026-12-05)
-**Hand-drawn.** Rounded line icons with a slight wobble, like ink on paper, so they belong with the watercolor logo. Line width 1.6 on a 24 px grid. The wobble is gentle: the lines are a little squiggly, not shaky. In the preview the wobble comes from an SVG displacement filter (see [design/nav-icons-options.html](design/nav-icons-options.html)). For the real app the icons should be drawn once as fixed paths, so they look the same everywhere and stay sharp.
+**Hand-drawn.** Rounded line icons with a slight wobble, like ink on paper, so they belong with the watercolor logo. Line width 1.6 on a 24 px grid. The wobble is **light** (chosen over two stronger levels): barely there, like clean lines with a human touch. In the preview the wobble comes from an SVG displacement filter (see [design/nav-icons-options.html](design/nav-icons-options.html)). For the real app the icons should be drawn once as fixed paths, so they look the same everywhere and stay sharp.
 
 ## Navigation ✅ (decided 2026-12-05)
 **Timeline first.** The timeline is the app. Everything else (look back, map, albums, import, settings) sits in a **side menu you can hide**. There's no tab bar.

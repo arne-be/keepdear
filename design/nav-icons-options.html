@@ -72,7 +72,7 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wobble-strong"><feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wobble-light"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<svg width="0" height="0" style="position:absolute"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wobble-strong"><feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wobble-mid"><feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wobble-light"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <h1>Side menu &amp; icons</h1>
 <p class="intro">The timeline is the app. Everything else lives in a side menu you can hide. Pick how the menu opens (1) and which icon style it uses (2). They combine freely.</p>
@@ -171,7 +171,7 @@ function render() {
   const allNames = ['menu', ...Object.keys(ICONS).filter(n => n !== 'menu')];
   const wob = (f, size) => n => icon(n, H, size).replace('url(#wobble)', `url(#${f})`);
   document.getElementById('wob').innerHTML = [['wobble-strong', 'Before · stronger', 'The version you found too squiggly.'],
-    ['wobble', 'Now · gentle', 'The current one.'], ['wobble-light', 'Lighter', 'Barely there. Reads almost like clean lines with a human touch.']]
+    ['wobble-mid', 'Gentle', 'In between.'], ['wobble-light', '✓ Chosen · Lighter', 'Barely there. Reads almost like clean lines with a human touch. All icons on this page now use it.']]
     .map(([f, t, p]) => `<div class="card"><div class="strip" style="gap:8px">${['timeline', 'lookback', 'map', 'albums'].map(wob(f, 52)).join('')}</div>
       <div class="strip">${allNames.map(wob(f, 24)).join('')}</div>
       <div class="strip inv2" style="--knob:var(--ink)">${allNames.map(wob(f, 24)).join('')}</div>
