@@ -23,6 +23,8 @@ _Status: draft v2 (2026-12-05). Open topics are marked ❓._
 | **Secondary** | Slate | `#61676A` | `#A3A8AA` | secondary text, borders, outline buttons |
 | **Text** | Tile black / ceiling white | `#131415` | `#F5F4F1` | body text, headings |
 
+The values live in one place: [`design/tokens.json`](design/tokens.json). The logo generator reads it, and the web and iPhone apps will too (TypeScript can import JSON directly). Change a color there, not in code.
+
 Rules:
 - **Red means favorite.** Vermilion is never used for buttons, warnings or decoration, only for what you love.
 - **Orange is for doing.** Every main action is orange with black text. Never put white text on orange (only 2.5:1).
@@ -53,13 +55,20 @@ Contrast checks (WCAG minimum for normal text is 4.5:1):
 
 </details>
 
-## Logo
+## Logo ✅ (decided 2026-12-05)
+**P5 without the sun:** a single watercolor gerbera with orange petals and a vermilion heart. The full description, variants, files and usage rules are in **[logo.md](logo.md)**.
+
+![Keepdear logo with wordmark](design/logo/keepdear-lockup.svg)
+
+<details>
+<summary>How we got here</summary>
+
 - A **bouquet of flowers that looks painted in watercolor** (decided 2026-12-05): soft translucent washes, uneven edges, a little paper grain. No hard ink outlines.
 - Gerberas, which tie it to the inspiration photo, in the palette colors: orange, yellow and vermilion. The stems and leaves are a muted sage green.
 - Watercolor needs a **light background**. On tile black the washes lose their glow, so the app icon will most likely be ceiling white or white.
 - The final logo should ideally be **painted for real** (by hand or by an illustrator), then scanned and cleaned up. The SVG sketches only set the direction.
 
-### Directions ❓ (pick one)
+### Directions
 | | Concept | Feel |
 |---|---|---|
 | **W1** | Three gerberas (yellow, orange, vermilion) in a kraft-paper cone | the most "bouquet". The red flower is the favorite. |
@@ -122,12 +131,14 @@ Combinations of the shortlist:
 
 **Final comparison:** P5 · Sun behind vs. **P5 · Without sun** (same orange flower and vermilion heart, no yellow wash).
 
-❓ Final pick
+**Final pick:** P5 without the sun.
 
 The wordmark is lowercase **keepdear** next to the flowers. The typeface will be chosen together with typography.
 
+</details>
+
 ## The brand in the app (exploration, 2026-12-05)
-Based on logo **P5** (orange gerbera, vermilion heart, optional yellow sun).
+Based on logo **P5**. The sun is dropped everywhere (decided 2026-12-05).
 
 ### Logo in dark mode
 - On dark backgrounds, watercolor can't use the "multiply" look (pigment soaking into white paper). The pigment sits **on top** instead, in slightly lighter shades:
@@ -146,9 +157,9 @@ Based on logo **P5** (orange gerbera, vermilion heart, optional yellow sun).
 | Where | Idea |
 |---|---|
 | Header | small watercolor flower + **keepdear** wordmark, profile icon on the right, Favorites / All toggle (active = orange) |
-| Tab bar (footer) | Favorites = flower glyph, All = grid, Map = pin, Albums = stacked cards |
+| Tab bar (footer) | ~~Favorites = flower glyph, All = grid, Map = pin, Albums = stacked cards~~ → no tab bar, replaced by the side menu (see Navigation) |
 | Favorites | **a flower instead of a heart.** Tapping makes the petals pop open one by one ("bloom"). |
-| Pull to refresh | the watercolor flower grows and turns as you pull. On release it **bobs up and down** while loading, then a toast says "3 new photos since yesterday". |
+| Pull to refresh | ~~bobbing watercolor flower~~ → replaced by the petal-by-petal loader (see Motion) |
 | Swipe ritual | dragging a card right shows a "Keep" stamp with the flower, and left shows "Pass" |
 | Rediscovery progress | a flower of 12 petals that fill in one by one. The center turns vermilion when your whole past is rediscovered. |
 | Loading | petals light up in turn, like a spinner |
@@ -161,5 +172,85 @@ More ideas (not drawn yet):
 - **Whole year rediscovered:** a short shower of petals.
 - Respect "reduce motion": the animations turn off.
 
+## Typography ✅ (decided 2026-12-05)
+**Georgia + Nunito.** Preview: [design/typography-options.html](design/typography-options.html) (card G7).
+
+| Role | Font | Examples |
+|---|---|---|
+| **Voice:** wordmark, titles, dates as headings, names of places in the app | **Georgia** Regular | "keepdear", "December 2011", "Your last 3 weeks", menu items like "Timeline", "Look back", "Albums" |
+| **Worker:** everything functional | **Nunito** Regular / SemiBold | buttons, counts, labels, body text, settings |
+
+- Georgia's oldstyle numbers ("2011" at lowercase height) are part of the look. Keep them.
+- Nunito's rounded ends make the small text soft and cozy, which fits the watercolor flower.
+- **Availability:**
+  - Georgia is built into iOS and macOS.
+  - Nunito is free (SIL Open Font License) and gets bundled with the app and served on the web.
+  - On the web, Georgia is missing on Android and Linux. Use **Gelasio** (a free Georgia look-alike) as the fallback: `font-family: Georgia, Gelasio, serif`.
+- ❓ Type scale (exact sizes and weights) is defined during prototyping.
+
+<details>
+<summary>How we got here</summary>
+
+- **Georgia** (decided 2026-12-05) for the **wordmark** and for **titles** such as "December 2011".
+- **Why two typefaces:** a serif with personality for the few big, emotional moments (the name, dates, titles), and a quiet partner for the many small functional bits (buttons, counts, labels). The partner is plain on purpose: at 11–14 px, a font with lots of character gets harder to read and starts competing with the photos. Contrast between the two also makes the hierarchy clear without extra colors or sizes.
+- The generic partners (Inter, SF Pro, DM Sans) felt too basic. Options with more character, all with Georgia:
+
+| Option | Partner | Feel |
+|---|---|---|
+| G1 | Georgia everywhere (italic for secondary text) | printed photo album |
+| G2 | Gill Sans (built into iOS) | classic 1920s British, bookish |
+| G3 | Avenir Next (built into iOS) | warm geometric, clean |
+| G4 | Jost | Futura-like, vintage travel poster |
+| G5 | Karla | slightly quirky, handmade |
+| G6 | Georgia + DM Mono for dates and counts | film-camera date stamp, the photography angle |
+| G7 | Nunito | rounded, cozy |
+
+- **Licensing:** Georgia is built into iOS and macOS, so the iPhone app can use it directly. On the web it's missing on Android and Linux, and serving it as a webfont needs a license. Plan a close fallback (e.g. Gelasio, a free Georgia look-alike).
+
+
+</details>
+
+## Photo grid ✅ (decided 2026-12-05)
+**A · Tight, soft corners:** 3 px gaps and 4 px corner radius, three columns, grouped by month under a Georgia month title. The month title is clearly the biggest text (about 22 pt on the phone, 28 px on the computer). The count and place below it are small Nunito in slate (about 10–12). On the computer the grid has more columns (about 7). Preview: [design/ui-options.html](design/ui-options.html).
+
+## Tone of voice ✅ (decided 2026-12-05)
+**Warm and quiet.** Inviting, like a small wind-down ritual: "Take a few minutes to keep the best ones."
+- Short and gentle, no exclamation marks, no hype.
+- **Invite, don't ask.** Use calm suggestions, not hesitant questions.
+  - ✅ "Take a look back at December 2011."
+  - ✅ "Look back at December 2011."
+  - ❌ "December 2011 is waiting, if you feel like looking back."
+  - ❌ "Want to look back further?"
+- Avoid the word "reminisce". Prefer plain words like *look back*, *revisit*, *remember*.
+- Examples:
+  - opening the app: "47 new photos since 12 November. Take a few minutes to keep the best ones."
+  - after swiping: "Your last 3 weeks. 9 favorites kept."
+  - nothing new: "Nothing new since last time. Take a look back at December 2011."
+- **Language: English only** (decided 2026-12-05). All texts live in one file, so German can be added later.
+
+## Motion ✅ (decided 2026-12-05)
+**Almost none.** The app is static and instant. The simplest option.
+- **The one exception is loading:** a small flower whose **petals fill in one by one** (like the rediscovery progress), then the center turns vermilion and it starts again. This replaces the bobbing flower and floating petals.
+- The swipe movement itself stays, because it's the core interaction.
+- With "reduce motion" on, the loader shows a static flower.
+
+## Icons ✅ (decided 2026-12-05)
+**Hand-drawn.** Rounded line icons with a slight wobble, like ink on paper, so they belong with the watercolor logo. Line width 1.6 on a 24 px grid. The wobble is **light** (chosen over two stronger levels): barely there, like clean lines with a human touch. In the preview the wobble comes from an SVG displacement filter (see [design/nav-icons-options.html](design/nav-icons-options.html)). For the real app the icons should be drawn once as fixed paths, so they look the same everywhere and stay sharp.
+
+## Navigation ✅ (decided 2026-12-05)
+**Timeline first.** The timeline is the app. Everything else (look back, map, albums, import, settings) sits in a **side menu you can hide**. There's no tab bar.
+- **On the phone, the menu opens as a "tilted print"** (chosen over slide-over, icon rail and the other push-aside variations). The **whole screen** moves to the right, shrinks a little and tilts about 5°, like a photo pushed aside on a table. The menu sits underneath.
+- **It follows your finger.** Like the iPhone app switcher (pulled up from the bottom), but pulled from the **left edge**: the screen moves, shrinks and tilts continuously with the finger. Let go past about 40% and it settles open. Otherwise it falls back. Tap the pushed screen or drag it back to close.
+- **Menu items are in Georgia** with the hand-drawn icons. The current item gets a soft orange pill.
+- **On the computer: a sidebar, not the tilted print.** On a computer you want to keep scrolling the timeline while the menu is open, which the tilted print doesn't allow. Closed, the timeline fills the window. Open, the menu is a sidebar on the left and the timeline sits next to it, still fully usable. It opens with the menu icon or a keyboard shortcut.
+- **The tilted print is for the phone** (and small windows).
+- Try it: [design/nav-icons-options.html](design/nav-icons-options.html) (drag the phone).
+
+## Swipe ritual screen ❓ (in progress)
+**First question: how many photos at once?** Six working prototypes in [design/swipe-prototypes.html](design/swipe-prototypes.html): one at a time, blocks of 6, smart groups + Next, smart groups as a vertical scroll (TikTok-like), scroll and tap (a feed where scrolling past means pass), and big photo + filmstrip. "Smart groups" are photos taken within a few minutes of each other (one moment). The goal: see each photo properly and decide easily, without endless swiping.
+
+Options in [design/swipe-options.html](design/swipe-options.html): the layout (full photo / print on the table / calm card), the buttons (round icons / words / just swiping), how a swipe looks while dragging (stamp / blooming flower / quiet tilt), and the finish screen (collage / prints on the table / bouquet).
+
 ## Still to define (later)
-Typography, photo presentation, swipe interaction feel, motion, iconography, tone of voice.
+- **Map style:** explicitly postponed (2026-12-05).
+- **Swipe interaction feel:** in prototyping.

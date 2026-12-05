@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keepdear — how many photos at once? (prototypes)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap">
+<style>
+  :root { --bg:#F5F4F1; --panel:#FFFFFF; --ink:#131415; --sub:#61676A; --pri:#EE8A1A; --acc:#C8401E; --line:#E2E0DC; --page:#FFFFFF; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--page); color:var(--ink); font-family:'Nunito',sans-serif; }
+  h1 { font:400 28px Georgia,serif; margin:0 0 6px; }
+  .intro { color:var(--sub); font-size:14px; margin:0 0 14px; max-width:820px; line-height:1.5; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .tab { border:1px solid var(--line); background:var(--bg); color:var(--ink); font:600 13px 'Nunito',sans-serif; padding:8px 14px; border-radius:999px; cursor:pointer; }
+  .tab.on { background:var(--pri); border-color:var(--pri); color:#131415; }
+  .wrap { display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap; }
+  .about { max-width:340px; font-size:14px; line-height:1.55; }
+  .about h2 { font:400 22px Georgia,serif; margin:0 0 6px; }
+  .about .how { background:var(--bg); border-radius:10px; padding:10px 12px; margin:10px 0; }
+  .about .how b { font-weight:600; }
+  .restart { border:1px solid var(--sub); background:none; font:600 13px 'Nunito',sans-serif; padding:6px 14px; border-radius:999px; cursor:pointer; color:var(--ink); }
+
+  .phone { width:360px; height:740px; border-radius:40px; border:8px solid #2a2c2e; overflow:hidden; background:var(--bg); position:relative; font-size:13px; flex:none; }
+  .scr { position:absolute; inset:0; overflow:hidden; }
+  .top { position:absolute; top:0; left:0; right:0; padding:34px 18px 10px; display:flex; align-items:center; justify-content:space-between; z-index:5; background:var(--bg); }
+  .top .c { font-size:12px; color:var(--sub); }
+  .prog { position:absolute; top:62px; left:18px; right:18px; height:3px; border-radius:2px; background:var(--line); z-index:6; }
+  .prog i { display:block; height:3px; border-radius:2px; background:#F2BC1B; transition:width .25s; }
+  .gt { font:400 19px Georgia,serif; margin:0; }
+  .gs { font-size:11.5px; color:var(--sub); margin:2px 0 0; }
+  .ph { position:relative; background-size:cover; border-radius:6px; flex:none; }
+  .ph.kept { box-shadow:0 0 0 3px var(--acc); }
+  .badge { position:absolute; right:6px; bottom:6px; width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.82); display:grid; place-items:center; pointer-events:none; }
+  .ph:not(.kept) .badge .fill { display:none; } .ph.kept .badge .line { display:none; }
+  .exp { position:absolute; left:6px; bottom:6px; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,.75); display:grid; place-items:center; cursor:pointer; }
+  .btn { border:none; border-radius:999px; font:600 14px 'Nunito',sans-serif; padding:11px 22px; cursor:pointer; }
+  .btn.k { background:var(--pri); color:#131415; }
+  .btn.o { background:none; border:1px solid var(--sub); color:var(--ink); }
+  .rb { width:56px; height:56px; border-radius:50%; background:var(--panel); display:grid; place-items:center; box-shadow:0 2px 10px rgba(0,0,0,.12); cursor:pointer; border:none; }
+  .rb.s { width:40px; height:40px; }
+  .bottom { position:absolute; left:0; right:0; bottom:0; padding:12px 18px 26px; display:flex; justify-content:center; align-items:center; gap:18px; background:var(--bg); z-index:5; }
+  .pop { position:absolute; left:50%; top:45%; transform:translate(-50%,-50%) scale(.4); opacity:0; pointer-events:none; transition:transform .35s cubic-bezier(.2,1.6,.4,1), opacity .35s; z-index:8; }
+  .pop.go { transform:translate(-50%,-50%) scale(1); opacity:1; }
+  .end { position:absolute; inset:0; padding:90px 24px; text-align:left; background:var(--bg); z-index:20; }
+  .end .gt { font-size:26px; }
+  .end .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin:18px 0 24px; }
+  .end .grid i { aspect-ratio:1; border-radius:4px; background-size:cover; display:block; }
+  .viewer { position:absolute; inset:0; background:#131415; z-index:15; color:#F5F4F1; display:flex; flex-direction:column; }
+  .viewer .vt { padding:34px 18px 10px; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#A3A8AA; }
+  .viewer .vp { flex:1; display:flex; align-items:center; justify-content:center; }
+  .viewer .vb { padding:14px 18px 30px; display:flex; justify-content:center; }
+  .hint { font-size:11px; color:var(--sub); text-align:center; }
+  .noscroll::-webkit-scrollbar { display:none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+</svg>
+
+<h1>How many photos at once?</h1>
+<p class="intro">Six working prototypes for the swipe ritual, all with the same <span id="np">31</span> new photos from <span id="nm">12</span> moments (shots from one moment look alike). Try each one and notice: can you see the photos properly, is it easy to decide, and does it feel like swiping forever?</p>
+<div class="tabs" id="tabs"></div>
+<div class="wrap">
+  <div class="phone" id="phone"></div>
+  <div class="about" id="about"></div>
+</div>
+
+<script>
+// ---------- shared: a fake photo set in 12 moments ----------
+const SCENES = [
+  { sky: ['#9DB7CC', '#C9D6DE'], g: ['#B9A88A', '#8E7F63'], h: 58 },
+  { sky: ['#E9B98A', '#C97F5B'], g: ['#5C4A3F', '#3E342D'], h: 62, sun: '#F6D48A' },
+  { sky: ['#C9D9C0', '#9DB08A'], g: ['#5E7A5A', '#41573F'], h: 48, trees: true },
+  { sky: ['#8D9BA6', '#C8CDD0'], g: ['#B8B2A6', '#9A9488'], h: 80, subj: ['#E5C3A4', '#7C6A86'] },
+  { sky: ['#2E3A4F', '#6C6F86'], g: ['#E2A86B', '#B9784A'], h: 55, lights: true },
+  { sky: ['#D9E2E6', '#A9B9C2'], g: ['#7C8F78', '#56684F'], h: 45 },
+  { sky: ['#8EC3D9', '#CDE6EE'], g: ['#3F7FA0', '#E8D7B0'], h: 50, sun: '#FFF3C4' },
+  { sky: ['#C9A27E', '#A27F62'], g: ['#6B5040', '#4A372C'], h: 70, lamp: '#F7D9A0', subj: ['#E0B896', '#5E6E7A'] },
+];
+function scene(s, v) {
+  const p = [];
+  if (s.sun) p.push(`radial-gradient(circle at ${50 + v * 7}% ${24 + v * 2}%, ${s.sun} 0 7%, transparent 7.5%)`);
+  if (s.lamp) p.push(`radial-gradient(circle at ${24 + v * 4}% 30%, ${s.lamp} 0 5%, transparent 20%)`);
+  if (s.subj) { const x = 38 + v * 6; p.push(`radial-gradient(ellipse 13% 9% at ${x}% ${44 - v}%, ${s.subj[0]} 97%, transparent 100%)`, `radial-gradient(ellipse 27% 22% at ${x}% 88%, ${s.subj[1]} 97%, transparent 100%)`); }
+  if (s.trees) p.push(`radial-gradient(ellipse 16% 30% at ${18 + v * 9}% 46%, #4E6A4A 97%, transparent 100%)`, `radial-gradient(ellipse 12% 22% at ${70 - v * 5}% 50%, #5B7A56 97%, transparent 100%)`);
+  if (s.lights) p.push(...[0, 1, 2].map(k => `radial-gradient(circle at ${20 + k * 25 + v * 4}% 54%, #F6D48A 0 1.4%, transparent 2%)`));
+  const h = s.h + (v % 2 ? 2 : -2);
+  p.push(`linear-gradient(180deg, ${s.sky[0]}, ${s.sky[1]} ${h}%, ${s.g[0]} ${h + 0.5}%, ${s.g[1]})`);
+  return p.join(',');
+}
+// [scene, how many, day, time, place, minutes the burst spans]
+const MOMENTS = [
+  [0, 1, 'Saturday 12 November', '10:14', 'Tempelhofer Feld', 0],
+  [3, 4, 'Saturday 12 November', '13:40', 'Café Liebling', 1],
+  [1, 6, 'Saturday 12 November', '16:52', 'Landwehrkanal', 3],
+  [5, 1, 'Sunday 13 November', '09:05', 'Grunewald', 0],
+  [2, 3, 'Sunday 13 November', '11:20', 'Grunewald', 1],
+  [7, 2, 'Wednesday 16 November', '19:33', 'Home', 1],
+  [4, 5, 'Friday 18 November', '17:01', 'Oberbaumbrücke', 2],
+  [6, 1, 'Saturday 19 November', '12:12', 'Wannsee', 0],
+  [3, 2, 'Saturday 19 November', '20:45', 'Neukölln', 1],
+  [0, 1, 'Tuesday 22 November', '08:10', 'Berlin', 0],
+  [1, 4, 'Friday 25 November', '16:30', 'Teufelsberg', 2],
+  [7, 1, 'Sunday 27 November', '18:02', 'Home', 0],
+];
+const PHOTOS = [], GROUPS = [];
+// window.REAL (set by a private, git-ignored build with your own photos) replaces the placeholders
+const SRC = window.REAL || MOMENTS.map(([sc, n, day, time, place, span], g) =>
+  ({ day, time, place, span, photos: Array.from({ length: n }, (_, v) => ({ bg: scene(SCENES[sc], v + (g % 3)), ar: 3 / 4 })) }));
+SRC.forEach((m, g) => {
+  const ids = [];
+  m.photos.forEach(ph => { ids.push(PHOTOS.length); PHOTOS.push({ id: PHOTOS.length, g, bg: ph.bg || `url(${ph.src})`, ar: ph.ar, day: m.day, time: m.time, place: m.place }); });
+  GROUPS.push({ ids, day: m.day, time: m.time, place: m.place, span: m.span });
+});
+// the largest box with the photo's own shape that fits W x H, so big views never crop
+const fit = (p, W, H) => { const w = Math.min(W, H * p.ar); return { w: Math.round(w), h: Math.round(w / p.ar) }; };
+const groupLine = G => G.ids.length > 1 ? `${G.ids.length} photos within ${G.span <= 1 ? 'a minute' : G.span + ' minutes'}` : '1 photo';
+
+// ---------- shared helpers ----------
+// flower symbols: outline = one outer silhouette + dividers (no crossing lines), filled = orange petals + vermilion heart
+(() => {
+  const P = [0,1,2,3,4,5,6,7].map(i => `<ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(${i * 45} 12 12)"/>`).join('');
+  const D = [0,1,2,3,4,5,6,7].map(i => `<path d="M12 5v3.8" transform="rotate(${i * 45 + 22.5} 12 12)"/>`).join('');
+  document.querySelector('defs').insertAdjacentHTML('beforeend',
+    `<mask id="kd-o" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><g fill="none" stroke="#fff" stroke-width="2.6">${P}</g><g fill="#000">${P}<circle cx="12" cy="12" r="3.2"/></g></mask>`
+    + `<symbol id="fl-line" viewBox="0 0 24 24"><rect width="24" height="24" fill="currentColor" mask="url(#kd-o)"/><g fill="none" stroke="currentColor" stroke-width="1.3">${D}<circle cx="12" cy="12" r="3.2"/></g></symbol>`
+    + `<symbol id="fl-fill" viewBox="0 0 24 24"><g fill="#EE8A1A">${P}</g><circle cx="12" cy="12" r="3.2" fill="#C8401E"/></symbol>`);
+})();
+const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+const fl = (size, filled) => `<svg width="${size}" height="${size}" ${filled ? '' : 'style="color:var(--sub)"'}><use href="#fl-${filled ? 'fill' : 'line'}"/></svg>`;
+const icon = (d, size = 20, color = 'currentColor') => `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><g fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble)">${d}</g></svg>`;
+const X = '<path d="M7 7l10 10M17 7L7 17"/>', UNDO = '<path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/>', EXPAND = '<path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/>', NEXT = '<path d="M5 12h14M13 6l6 6-6 6"/>';
+const badge = () => `<span class="badge"><span class="line">${fl(16, false)}</span><span class="fill">${fl(16, true)}</span></span>`;
+let kept = new Set();
+const toggle = (id) => kept.has(id) ? kept.delete(id) : kept.add(id);
+
+function pop(root) {  // a flower that pops when you keep something
+  const p = $(`<div class="pop">${fl(84, true)}</div>`); root.appendChild(p);
+  requestAnimationFrame(() => p.classList.add('go'));
+  setTimeout(() => { p.style.opacity = 0; setTimeout(() => p.remove(), 300); }, 450);
+}
+function endScreen(root) {
+  const ids = [...kept];
+  root.appendChild($(`<div class="end"><p class="gt">${window.REAL_TITLE || 'Your last 3 weeks'}</p>
+    <p class="gs" style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13px">${fl(16, true)}${ids.length} favorites kept · ${PHOTOS.length} photos looked at</p>
+    <div class="grid">${ids.map(i => `<i style="background:${PHOTOS[i].bg}"></i>`).join('')}</div>
+    <button class="btn k" onclick="start(cur)">Start again</button></div>`));
+}
+// tap toggles keep; press and hold (or the corner arrows) opens the photo large
+function tapOrHold(el, onTap, onHold) {
+  let t = null, held = false;
+  el.addEventListener('pointerdown', () => { held = false; t = setTimeout(() => { held = true; onHold(); }, 420); });
+  el.addEventListener('pointerup', () => clearTimeout(t));
+  el.addEventListener('pointerleave', () => clearTimeout(t));
+  el.addEventListener('click', e => { if (!held && !e.target.closest('.exp')) onTap(); });
+}
+// full-screen look at a set of photos: tap left/right half to move, flower to keep
+function viewer(root, ids, i, onClose) {
+  const v = $(`<div class="viewer"><div class="vt"><span class="x" style="cursor:pointer;color:#F5F4F1">${icon(X, 20)}</span><span class="n"></span></div>
+    <div class="vp"><div class="ph big" style="width:100%;aspect-ratio:3/4;border-radius:0"></div></div>
+    <div class="vb"><button class="rb k"></button></div></div>`);
+  const draw = () => {
+    const p = PHOTOS[ids[i]]; const bg = v.querySelector('.big'); bg.style.background = p.bg; bg.style.backgroundSize = 'cover'; bg.style.aspectRatio = p.ar;
+    v.querySelector('.n').textContent = ids.length > 1 ? `${i + 1} of ${ids.length}` : '';
+    v.querySelector('.k').innerHTML = fl(26, kept.has(p.id));
+  };
+  v.querySelector('.big').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); i = Math.max(0, Math.min(ids.length - 1, i + (e.clientX - r.left < r.width / 2 ? -1 : 1))); draw(); };
+  v.querySelector('.k').onclick = () => { toggle(ids[i]); if (kept.has(ids[i])) pop(v); draw(); };
+  v.querySelector('.x').onclick = () => { v.remove(); onClose(); };
+  root.appendChild(v); draw();
+}
+// a tile you can tap to keep and hold to see large
+function tile(root, id, ids, style, redraw) {
+  const el = $(`<div class="ph${kept.has(id) ? ' kept' : ''}" style="background:${PHOTOS[id].bg};background-size:cover;${style}">${badge()}<span class="exp">${icon(EXPAND, 14, '#131415')}</span></div>`);
+  const open = () => viewer(root, ids, ids.indexOf(id), redraw);
+  tapOrHold(el, () => { toggle(id); el.classList.toggle('kept', kept.has(id)); }, open);
+  el.querySelector('.exp').onclick = open;
+  return el;
+}
+const topBar = (left, right) => `<div class="top"><span>${left}</span><span class="c">${right}</span></div>`;
+const prog = (f) => `<div class="prog"><i style="width:${Math.round(f * 100)}%"></i></div>`;
+
+// ---------- 1 · one at a time ----------
+function p1(root) {
+  let i = 0; const hist = [];
+  const draw = () => {
+    if (i >= PHOTOS.length) return endScreen(root);
+    const p = PHOTOS[i], f = fit(p, 308, 420);
+    root.innerHTML = topBar(icon(X, 20), `${i + 1} of ${PHOTOS.length}`) + prog(i / PHOTOS.length) + `
+      <div class="ph card" style="position:absolute;left:${(344 - f.w) / 2}px;top:${84 + (420 - f.h) / 2}px;width:${f.w}px;height:${f.h}px;background:${p.bg};background-size:cover;touch-action:none;cursor:grab;border-radius:12px"></div>
+      <div style="position:absolute;left:20px;top:524px"><p class="gt">${p.day}</p><p class="gs">${p.time} · ${p.place}</p></div>
+      <div class="bottom"><button class="rb pass">${icon(X, 22)}</button><button class="rb s undo">${icon(UNDO, 16)}</button><button class="rb keep">${fl(26, true)}</button></div>`;
+    const c = root.querySelector('.card');
+    let x0 = null, dx = 0;
+    const decide = (keep) => { if (keep) { kept.add(p.id); pop(root); } hist.push(p.id); c.style.transition = 'transform .25s'; c.style.transform = `translateX(${keep ? 420 : -420}px) rotate(${keep ? 18 : -18}deg)`; setTimeout(() => { i++; draw(); }, 230); };
+    c.onpointerdown = e => { x0 = e.clientX; c.setPointerCapture(e.pointerId); };
+    c.onpointermove = e => { if (x0 === null) return; dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx / 14}deg)`; };
+    c.onpointerup = () => { if (x0 === null) return; x0 = null; if (Math.abs(dx) > 90) decide(dx > 0); else { c.style.transition = 'transform .25s'; c.style.transform = ''; } dx = 0; };
+    root.querySelector('.pass').onclick = () => decide(false);
+    root.querySelector('.keep').onclick = () => decide(true);
+    root.querySelector('.undo').onclick = () => { if (!hist.length) return; const id = hist.pop(); kept.delete(id); i = id; draw(); };
+  };
+  draw();
+}
+
+// ---------- 2 · fixed blocks of 6 ----------
+function p2(root) {
+  let b = 0; const N = 6, blocks = Math.ceil(PHOTOS.length / N);
+  const draw = () => {
+    if (b >= blocks) return endScreen(root);
+    const ids = PHOTOS.slice(b * N, b * N + N).map(p => p.id);
+    root.innerHTML = topBar(icon(X, 20), `Block ${b + 1} of ${blocks}`) + prog(b / blocks) + `
+      <div style="position:absolute;left:18px;right:18px;top:80px"><p class="gt">Tap your favorites</p><p class="gs">Hold a photo to see it large.</p></div>
+      <div class="grid" style="position:absolute;left:14px;right:14px;top:138px;display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>
+      <div class="bottom"><span class="hint kc"></span><button class="btn k nx">Next</button></div>`;
+    const grid = root.querySelector('.grid');
+    ids.forEach(id => grid.appendChild(tile(root, id, ids, 'aspect-ratio:1', draw)));
+    const upd = () => root.querySelector('.kc').textContent = `${ids.filter(id => kept.has(id)).length} kept`;
+    grid.addEventListener('click', () => setTimeout(upd)); upd();
+    root.querySelector('.nx').onclick = () => { b++; draw(); };
+  };
+  draw();
+}
+
+// ---------- 3 · smart groups + next ----------
+function p3(root) {
+  let g = 0;
+  const draw = () => {
+    if (g >= GROUPS.length) return endScreen(root);
+    const G = GROUPS[g], n = G.ids.length;
+    const cols = n === 1 ? 1 : n <= 4 ? 2 : 2, ar = n === 1 ? '3/4' : n === 2 ? '3/4' : '1';
+    const single = n === 1;
+    root.innerHTML = topBar(icon(X, 20), `Moment ${g + 1} of ${GROUPS.length}`) + prog(g / GROUPS.length) + `
+      <div style="position:absolute;left:18px;right:18px;top:80px"><p class="gt">${G.day}</p><p class="gs">${G.time} · ${G.place} · ${groupLine(G)}</p></div>
+      <div class="grid" style="position:absolute;left:${single ? 34 : 14}px;right:${single ? 34 : 14}px;top:140px;display:grid;grid-template-columns:repeat(${cols},1fr);gap:6px"></div>
+      <div class="bottom"><span class="hint kc"></span><button class="btn k nx">Next</button></div>`;
+    const grid = root.querySelector('.grid');
+    G.ids.forEach(id => grid.appendChild(tile(root, id, G.ids, `aspect-ratio:${ar}`, draw)));
+    const upd = () => root.querySelector('.kc').textContent = single ? 'Tap to keep' : `${G.ids.filter(id => kept.has(id)).length} of ${n} kept`;
+    grid.addEventListener('click', () => setTimeout(upd)); upd();
+    root.querySelector('.nx').onclick = () => { g++; draw(); };
+  };
+  draw();
+}
+
+// ---------- 4 · smart groups, scroll down (one moment per screen) ----------
+function p4(root) {
+  root.innerHTML = `<div class="feed noscroll" style="position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;background:#131415"></div>
+    <div style="position:absolute;top:30px;left:18px;right:18px;display:flex;justify-content:space-between;color:#F5F4F1;z-index:6;pointer-events:none"><span>${icon(X, 20)}</span><span class="c" style="font-size:12px;color:#E2E0DC"></span></div>`;
+  const feed = root.querySelector('.feed'), counter = root.querySelector('.c');
+  GROUPS.forEach((G, g) => {
+    const sec = $(`<section style="height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;color:#F5F4F1">
+      <div class="car noscroll" style="position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory"></div>
+      <div style="position:absolute;left:18px;right:80px;bottom:46px;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.5)"><p class="gt">${G.day}</p><p class="gs" style="color:#E2E0DC">${G.time} · ${G.place} · ${groupLine(G)}</p></div>
+      <div class="dots" style="position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none"></div>
+      <button class="rb k" style="position:absolute;right:16px;bottom:120px;background:rgba(255,255,255,.9)"></button>
+      ${g === 0 ? '<div style="position:absolute;top:80px;left:0;right:0;text-align:center;font-size:11px;color:#E2E0DC;pointer-events:none">swipe sideways within a moment · scroll down for the next</div>' : ''}</section>`);
+    const car = sec.querySelector('.car'), dots = sec.querySelector('.dots'), k = sec.querySelector('.k');
+    G.ids.forEach(id => car.appendChild($(`<div style="flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center"><div class="ph" data-id="${id}" style="width:100%;aspect-ratio:${PHOTOS[id].ar};border-radius:0;background:${PHOTOS[id].bg};background-size:cover"></div></div>`)));
+    const idx = () => Math.round(car.scrollLeft / car.clientWidth);
+    const draw = () => {
+      const cur = G.ids[idx()];
+      k.innerHTML = fl(28, kept.has(cur));
+      dots.innerHTML = G.ids.length > 1 ? G.ids.map((id, j) => `<i style="width:6px;height:6px;border-radius:50%;display:block;background:${kept.has(id) ? '#E5603A' : j === idx() ? '#F5F4F1' : 'rgba(245,244,241,.4)'}"></i>`).join('') : '';
+    };
+    const keep = () => { const id = G.ids[idx()]; toggle(id); if (kept.has(id)) pop(root); draw(); };
+    car.addEventListener('scroll', draw); k.onclick = keep; car.addEventListener('dblclick', keep);
+    feed.appendChild(sec); draw();
+  });
+  const done = $(`<section style="height:100%;scroll-snap-align:start;position:relative"></section>`); feed.appendChild(done);
+  let ended = false;
+  feed.addEventListener('scroll', () => {
+    const g = Math.round(feed.scrollTop / feed.clientHeight);
+    counter.textContent = g < GROUPS.length ? `Moment ${g + 1} of ${GROUPS.length}` : '';
+    if (g >= GROUPS.length && !ended) { ended = true; endScreen(root); }
+  });
+  counter.textContent = `Moment 1 of ${GROUPS.length}`;
+}
+
+// ---------- 5 · scroll and tap (a calm feed; tap only what you love) ----------
+function p5(root) {
+  root.innerHTML = topBar(icon(X, 20), '') + prog(0) + `<div class="feed noscroll" style="position:absolute;top:70px;left:0;right:0;bottom:0;overflow-y:auto;padding:12px 14px 40px"></div>`;
+  const feed = root.querySelector('.feed');
+  feed.appendChild($(`<p class="hint" style="margin:0 0 14px">Scroll through. Double-tap (or tap the flower) on what you love. Everything else passes.</p>`));
+  GROUPS.forEach(G => {
+    feed.appendChild($(`<div style="margin:18px 4px 8px"><p class="gt" style="font-size:16px">${G.day}</p><p class="gs">${G.time} · ${G.place}</p></div>`));
+    G.ids.forEach(id => {
+      const el = $(`<div class="ph" data-id="${id}" style="width:100%;aspect-ratio:${PHOTOS[id].ar};margin-bottom:6px;background:${PHOTOS[id].bg};background-size:cover;border-radius:8px">
+        <button style="position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.85);display:grid;place-items:center;cursor:pointer" class="kb">${fl(24, false)}</button></div>`);
+      const set = () => { el.classList.toggle('kept', kept.has(id)); el.querySelector('.kb').innerHTML = fl(24, kept.has(id)); };
+      const keep = () => { toggle(id); if (kept.has(id)) pop(root); set(); };
+      el.addEventListener('dblclick', keep); el.querySelector('.kb').onclick = e => { e.stopPropagation(); keep(); };
+      feed.appendChild(el);
+    });
+  });
+  const fin = $(`<div style="padding:24px 4px;text-align:center"><button class="btn k">I'm done</button></div>`); feed.appendChild(fin);
+  fin.querySelector('button').onclick = () => endScreen(root);
+  const els = [...feed.querySelectorAll('.ph')];
+  feed.addEventListener('scroll', () => {
+    const seen = els.filter(e => e.offsetTop + e.offsetHeight * 0.5 < feed.scrollTop + feed.clientHeight).length;
+    root.querySelector('.c').textContent = `${seen} of ${PHOTOS.length} looked at`;
+    root.querySelector('.prog i').style.width = `${seen / PHOTOS.length * 100}%`;
+  });
+  feed.dispatchEvent(new Event('scroll'));
+}
+
+// ---------- 6 · big photo + filmstrip (one moment at a time) ----------
+function p6(root) {
+  let g = 0, i = 0;
+  const draw = () => {
+    if (g >= GROUPS.length) return endScreen(root);
+    const G = GROUPS[g], id = G.ids[i], n = G.ids.length, f = fit(PHOTOS[id], 316, 420);
+    root.innerHTML = topBar(icon(X, 20), `Moment ${g + 1} of ${GROUPS.length}`) + prog(g / GROUPS.length) + `
+      <div style="position:absolute;left:18px;right:18px;top:78px"><p class="gt">${G.day}</p><p class="gs">${G.time} · ${G.place} · ${groupLine(G)}</p></div>
+      <div class="ph big${kept.has(id) ? ' kept' : ''}" style="position:absolute;left:${(344 - f.w) / 2}px;top:${132 + (420 - f.h) / 2}px;width:${f.w}px;height:${f.h}px;background:${PHOTOS[id].bg};background-size:cover;border-radius:10px;cursor:pointer"></div>
+      <div class="strip noscroll" style="position:absolute;left:14px;right:14px;top:574px;display:flex;gap:6px;overflow-x:auto"></div>
+      <div class="bottom"><button class="rb k">${fl(26, kept.has(id))}</button><button class="btn o nx" style="display:flex;align-items:center;gap:6px">${g === GROUPS.length - 1 ? 'Finish' : 'Next moment'}${icon(NEXT, 16)}</button></div>`;
+    const strip = root.querySelector('.strip');
+    if (n > 1) G.ids.forEach((pid, j) => {
+      const t = $(`<div class="ph${kept.has(pid) ? ' kept' : ''}" style="width:50px;height:50px;background:${PHOTOS[pid].bg};background-size:cover;cursor:pointer;opacity:${j === i ? 1 : .65};outline:${j === i ? '2px solid var(--ink)' : 'none'};outline-offset:2px"></div>`);
+      t.onclick = () => { i = j; draw(); }; strip.appendChild(t);
+    });
+    const big = root.querySelector('.big');
+    big.onclick = e => { const r = big.getBoundingClientRect(); i = Math.max(0, Math.min(n - 1, i + (e.clientX - r.left < r.width / 2 ? -1 : 1))); draw(); };
+    root.querySelector('.k').onclick = () => { toggle(id); if (kept.has(id)) pop(root); draw(); };
+    root.querySelector('.nx').onclick = () => { g++; i = 0; draw(); };
+  };
+  draw();
+}
+
+// ---------- page ----------
+const PROTOS = [
+  ['1 · One at a time', p1, 'Every photo on its own, big. Swipe right to keep, left to pass, or use the buttons.', '<b>Try:</b> drag the photo, or tap × / flower. Undo brings back the last one.', `Simple and focused, but ${PHOTOS.length} decisions in a row. With 500 new photos it becomes swiping, swiping, swiping.`],
+  ['2 · Blocks of 6', p2, 'Six photos at a time in a grid. Tap the ones you love, then Next. The rest pass.', '<b>Try:</b> tap to keep, hold (or the arrows in the corner) to see a photo large, then Next.', 'Fewer steps. But the blocks ignore moments: a burst can be split across two blocks.'],
+  ['3 · Smart groups + Next', p3, 'Photos taken close together come as one moment. Pick your favorites within it, then Next.', '<b>Try:</b> tap to keep, hold to see large, then Next. Single photos show big.', 'Comparing similar shots is easy, and the number of steps follows your life, not a fixed count.'],
+  ['4 · Smart groups, scroll down', p4, 'One moment per full screen, like TikTok. Swipe sideways through the shots of a moment, scroll down for the next.', '<b>Try:</b> scroll down. Swipe sideways in a moment. Double-tap or the flower to keep.', 'Photos are huge and it flows. But it\'s easy to scroll past without really deciding.'],
+  ['5 · Scroll and tap', p5, 'My idea: a calm vertical feed, like flipping through an album. You only act on what you love. Scrolling past means pass.', '<b>Try:</b> scroll, double-tap or tap the flower on the ones you love, then "I\'m done".', 'The least effort per photo: no "no" decisions at all. Risk: you skim instead of really looking.'],
+  ['6 · Big photo + filmstrip', p6, 'My idea: one moment at a time. A big photo on top and the moment\'s other shots in a strip below, to compare the burst.', '<b>Try:</b> tap the left/right half or the strip to move, flower to keep, then Next moment.', 'Best for picking the best shot of a burst while still seeing it large. A bit more tapping for single photos.'],
+];
+let cur = 0;
+function start(n) {
+  cur = n; kept = new Set();
+  const [name, fn, what, how, take] = PROTOS[n];
+  document.querySelectorAll('.tab').forEach((t, j) => t.classList.toggle('on', j === n));
+  const phone = document.getElementById('phone'); phone.innerHTML = '<div class="scr"></div>';
+  fn(phone.firstChild);
+  document.getElementById('about').innerHTML = `<h2>${name}</h2><p>${what}</p><div class="how">${how}</div><p style="color:var(--sub)">${take}</p><button class="restart" onclick="start(cur)">Start again</button>`;
+}
+document.getElementById('tabs').innerHTML = PROTOS.map((p, j) => `<button class="tab" onclick="start(${j})">${p[0]}</button>`).join('');
+document.getElementById('np').textContent = PHOTOS.length; document.getElementById('nm').textContent = GROUPS.length;
+start(0);
+</script>
+</body>
+</html>
