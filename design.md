@@ -126,5 +126,40 @@ Combinations of the shortlist:
 
 The wordmark is lowercase **keepdear** next to the flowers. The typeface will be chosen together with typography.
 
+## The brand in the app (exploration, 2026-12-05)
+Based on logo **P5** (orange gerbera, vermilion heart, optional yellow sun).
+
+### Logo in dark mode
+- On dark backgrounds, watercolor can't use the "multiply" look (pigment soaking into white paper). The pigment sits **on top** instead, in slightly lighter shades:
+  - petals `#F29A3A`
+  - heart in the dark-mode vermilion `#E5603A`
+  - a **yellow** center dot instead of black
+  - stems `#9DAE72`
+  - the sun wash at lower opacity (22%)
+- There's a faint light paper grain on dark.
+
+### Two levels of flower
+- **Watercolor logo:** for brand moments. The header wordmark, the app icon, the splash screen and the pull-to-refresh animation.
+- **Flat gerbera glyph:** for small UI icons. 8 petals plus a center, filled orange with a vermilion center when active, outlined when inactive. Watercolor turns muddy at 16–24 px.
+
+### Ideas being explored
+| Where | Idea |
+|---|---|
+| Header | small watercolor flower + **keepdear** wordmark, profile icon on the right, Favorites / All toggle (active = orange) |
+| Tab bar (footer) | Favorites = flower glyph, All = grid, Map = pin, Albums = stacked cards |
+| Favorites | **a flower instead of a heart.** Tapping makes the petals pop open one by one ("bloom"). |
+| Pull to refresh | the watercolor flower grows and turns as you pull. On release it **bobs up and down** while loading, then a toast says "3 new photos since yesterday". |
+| Swipe ritual | dragging a card right shows a "Keep" stamp with the flower, and left shows "Pass" |
+| Rediscovery progress | a flower of 12 petals that fill in one by one. The center turns vermilion when your whole past is rediscovered. |
+| Loading | petals light up in turn, like a spinner |
+
+More ideas (not drawn yet):
+- **Splash screen:** the flower blooms open when the app starts.
+- **End of the swipe ritual:** each new favorite adds a flower to a **bouquet** that grows, a nod to the paper-cone concept.
+- **Map:** pins are small flowers, and clusters are bouquets with a count.
+- **Empty state:** a lone stem with no bloom. "Nothing new since last time."
+- **Whole year rediscovered:** a short shower of petals.
+- Respect "reduce motion": the animations turn off.
+
 ## Still to define (later)
 Typography, photo presentation, swipe interaction feel, motion, iconography, tone of voice.
