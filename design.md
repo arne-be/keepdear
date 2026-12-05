@@ -157,7 +157,7 @@ Based on logo **P5**. The sun is dropped everywhere (decided 2026-12-05).
 | Header | small watercolor flower + **keepdear** wordmark, profile icon on the right, Favorites / All toggle (active = orange) |
 | Tab bar (footer) | Favorites = flower glyph, All = grid, Map = pin, Albums = stacked cards |
 | Favorites | **a flower instead of a heart.** Tapping makes the petals pop open one by one ("bloom"). |
-| Pull to refresh | the watercolor flower grows and turns as you pull. On release it **bobs up and down** while loading, then a toast says "3 new photos since yesterday". |
+| Pull to refresh | ~~bobbing watercolor flower~~ → replaced by the petal-by-petal loader (see Motion) |
 | Swipe ritual | dragging a card right shows a "Keep" stamp with the flower, and left shows "Pass" |
 | Rediscovery progress | a flower of 12 petals that fill in one by one. The center turns vermilion when your whole past is rediscovered. |
 | Loading | petals light up in turn, like a spinner |
@@ -208,5 +208,29 @@ More ideas (not drawn yet):
 
 </details>
 
+## Photo grid ✅ (decided 2026-12-05)
+**A · Tight, soft corners:** 3 px gaps and 4 px corner radius, three columns, grouped by month under a Georgia month title. Preview: [design/ui-options.html](design/ui-options.html).
+
+## Tone of voice ✅ (decided 2026-12-05)
+**Warm and quiet.** Inviting, like a small wind-down ritual: "Take a few minutes to keep the best ones."
+- Short and gentle, no exclamation marks, no hype.
+- **Invite, don't ask.** Use calm suggestions, not hesitant questions.
+  - ✅ "Take a look back at December 2011."
+  - ✅ "Look back at December 2011."
+  - ❌ "December 2011 is waiting, if you feel like looking back."
+  - ❌ "Want to look back further?"
+- Avoid the word "reminisce". Prefer plain words like *look back*, *revisit*, *remember*.
+- Examples:
+  - opening the app: "47 new photos since 12 November. Take a few minutes to keep the best ones."
+  - after swiping: "Your last 3 weeks. 9 favorites kept."
+  - nothing new: "Nothing new since last time. Take a look back at December 2011."
+- ❓ **Language:** English only, or English + German? (Write all texts so German can be added later.)
+
+## Motion ✅ (decided 2026-12-05)
+**Almost none.** The app is static and instant. The simplest option.
+- **The one exception is loading:** a small flower whose **petals fill in one by one** (like the rediscovery progress), then the center turns vermilion and it starts again. This replaces the bobbing flower and floating petals.
+- The swipe movement itself stays, because it's the core interaction.
+- With "reduce motion" on, the loader shows a static flower.
+
 ## Still to define (later)
-Photo presentation, swipe interaction feel, motion, iconography, tone of voice.
+Swipe interaction feel (in prototyping), the full icon set (the tab bar icons and the flower glyph exist).
