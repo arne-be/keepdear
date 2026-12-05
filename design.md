@@ -246,6 +246,9 @@ More ideas (not drawn yet):
 - **The tilted print is for the phone** (and small windows).
 - Try it: [design/nav-icons-options.html](design/nav-icons-options.html) (drag the phone).
 
+## Swipe ritual screen ❓ (in progress)
+Options in [design/swipe-options.html](design/swipe-options.html): the layout (full photo / print on the table / calm card), the buttons (round icons / words / just swiping), how a swipe looks while dragging (stamp / blooming flower / quiet tilt), and the finish screen (collage / prints on the table / bouquet).
+
 ## Still to define (later)
 - **Map style:** explicitly postponed (2026-12-05).
 - **Swipe interaction feel:** in prototyping.

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keepdear — swipe ritual options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap">
+<style>
+  :root { --bg:#F5F4F1; --panel:#FFFFFF; --ink:#131415; --sub:#61676A; --pri:#EE8A1A; --acc:#C8401E; --line:#E2E0DC; --page:#FFFFFF; --frame:#FFFFFF; }
+  body.dark { --bg:#131415; --panel:#1E2022; --ink:#F5F4F1; --sub:#A3A8AA; --acc:#E5603A; --line:#2A2C2E; --page:#0B0C0D; --frame:#E9E6E0; }
+  body { margin:0; padding:28px; background:var(--page); color:var(--ink); font-family:'Nunito',sans-serif; }
+  h1 { font:400 30px Georgia,serif; margin:0 0 6px; }
+  h2 { font:400 23px Georgia,serif; margin:36px 0 4px; }
+  .intro { color:var(--sub); font-size:14px; margin:0 0 14px; max-width:780px; line-height:1.5; }
+  .toggle { border:1px solid var(--sub); background:none; color:var(--ink); font:600 13px 'Nunito',sans-serif; padding:6px 14px; border-radius:999px; cursor:pointer; }
+  .row { display:flex; flex-wrap:wrap; gap:22px; }
+  .card { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card > h3 { font:600 15px 'Nunito',sans-serif; margin:12px 0 2px; }
+  .card > p { font-size:13px; color:var(--sub); margin:0; max-width:230px; line-height:1.45; }
+
+  .phone { width:220px; height:452px; border-radius:30px; border:6px solid #2a2c2e; overflow:hidden; background:var(--bg); position:relative; font-size:11px; color:var(--ink); }
+  .phone .hd { position:absolute; top:24px; left:14px; right:14px; display:flex; align-items:center; justify-content:space-between; z-index:3; }
+  .count { font-size:11px; color:var(--sub); }
+  .bar { position:absolute; top:52px; left:14px; right:14px; height:3px; border-radius:2px; background:var(--line); z-index:3; }
+  .bar i { display:block; height:3px; width:26%; border-radius:2px; background:#F2BC1B; }
+  .photo { position:absolute; background-size:cover; }
+  .print { border:7px solid var(--frame); border-bottom-width:28px; border-radius:3px; box-shadow:0 6px 18px rgba(0,0,0,.16); background-clip:padding-box; }
+  .date { font:400 18px Georgia,serif; margin:0; }
+  .place { font-size:11px; color:var(--sub); margin:2px 0 0; }
+  .btns { position:absolute; left:0; right:0; display:flex; justify-content:center; align-items:center; gap:18px; z-index:3; }
+  .rb { width:50px; height:50px; border-radius:50%; background:var(--panel); display:grid; place-items:center; box-shadow:0 2px 8px rgba(0,0,0,.1); color:var(--ink); }
+  .rb.s { width:34px; height:34px; }
+  .pill { padding:9px 18px; border-radius:999px; font:600 13px 'Nunito',sans-serif; display:inline-flex; align-items:center; gap:6px; }
+  .pill.o { border:1px solid var(--sub); color:var(--ink); }
+  .pill.k { background:var(--pri); color:#131415; }
+  .drag { touch-action:none; cursor:grab; user-select:none; }
+  .stamp { position:absolute; top:22px; padding:4px 10px; border:2.5px solid; border-radius:6px; font:400 22px Georgia,serif; opacity:0; display:flex; align-items:center; gap:5px; background:rgba(255,255,255,.7); }
+  .stamp.keep { left:14px; color:#C8401E; transform:rotate(-12deg); }
+  .stamp.pass { right:14px; color:#61676A; transform:rotate(12deg); }
+  .hint { position:absolute; bottom:8px; left:0; right:0; text-align:center; font-size:10px; color:var(--sub); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter>
+<clipPath id="wedge"><polygon points="12,12 7.03,0 16.97,0"/></clipPath></svg>
+
+<h1>The swipe ritual</h1>
+<p class="intro">"47 new photos since 12 November." You go through them oldest first: right keeps it as a favorite, left passes, and you can undo the last one. Four choices: the layout (1), the buttons (2), how a swipe feels while you drag (3, try it) and the finish screen (4). They combine freely.</p>
+<button class="toggle" onclick="document.body.classList.toggle('dark');render()">Light / dark</button>
+
+<h2>1 · Layout</h2>
+<p class="intro">How the photo sits on the screen.</p>
+<div class="row" id="layout"></div>
+
+<h2>2 · Buttons</h2>
+<p class="intro">Swiping is the main way, but buttons help with one hand and on the computer (where the arrow keys work too).</p>
+<div class="row" id="buttons"></div>
+
+<h2>3 · While you swipe <span style="font-size:15px;color:var(--sub)">· drag the photos</span></h2>
+<p class="intro">Drag a photo left or right. Let go far enough and it's decided, and the next one comes. Otherwise it falls back.</p>
+<div class="row" id="feel"></div>
+
+<h2>4 · Finish screen</h2>
+<p class="intro">"Your last 3 weeks: 9 favorites." The small reward at the end.</p>
+<div class="row" id="finish"></div>
+
+<script>
+// fake photos: soft gradients standing in for real pictures
+const PH = [
+  'linear-gradient(180deg,#9DB7CC 0%,#C9D6DE 55%,#B9A88A 56%,#8E7F63 100%)',
+  'radial-gradient(circle at 70% 30%,#F6D48A 0 9%,transparent 10%),linear-gradient(180deg,#E9B98A,#C97F5B 60%,#5C4A3F 61%,#3E342D)',
+  'linear-gradient(160deg,#5E7A5A,#9DB08A 50%,#D8D2B6)',
+  'radial-gradient(ellipse at 45% 48%,#E5C3A4 0 17%,transparent 18%),radial-gradient(ellipse at 45% 90%,#7C6A86 0 30%,transparent 31%),linear-gradient(180deg,#8D9BA6,#C8CDD0)',
+  'linear-gradient(180deg,#2E3A4F,#6C6F86 50%,#E2A86B 51%,#F2C98E)',
+  'linear-gradient(200deg,#D9E2E6,#A9B9C2 40%,#7C8F78 41%,#56684F)',
+];
+const DATES = [['3 December 2011', 'Berlin'], ['3 December 2011', 'Berlin'], ['8 December 2011', 'Grunewald'], ['14 December 2011', 'Kreuzberg'], ['20 December 2011', 'Berlin'], ['24 December 2011', 'Bielefeld']];
+
+const ICON = {
+  pass: '<path d="M7 7l10 10M17 7L7 17"/>',
+  undo: '<path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/>',
+  close: '<path d="M7 7l10 10M17 7L7 17"/>',
+};
+const ic = (n, size = 20, color = 'currentColor') => `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><g fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble)">${ICON[n]}</g></svg>`;
+const flower = (size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24">${[0,1,2,3,4,5,6,7].map(i => `<ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(${i * 45} 12 12)" fill="#EE8A1A"/>`).join('')}<circle cx="12" cy="12" r="3.2" fill="var(--acc)"/></svg>`;
+// the loader flower: one outer outline, a divider between petals, fills clipped to their wedge
+const bloom = (id, size = 34, bg = 'var(--bg)') => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" id="${id}">${[0, 1, 2].map(layer => [0,1,2,3,4,5,6,7].map(k => {
+    const a = [' fill="none" stroke="#B4B2A9" stroke-width="1.4"', ` fill="${bg}"`, ` class="pf" fill="#EE8A1A" fill-opacity="0" clip-path="url(#wedge)"`][layer];
+    return `<ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(${k * 45} 12 12)"${a}/>`; }).join('')).join('')}${[0,1,2,3,4,5,6,7].map(k =>
+    `<line x1="12" y1="5" x2="12" y2="12" transform="rotate(${k * 45 + 22.5} 12 12)" stroke="#B4B2A9" stroke-width="0.7"/>`).join('')}<circle cx="12" cy="12" r="3.6" fill="${bg}"/><circle class="hf" cx="12" cy="12" r="3.2" fill="#C8401E" fill-opacity="0" stroke="#B4B2A9" stroke-width="0.7"/></svg>`;
+
+const phone = (inner, cls = '') => `<div class="phone ${cls}">${inner}</div>`;
+const card = (inner, title, text) => `<div class="card">${inner}<h3>${title}</h3><p>${text}</p></div>`;
+const roundBtns = (bottom, dark) => `<div class="btns" style="bottom:${bottom}px"><div class="rb">${ic('pass', 22)}</div><div class="rb s">${ic('undo', 16)}</div><div class="rb">${flower(24)}</div></div>`;
+
+function layouts() {
+  const L1 = phone(`<div class="photo" style="inset:0;background:${PH[1]}"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 62%,rgba(0,0,0,.55))"></div>
+    <div class="hd" style="color:#F5F4F1">${ic('close', 18)}<span class="count" style="color:#F5F4F1">12 of 47</span></div>
+    <div style="position:absolute;left:16px;bottom:96px;color:#F5F4F1"><p class="date">3 December 2011</p><p class="place" style="color:#E2E0DC">Berlin</p></div>
+    ${roundBtns(28)}`);
+  const L2 = phone(`<div class="hd">${ic('close', 18)}<span class="count">12 of 47</span></div><div class="bar"><i></i></div>
+    <div class="photo print" style="left:30px;top:84px;width:146px;height:190px;background-image:${PH[2]};transform:rotate(4deg)"></div>
+    <div class="photo print" style="left:28px;top:78px;width:146px;height:190px;background-image:${PH[1]};transform:rotate(-2deg)"></div>
+    <div style="position:absolute;left:22px;top:322px"><p class="date">3 December 2011</p><p class="place">Berlin</p></div>
+    ${roundBtns(24)}`);
+  const L3 = phone(`<div class="hd">${ic('close', 18)}<span class="count">12 of 47</span></div>
+    <div class="photo" style="left:12px;right:12px;top:56px;height:270px;border-radius:16px;background-image:${PH[1]}"></div>
+    <div style="position:absolute;left:16px;top:338px"><p class="date">3 December 2011</p><p class="place">Berlin · 2 of 4 from this afternoon</p></div>
+    ${roundBtns(22)}`);
+  return [
+    card(L1, 'A · Full photo', 'The photo fills the whole screen, with the date on top of it. The most immersive. The screen goes dark around it.'),
+    card(L2, 'B · Print on the table', 'Each photo is a print with a white border, tilted a little, with the next one waiting underneath. Matches the tilted-print menu.'),
+    card(L3, 'C · Calm card', 'A rounded photo on the light background, with the date and place below. Simple and quiet.'),
+  ].join('');
+}
+
+function buttons() {
+  const base = (b) => phone(`<div class="hd">${ic('close', 18)}<span class="count">12 of 47</span></div>
+    <div class="photo" style="left:12px;right:12px;top:56px;height:270px;border-radius:16px;background-image:${PH[3]}"></div>
+    <div style="position:absolute;left:16px;top:338px"><p class="date">14 December 2011</p><p class="place">Kreuzberg</p></div>${b}`);
+  return [
+    card(base(roundBtns(22)), 'A · Round icons', 'Pass (×), a small undo in the middle, and keep as the flower. No words needed.'),
+    card(base(`<div class="btns" style="bottom:26px;gap:10px"><span class="pill o">${ic('pass', 14)}Pass</span><span class="pill k">${flower(15)}Keep</span></div><div style="position:absolute;top:24px;right:62px">${ic('undo', 16, 'var(--sub)')}</div>`),
+      'B · Words', 'Two pills, "Pass" and "Keep". Keep is orange because it\'s the main action. Undo sits small at the top.'),
+    card(base(`<div class="hint" style="bottom:46px;font-size:11px">← pass · keep →</div><div class="btns" style="bottom:12px"><div class="rb s">${ic('undo', 16)}</div></div>`),
+      'C · Just swiping', 'No buttons, only a quiet hint the first few times. Undo stays. Cleanest, but the computer needs the arrow keys.'),
+  ].join('');
+}
+
+function feel() {
+  const stage = (id, extra) => phone(`<div class="hd">${ic('close', 18)}<span class="count">12 of 47</span></div>${extra || ''}
+    <div class="photo print" id="${id}-next" style="left:32px;top:74px;width:142px;height:200px;transform:rotate(3deg)"></div>
+    <div class="photo print drag" id="${id}" style="left:32px;top:72px;width:142px;height:200px">
+      <div class="stamp keep">${flower(18)}Keep</div><div class="stamp pass">Pass</div></div>
+    <div style="position:absolute;left:22px;top:318px"><p class="date" id="${id}-d"></p><p class="place" id="${id}-p"></p></div>
+    <div class="hint">drag the photo</div>`, id + '-ph');
+  return [
+    card(stage('fa'), 'A · Stamp', 'A "Keep" stamp with the flower (or a grey "Pass") fades in on the photo as you drag. Clear and a bit playful.'),
+    card(stage('fb', `<div style="position:absolute;left:0;right:0;top:14px;display:flex;justify-content:center;z-index:5">${bloom('fb-bloom', 34)}</div>`),
+      'B · Blooming flower', 'Dragging right fills the flower petal by petal (like the loader). At the point of no return the center turns vermilion. Dragging left fades the photo to grey.'),
+    card(stage('fc'), 'C · Quiet tilt', 'Only the photo moves and tilts with your finger, and the screen warms slightly on the keep side. Almost no decoration.'),
+  ].join('');
+}
+
+function finish() {
+  const favs = [PH[1], PH[3], PH[5], PH[0], PH[2], PH[4], PH[1], PH[5], PH[3]];
+  const title = (top) => `<div style="position:absolute;left:18px;right:18px;top:${top}px"><p class="date" style="font-size:22px">Your last 3 weeks</p><p class="place" style="font-size:12px;display:flex;align-items:center;gap:5px;margin-top:4px">${flower(14)}9 favorites kept</p></div>`;
+  const done = `<div class="btns" style="bottom:24px"><span class="pill k">Done</span></div>`;
+  const F1 = phone(title(40) + `<div style="position:absolute;left:18px;right:18px;top:118px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px">${favs.map(b => `<i style="aspect-ratio:1;border-radius:4px;background:${b};background-size:cover;display:block"></i>`).join('')}</div>` + done);
+  const spots = [[20, 120, -8], [96, 112, 6], [40, 196, 4], [110, 200, -5], [22, 270, 7], [100, 282, -3]];
+  const F2 = phone(title(40) + spots.map(([x, y, r], i) => `<div class="photo print" style="left:${x}px;top:${y}px;width:82px;height:92px;border-width:5px;border-bottom-width:16px;background-image:${favs[i]};transform:rotate(${r}deg)"></div>`).join('') + done);
+  const stems = [[-38, 40], [-26, 24], [-14, 52], [-4, 14], [6, 44], [16, 22], [28, 50], [38, 30], [0, 66]];
+  const F3 = phone(title(40) + `<svg style="position:absolute;left:0;top:110px" width="208" height="260" viewBox="0 0 208 260">
+      <path d="M62 176 L104 252 L146 176 Z" fill="#E9E1D3" stroke="#D7CDBB"/>
+      ${stems.map(([dx, h]) => `<path d="M104 232 Q${104 + dx * .4} ${150} ${104 + dx * 1.7} ${120 - h}" stroke="#8A9A62" stroke-width="2" fill="none" stroke-linecap="round"/>`).join('')}
+      ${stems.map(([dx, h]) => `<g transform="translate(${104 + dx * 1.7 - 13} ${120 - h - 13})">${flower(26).replace('<svg ', '<svg x="0" y="0" ')}</g>`).join('')}
+      <path d="M56 182 L104 256 L152 182 Q104 204 56 182 Z" fill="#F1E9DC" stroke="#D7CDBB"/></svg>` + done);
+  return [
+    card(F1, 'A · Collage', 'The new favorites as a small grid, like the timeline. Tap one to open it.'),
+    card(F2, 'B · Prints on the table', 'The favorites scattered as tilted prints, as if you just laid them out. Pairs with layout B.'),
+    card(F3, 'C · A bouquet', 'Each favorite adds a flower to a paper-cone bouquet. The photos come one tap later. Most "Keepdear", least informative.'),
+  ].join('');
+}
+
+// drag logic: the photo follows the finger and tilts; past ~40% of the width it's decided
+function wireFeel(id, style) {
+  const el = document.getElementById(id), next = document.getElementById(id + '-next');
+  let i = 0, x0 = null, dx = 0;
+  const show = () => {
+    el.style.backgroundImage = PH[i % PH.length]; next.style.backgroundImage = PH[(i + 1) % PH.length];
+    document.getElementById(id + '-d').textContent = DATES[i % DATES.length][0];
+    document.getElementById(id + '-p').textContent = DATES[i % DATES.length][1];
+  };
+  const phoneEl = el.closest('.phone');
+  const paint = (d, anim) => {
+    const p = Math.max(-1, Math.min(1, d / 90));
+    el.style.transition = anim ? 'transform .28s cubic-bezier(.2,.8,.2,1), filter .28s, opacity .28s' : 'none';
+    el.style.transform = `translateX(${d}px) rotate(${d / 10}deg)`;
+    if (style === 'fa') { el.querySelector('.keep').style.opacity = Math.max(0, p); el.querySelector('.pass').style.opacity = Math.max(0, -p); }
+    if (style === 'fb') {
+      const f = Math.max(0, p) * 8;
+      document.querySelectorAll('#fb-bloom .pf').forEach((e, k) => e.setAttribute('fill-opacity', Math.max(0, Math.min(1, f - k))));
+      document.querySelector('#fb-bloom .hf').setAttribute('fill-opacity', p >= 1 ? 1 : 0);
+      el.style.filter = `grayscale(${Math.max(0, -p)})`;
+    }
+    if (style === 'fc') phoneEl.style.background = p > 0 ? `color-mix(in srgb, var(--bg), #EE8A1A ${p * 14}%)` : `color-mix(in srgb, var(--bg), #61676A ${-p * 12}%)`;
+  };
+  show(); paint(0);
+  el.onpointerdown = e => { x0 = e.clientX; el.setPointerCapture(e.pointerId); };
+  el.onpointermove = e => { if (x0 !== null) { dx = e.clientX - x0; paint(dx); } };
+  el.onpointerup = () => {
+    if (x0 === null) return; x0 = null;
+    if (Math.abs(dx) > 60) {
+      paint(Math.sign(dx) * 260, true);
+      setTimeout(() => { i++; show(); paint(0); el.style.filter = ''; }, 280);
+    } else paint(0, true);
+    dx = 0;
+  };
+}
+
+function render() {
+  document.getElementById('layout').innerHTML = layouts();
+  document.getElementById('buttons').innerHTML = buttons();
+  document.getElementById('feel').innerHTML = feel();
+  document.getElementById('finish').innerHTML = finish();
+  ['fa', 'fb', 'fc'].forEach(id => wireFeel(id, id));
+}
+render();
+</script>
+</body>
+</html>
