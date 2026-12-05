@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <title>Keepdear color palette: gerbera orange primary, vermilion accent, sun yellow highlight, ceiling white, slate and tile black, shown in light and dark mode</title>
+  <rect width="900" height="560" fill="#FFFFFF"/>
+
+  <g font-size="12" fill="#61676A">
+    <rect x="30" y="30" width="130" height="70" rx="10" fill="#EE8A1A"/>
+    <text x="30" y="122" fill="#131415" font-weight="600">Gerbera orange</text>
+    <text x="30" y="139">#EE8A1A · primary</text>
+
+    <rect x="174" y="30" width="130" height="70" rx="10" fill="#C8401E"/>
+    <text x="174" y="122" fill="#131415" font-weight="600">Tile vermilion</text>
+    <text x="174" y="139">#C8401E · accent</text>
+    <text x="174" y="156">dark: #E5603A</text>
+
+    <rect x="318" y="30" width="130" height="70" rx="10" fill="#F2BC1B"/>
+    <text x="318" y="122" fill="#131415" font-weight="600">Sun yellow</text>
+    <text x="318" y="139">#F2BC1B · highlight</text>
+
+    <rect x="462" y="30" width="130" height="70" rx="10" fill="#F5F4F1" stroke="#D9D8D4"/>
+    <text x="462" y="122" fill="#131415" font-weight="600">Ceiling white</text>
+    <text x="462" y="139">#F5F4F1 · light bg</text>
+
+    <rect x="606" y="30" width="130" height="70" rx="10" fill="#61676A"/>
+    <text x="606" y="122" fill="#131415" font-weight="600">Slate</text>
+    <text x="606" y="139">#61676A · secondary</text>
+    <text x="606" y="156">dark: #A3A8AA</text>
+
+    <rect x="750" y="30" width="120" height="70" rx="10" fill="#131415"/>
+    <text x="750" y="122" fill="#131415" font-weight="600">Tile black</text>
+    <text x="750" y="139">#131415 · ink, dark bg</text>
+  </g>
+
+  <!-- light mode -->
+  <rect x="30" y="190" width="410" height="340" rx="16" fill="#F5F4F1" stroke="#D9D8D4"/>
+  <text x="56" y="222" font-size="12" fill="#61676A">Light mode</text>
+  <text x="56" y="262" font-size="26" fill="#131415" font-family="Georgia, serif">December 2011</text>
+  <text x="56" y="286" font-size="14" fill="#61676A">214 photos · Berlin</text>
+  <rect x="56" y="304" width="230" height="96" rx="6" fill="#BDBFBF"/>
+  <rect x="294" y="304" width="120" height="96" rx="6" fill="#BDBFBF"/>
+  <rect x="56" y="416" width="358" height="6" rx="3" fill="#E2E0DC"/>
+  <rect x="56" y="416" width="143" height="6" rx="3" fill="#F2BC1B"/>
+  <text x="56" y="448" font-size="15" fill="#C8401E">♥ 11 favorites</text>
+  <rect x="56" y="468" width="132" height="38" rx="19" fill="#EE8A1A"/>
+  <text x="122" y="492" font-size="14" fill="#131415" text-anchor="middle">Start swiping</text>
+  <rect x="198" y="468" width="80" height="38" rx="19" fill="none" stroke="#61676A"/>
+  <text x="238" y="492" font-size="14" fill="#131415" text-anchor="middle">Later</text>
+
+  <!-- dark mode -->
+  <rect x="460" y="190" width="410" height="340" rx="16" fill="#131415"/>
+  <text x="486" y="222" font-size="12" fill="#A3A8AA">Dark mode</text>
+  <text x="486" y="262" font-size="26" fill="#F5F4F1" font-family="Georgia, serif">December 2011</text>
+  <text x="486" y="286" font-size="14" fill="#A3A8AA">214 photos · Berlin</text>
+  <rect x="486" y="304" width="230" height="96" rx="6" fill="#61676A"/>
+  <rect x="724" y="304" width="120" height="96" rx="6" fill="#61676A"/>
+  <rect x="486" y="416" width="358" height="6" rx="3" fill="#2A2C2E"/>
+  <rect x="486" y="416" width="143" height="6" rx="3" fill="#F2BC1B"/>
+  <text x="486" y="448" font-size="15" fill="#E5603A">♥ 11 favorites</text>
+  <rect x="486" y="468" width="132" height="38" rx="19" fill="#EE8A1A"/>
+  <text x="552" y="492" font-size="14" fill="#131415" text-anchor="middle">Start swiping</text>
+  <rect x="628" y="468" width="80" height="38" rx="19" fill="none" stroke="#61676A"/>
+  <text x="668" y="492" font-size="14" fill="#F5F4F1" text-anchor="middle">Later</text>
+</svg>

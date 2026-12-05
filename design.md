@@ -1,0 +1,165 @@
+# Keepdear — Design
+
+_Status: draft v2 (2026-12-05). Open topics are marked ❓._
+
+## Feel
+- **Warm but clean.** Warm oranges, yellows and a clean red, held together by white and gray-black.
+- Sleek and simple, with nothing complex. The photos are the main content, and the interface stays quiet around them.
+- **Both light and dark mode** (decided).
+- Inspiration: two photos from the Berlin U-Bahn.
+  - The yellow train with yellow and orange gerberas.
+  - An orange-red tiled stairwell with a white ceiling, a black base and a slate floor.
+
+## Color palette ✅ (decided 2026-12-05)
+
+![Keepdear color palette in light and dark mode](design/palette.svg)
+
+| Role | Name | Light mode | Dark mode | Used for |
+|---|---|---|---|---|
+| **Primary** | Gerbera orange | `#EE8A1A` | `#EE8A1A` | buttons, main actions. Always with **black text** (7.3:1). |
+| **Accent** | Tile vermilion | `#C8401E` | `#E5603A` (lifted) | everything "favorite": the heart, swipe-right, favorite counts |
+| **Highlight** | Sun yellow | `#F2BC1B` | `#F2BC1B` | progress (e.g. "23% of your past rediscovered"), small moments of joy |
+| **Background** | Ceiling white / tile black | `#F5F4F1` | `#131415` | app background |
+| **Secondary** | Slate | `#61676A` | `#A3A8AA` | secondary text, borders, outline buttons |
+| **Text** | Tile black / ceiling white | `#131415` | `#F5F4F1` | body text, headings |
+
+Rules:
+- **Red means favorite.** Vermilion is never used for buttons, warnings or decoration, only for what you love.
+- **Orange is for doing.** Every main action is orange with black text. Never put white text on orange (only 2.5:1).
+- Yellow is used sparingly and never as text on light backgrounds.
+- Keep the interface mostly neutral (white, slate, black). The warmth comes from the photos and small highlights.
+
+Contrast checks (WCAG minimum for normal text is 4.5:1):
+
+| Pair | Ratio |
+|---|---|
+| Black text on orange | 7.3:1 |
+| Vermilion as text on ceiling white | 4.5:1 |
+| Lifted vermilion on tile black | 5.3:1 |
+| Slate on ceiling white | 5.2:1 |
+| Light slate on tile black | 7.7:1 |
+| Body text, both modes | 16.8:1 |
+
+<details>
+<summary>How we got here</summary>
+
+- Inspiration: two Berlin U-Bahn photos, a yellow train with gerberas and an orange-red tiled stairwell.
+- Three candidate palettes:
+  - **A · Sunflower platform:** orange, yellow, cream, warm white
+  - **B · Tiled stairwell:** vermilion, brick, ceiling white, slate, black
+  - **C · Combined**
+- Palette C was refined with ceiling white and tile black. **Vermilion** won over **brick** (`#9A2F16`) and replaced the original Bordeaux idea.
+- Red as the primary color felt odd, so vermilion became the accent. Three primaries were compared: black, **orange** and yellow. Orange won as the warmest and friendliest.
+
+</details>
+
+## Logo
+- A **bouquet of flowers that looks painted in watercolor** (decided 2026-12-05): soft translucent washes, uneven edges, a little paper grain. No hard ink outlines.
+- Gerberas, which tie it to the inspiration photo, in the palette colors: orange, yellow and vermilion. The stems and leaves are a muted sage green.
+- Watercolor needs a **light background**. On tile black the washes lose their glow, so the app icon will most likely be ceiling white or white.
+- The final logo should ideally be **painted for real** (by hand or by an illustrator), then scanned and cleaned up. The SVG sketches only set the direction.
+
+### Directions ❓ (pick one)
+| | Concept | Feel |
+|---|---|---|
+| **W1** | Three gerberas (yellow, orange, vermilion) in a kraft-paper cone | the most "bouquet". The red flower is the favorite. |
+| **W2** | A single orange gerbera on a stem | simplest, most legible as a small app icon |
+| **W3** | Five small flowers tied with a vermilion ribbon | delicate, a hand-picked bunch |
+
+**Shortlist (2026-12-05):** W1 (paper cone) and W2 (one gerbera). Each was explored in five painting styles:
+
+| Style | Paper cone | One gerbera | What it is |
+|---|---|---|---|
+| Loose | C1 | G1 | few big, wet strokes that bleed into each other. Airy and spontaneous. |
+| Bold | C2 | G2 | thick, saturated pigment with dark edges, almost gouache. Strong at small sizes. |
+| Fine | C3 | G3 | many thin petals in two layers. Detailed and delicate. |
+| Bloom | C4 | G4 | each flower is one round wash with a darker rim. Abstract and very simple. |
+| Tilted | C5 | G5 | flowers seen at an angle. More natural, like a real bouquet. |
+
+Feedback: **Loose** (few petals, simple) and **Fine** (thin petals, not crowded) are liked, but Loose was too blurry. Round 3 combines fewer or thinner petals with sharp edges and bold color:
+
+| Version | Paper cone | One gerbera | What it is |
+|---|---|---|---|
+| A · Loose, sharp | C-A | G-A | 7 broad petals, crisp edges |
+| B · Loose, saturated | C-B | G-B | 7 broad petals, strong pigment, darker edges |
+| C · Sparse fine | C-C | G-C | 12 thin petals in one layer, golden ring around the center |
+| D · Fine, saturated | C-D | G-D | 18 thin petals, strong color, fine dark edges |
+| E · Layered | C-E | G-E | pale wash of 6 broad petals with 12 thin saturated ones on top |
+| F · Starburst | C-F | G-F | 9 long, thin petals, the most open |
+
+**Direction (2026-12-05): one gerbera.** Experiment: bring the main palette colors into the single flower.
+
+| Version | Name | Idea |
+|---|---|---|
+| P1 | Sunset rings | orange outer petals, vermilion inner petals, yellow center |
+| P2 | Alternating petals | petals take turns: orange, yellow, vermilion |
+| P3 | Color sweep | petal color moves around the flower: yellow → orange → vermilion |
+| P4 | Dipped tips | orange petals with yellow tips and a vermilion base |
+| P5 | Sun behind | orange flower with a vermilion heart over a soft yellow wash |
+| P6 | Palette only | no green. Slate stem and leaves, and an orange, vermilion and yellow flower. |
+
+The color sweep (P3) is reminiscent of the color circle in photography: the color wheel, a camera aperture, and Apple's Photos icon. That led to exploring how to bring the **photography angle** into the gerbera:
+
+| Version | Name | Idea |
+|---|---|---|
+| L1 | Aperture petals | the flower head is a lens aperture: 8 blades in the color sweep, the dark opening as the center |
+| L2 | Lens heart | the color-sweep gerbera with a camera lens as its center (dark disc, ring, glint) |
+| L3 | Viewfinder | the gerbera framed by four viewfinder corners |
+| L4 | Instant photo | the gerbera painted inside a tilted instant-photo frame |
+| L5 | Shutter swirl | broad petals overlapping in a pinwheel like shutter blades, in the color sweep |
+
+⚠️ **Stay clear of Apple's Photos icon.** It is a pinwheel of rainbow petals. A pinwheel or color-sweep flower (L5, and to a degree L1) could look like a copy, which is a trademark risk and confusing next to it on the home screen. Keeping to the palette colors (no full rainbow) and the watercolor texture helps.
+
+**Shortlist (2026-12-05):** P3 · Color sweep, L5 · Shutter swirl, P5 · Sun behind, G-B · Loose saturated.
+
+Combinations of the shortlist:
+
+| Version | Name | Idea |
+|---|---|---|
+| M1 | Loose sweep | G-B's 7 broad saturated petals, colored in the P3 sweep |
+| M2 | Swirl in the sun | L5's shutter swirl over P5's yellow sun, with a vermilion heart |
+| M3 | Saturated sun | G-B's loose saturated orange flower over P5's sun, with a vermilion heart |
+
+**Final comparison:** P5 · Sun behind vs. **P5 · Without sun** (same orange flower and vermilion heart, no yellow wash).
+
+❓ Final pick
+
+The wordmark is lowercase **keepdear** next to the flowers. The typeface will be chosen together with typography.
+
+## The brand in the app (exploration, 2026-12-05)
+Based on logo **P5** (orange gerbera, vermilion heart, optional yellow sun).
+
+### Logo in dark mode
+- On dark backgrounds, watercolor can't use the "multiply" look (pigment soaking into white paper). The pigment sits **on top** instead, in slightly lighter shades:
+  - petals `#F29A3A`
+  - heart in the dark-mode vermilion `#E5603A`
+  - a **yellow** center dot instead of black
+  - stems `#9DAE72`
+  - the sun wash at lower opacity (22%)
+- There's a faint light paper grain on dark.
+
+### Two levels of flower
+- **Watercolor logo:** for brand moments. The header wordmark, the app icon, the splash screen and the pull-to-refresh animation.
+- **Flat gerbera glyph:** for small UI icons. 8 petals plus a center, filled orange with a vermilion center when active, outlined when inactive. Watercolor turns muddy at 16–24 px.
+
+### Ideas being explored
+| Where | Idea |
+|---|---|
+| Header | small watercolor flower + **keepdear** wordmark, profile icon on the right, Favorites / All toggle (active = orange) |
+| Tab bar (footer) | Favorites = flower glyph, All = grid, Map = pin, Albums = stacked cards |
+| Favorites | **a flower instead of a heart.** Tapping makes the petals pop open one by one ("bloom"). |
+| Pull to refresh | the watercolor flower grows and turns as you pull. On release it **bobs up and down** while loading, then a toast says "3 new photos since yesterday". |
+| Swipe ritual | dragging a card right shows a "Keep" stamp with the flower, and left shows "Pass" |
+| Rediscovery progress | a flower of 12 petals that fill in one by one. The center turns vermilion when your whole past is rediscovered. |
+| Loading | petals light up in turn, like a spinner |
+
+More ideas (not drawn yet):
+- **Splash screen:** the flower blooms open when the app starts.
+- **End of the swipe ritual:** each new favorite adds a flower to a **bouquet** that grows, a nod to the paper-cone concept.
+- **Map:** pins are small flowers, and clusters are bouquets with a count.
+- **Empty state:** a lone stem with no bloom. "Nothing new since last time."
+- **Whole year rediscovered:** a short shower of petals.
+- Respect "reduce motion": the animations turn off.
+
+## Still to define (later)
+Typography, photo presentation, swipe interaction feel, motion, iconography, tone of voice.
