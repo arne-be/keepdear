@@ -5,14 +5,18 @@ The watercolor look comes from SVG filters (turbulence + displacement), so the
 files render the same in every browser. Petal jitter uses a fixed seed, so the
 output is identical on every run.
 """
+import json
 from pathlib import Path
 
 OUT = Path(__file__).parent
 
-ORANGE, ORANGE_DARK = "#EE8A1A", "#F29A3A"
-VERMILION, VERMILION_DARK = "#C8401E", "#E5603A"
-YELLOW, INK, CEILING = "#F2BC1B", "#131415", "#F5F4F1"
-GREEN, GREEN_DARK = "#8A9A62", "#9DAE72"
+# Colors come from the shared design tokens (also read by the TypeScript app).
+T = json.loads((OUT.parent / "tokens.json").read_text())
+C, L = T["color"], T["logo"]
+ORANGE, ORANGE_DARK = L["petal"]["light"], L["petal"]["dark"]
+VERMILION, VERMILION_DARK = C["accent"]["light"], C["accent"]["dark"]
+YELLOW, INK, CEILING = C["highlight"]["light"], C["text"]["light"], C["background"]["light"]
+GREEN, GREEN_DARK = L["stem"]["light"], L["stem"]["dark"]
 
 FILTERS = """<defs>
 <filter id="kd-crisp" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.25" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="gr"/><feColorMatrix in="gr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 1.3" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter>

@@ -23,6 +23,8 @@ _Status: draft v2 (2026-12-05). Open topics are marked ❓._
 | **Secondary** | Slate | `#61676A` | `#A3A8AA` | secondary text, borders, outline buttons |
 | **Text** | Tile black / ceiling white | `#131415` | `#F5F4F1` | body text, headings |
 
+The values live in one place: [`design/tokens.json`](design/tokens.json). The logo generator reads it, and the web and iPhone apps will too (TypeScript can import JSON directly). Change a color there, not in code.
+
 Rules:
 - **Red means favorite.** Vermilion is never used for buttons, warnings or decoration, only for what you love.
 - **Orange is for doing.** Every main action is orange with black text. Never put white text on orange (only 2.5:1).
