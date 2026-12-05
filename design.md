@@ -87,7 +87,18 @@ Feedback: **Loose** (few petals, simple) and **Fine** (thin petals, not crowded)
 | E · Layered | C-E | G-E | pale wash of 6 broad petals with 12 thin saturated ones on top |
 | F · Starburst | C-F | G-F | 9 long, thin petals, the most open |
 
-❓ Which version(s) to take forward?
+**Direction (2026-12-05): one gerbera.** Experiment: bring the main palette colors into the single flower.
+
+| Version | Name | Idea |
+|---|---|---|
+| P1 | Sunset rings | orange outer petals, vermilion inner petals, yellow center |
+| P2 | Alternating petals | petals take turns: orange, yellow, vermilion |
+| P3 | Color sweep | petal color moves around the flower: yellow → orange → vermilion |
+| P4 | Dipped tips | orange petals with yellow tips and a vermilion base |
+| P5 | Sun behind | orange flower with a vermilion heart over a soft yellow wash |
+| P6 | Palette only | no green. Slate stem and leaves, and an orange, vermilion and yellow flower. |
+
+❓ Which experiment(s) to take forward?
 
 The wordmark is lowercase **keepdear** next to the flowers. The typeface will be chosen together with typography.
 
