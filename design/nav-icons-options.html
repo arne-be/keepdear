@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keepdear — side menu and icon options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap">
+<style>
+  :root { --bg:#F5F4F1; --panel:#FFFFFF; --ink:#131415; --sub:#61676A; --pri:#EE8A1A; --line:#E2E0DC; --tint:rgba(238,138,26,.18); --page:#FFFFFF; --acc:#C8401E; --frame:#FFFFFF; }
+  body.dark { --bg:#131415; --panel:#1E2022; --ink:#F5F4F1; --sub:#A3A8AA; --line:#2A2C2E; --tint:rgba(238,138,26,.22); --page:#0B0C0D; --acc:#E5603A; --frame:#E9E6E0; }
+  body { margin:0; padding:28px; background:var(--page); color:var(--ink); font-family:'Nunito',sans-serif; }
+  h1 { font:400 30px Georgia,serif; margin:0 0 6px; }
+  h2 { font:400 23px Georgia,serif; margin:34px 0 4px; }
+  .intro { color:var(--sub); font-size:14px; margin:0 0 14px; max-width:760px; line-height:1.5; }
+  .toggle { border:1px solid var(--sub); background:none; color:var(--ink); font:600 13px 'Nunito',sans-serif; padding:6px 14px; border-radius:999px; cursor:pointer; }
+  .row { display:flex; flex-wrap:wrap; gap:22px; }
+  .card { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card h3 { font:600 15px 'Nunito',sans-serif; margin:12px 0 2px; }
+  .card p { font-size:13px; color:var(--sub); margin:0; max-width:440px; line-height:1.45; }
+  .pair { display:flex; gap:14px; }
+  .lbl { font-size:11px; color:var(--sub); text-align:center; margin-top:5px; }
+
+  .phone { width:200px; height:410px; border-radius:28px; border:6px solid #2a2c2e; overflow:hidden; background:var(--bg); position:relative; }
+  .scr { position:absolute; inset:0; padding:26px 12px 0; background:var(--bg); transition:none; }
+  .top { display:flex; align-items:center; gap:8px; height:26px; color:var(--ink); }
+  .brand { display:inline-flex; align-items:center; gap:5px; font:400 17px Georgia,serif; color:var(--ink); }
+  .inv { background:var(--panel); border-radius:10px; padding:9px 10px; margin:8px 0 12px; font-size:10.5px; line-height:1.4; }
+  .inv b { display:inline-block; margin-top:6px; background:var(--pri); color:#131415; font-weight:600; padding:3px 10px; border-radius:999px; }
+  .scr p.mt { font:400 22px Georgia,serif; margin:0; }
+  .scr p.ms { font-size:10px; color:var(--sub); margin:2px 0 6px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+  .grid i { aspect-ratio:1; border-radius:4px; display:block; }
+
+  .dim { position:absolute; inset:0; background:rgba(0,0,0,.38); }
+  .drawer { position:absolute; top:0; bottom:0; left:0; width:150px; background:var(--panel); padding:28px 10px 0; box-shadow:4px 0 18px rgba(0,0,0,.15); }
+  .drawer .brand, .under .brand { margin:0 0 14px 6px; display:flex; }
+  .item { display:flex; align-items:center; gap:9px; font:400 13.5px Georgia,serif; padding:7px 8px; border-radius:999px; color:var(--ink); }
+  .item.on { background:var(--tint); }
+  .sep { height:1px; background:var(--line); margin:8px 6px; }
+  .under { position:absolute; inset:0; background:var(--bg); padding:28px 10px 0; }
+  .pushed { position:absolute; top:40px; bottom:40px; left:128px; width:188px; border-radius:18px; overflow:hidden; box-shadow:-6px 0 22px rgba(0,0,0,.18); }
+  .pushed .scr { padding-top:16px; }
+  .sheet { position:absolute; inset:0; overflow:hidden; background:var(--bg); transform-origin:left center; touch-action:none; cursor:grab; user-select:none; }
+  .win { width:760px; height:470px; border-radius:12px; border:1px solid var(--line); overflow:hidden; background:var(--bg); position:relative; box-shadow:0 8px 28px rgba(0,0,0,.12); }
+  .win .tb { height:26px; background:var(--panel); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:6px; padding:0 10px; }
+  .win .tb i { width:10px; height:10px; border-radius:50%; background:var(--line); display:block; }
+  .win .area { position:absolute; top:27px; left:0; right:0; bottom:0; }
+  .dside { position:absolute; left:0; top:0; bottom:0; width:178px; padding:18px 12px; border-right:1px solid var(--line); background:var(--panel); }
+  .dside .brand { margin:0 0 16px 6px; display:flex; }
+  .dt { position:absolute; inset:0; padding:16px 22px; background:var(--bg); overflow:hidden; }
+  .dt .top { margin-bottom:10px; }
+  .dt .inv { display:flex; align-items:center; justify-content:space-between; font-size:12px; margin:0 0 16px; padding:10px 14px; }
+  .dt .inv b { margin:0; }
+  .dt p.mt { font:400 28px Georgia,serif; margin:0; color:var(--ink); }
+  .dt p.ms { font-size:12px; color:var(--sub); margin:3px 0 10px; }
+  .dt .grid { grid-template-columns:repeat(7,1fr); }
+  .dpush { position:absolute; top:22px; bottom:22px; left:210px; width:540px; border-radius:14px; overflow:hidden; transform:rotate(-2deg); box-shadow:-8px 0 26px rgba(0,0,0,.18); }
+  .print { border:6px solid var(--frame); border-bottom-width:24px; border-radius:3px; }
+  .big { display:block; font:400 18px Georgia,serif; color:var(--sub); padding:6px 6px; }
+  .big.on { color:var(--ink); display:flex; align-items:center; gap:6px; }
+  .bar { height:3px; border-radius:2px; background:var(--line); margin:3px 8px 4px 35px; }
+  .bar i { display:block; height:3px; width:23%; border-radius:2px; background:#F2BC1B; }
+  .under p.note { font-size:9.5px; color:var(--sub); margin:0 8px 0 35px; }
+  .under p.foot { position:absolute; bottom:18px; left:16px; font-size:9.5px; color:var(--sub); line-height:1.4; }
+  .rail { position:absolute; top:0; bottom:0; left:0; width:44px; background:var(--panel); border-right:1px solid var(--line); padding:30px 0 0; display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--ink); }
+  .rail .r { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; }
+  .rail .r.on { background:var(--tint); }
+  .rail.wide { width:140px; align-items:stretch; padding:30px 8px 0; }
+
+  .strip { display:flex; gap:14px; align-items:center; margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--panel); color:var(--ink); }
+  .strip.inv2 { background:var(--ink); color:var(--bg); }
+  .ic { display:block; flex:none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wobble-strong"><feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wobble-mid"><feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wobble-light"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<h1>Side menu &amp; icons</h1>
+<p class="intro">The timeline is the app. Everything else lives in a side menu you can hide. Pick how the menu opens (1) and which icon style it uses (2). They combine freely.</p>
+<button class="toggle" onclick="document.body.classList.toggle('dark');render()">Light / dark</button>
+
+<h2>Icons: how much wobble</h2>
+<p class="intro">The hand-drawn icons at three strengths: the earlier one you found too squiggly, the current gentler one, and an even lighter one.</p>
+<div class="row" id="wob"></div>
+
+<h2>Chosen for the phone: tilted print, following your finger</h2>
+<p class="intro"><b>Drag the phone screen sideways</b> (or tap it). The whole screen tilts and moves right as your finger moves, like the iPhone app switcher, but pulled from the side. Let go past about 40% and it settles open. Otherwise it falls back. In the real app the drag starts at the left edge.</p>
+<div class="row" id="live"></div>
+
+<h2>On the computer</h2>
+<p class="intro">Chosen: closed, the timeline fills the window. Open, the menu is a sidebar and you can keep scrolling. The tilted print is only for the phone.</p>
+<div class="row" id="desk"></div>
+
+<h2>Push aside, variations <span style="font-size:15px;color:var(--sub)">· 3 chosen</span></h2>
+<p class="intro">Chosen so far: <b>push aside</b> and <b>hand-drawn icons</b>. Here are six ways the pushed timeline and the menu underneath could look. The first phone is the closed state they all share.</p>
+<div class="row" id="push"></div>
+
+<h2>1 · How the menu opens <span style="font-size:15px;color:var(--sub)">· B chosen</span></h2>
+<p class="intro">All three use the rounded outline icons, so you only compare the movement and layout.</p>
+<div class="row" id="menus"></div>
+
+<h2>2 · Icon style <span style="font-size:15px;color:var(--sub)">· 3 chosen</span></h2>
+<p class="intro">Each one is shown in the slide-over menu, then large, and at real size (24 px) on light and dark. Active item: a soft orange pill, because orange is for doing (red stays for favorites).</p>
+<div class="row" id="icons"></div>
+
+<script>
+// Icons on a 24 px grid. `tone` is the shape that gets the soft orange fill in the duotone style.
+const ICONS = {
+  menu:     { s: '<path d="M4 7h16M4 12h16M4 17h10"/>' },
+  timeline: { s: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>', tone: '<rect x="4" y="5" width="16" height="15" rx="3"/>' },
+  lookback: { s: '<path d="M9 3.5h8a3 3 0 0 1 3 3v10"/><rect x="4" y="7" width="12" height="14" rx="2.5"/>', tone: '<rect x="4" y="7" width="12" height="14" rx="2.5"/>' },
+  map:      { s: '<path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>', tone: '<path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/>' },
+  albums:   { s: '<path d="M6 4h11a2 2 0 0 1 2 2v14H7.5A2.5 2.5 0 0 1 5 17.5V5a1 1 0 0 1 1-1z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H19"/>', tone: '<path d="M6 4h11a2 2 0 0 1 2 2v9H7.5A2.5 2.5 0 0 0 5 17.5V5a1 1 0 0 1 1-1z"/>' },
+  import:   { s: '<path d="M12 4v10M8 10.5l4 4 4-4M4.5 15v2.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V15"/>', tone: '<path d="M4.5 15v2.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V15z"/>' },
+  settings: { s: '<path d="M4 7h16M4 12h16M4 17h16"/><circle class="k" cx="9" cy="7" r="2"/><circle class="k" cx="15" cy="12" r="2"/><circle class="k" cx="8" cy="17" r="2"/>' },
+};
+const STYLES = {
+  outline: { name: 'Rounded outline', note: 'Soft, round line ends that match Nunito and the outline flower. Calm and friendly.',
+             g: 'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"' },
+  thin:    { name: 'Thin & sharp', note: 'Lighter lines with square ends, close to the iPhone system look. Neutral, lets the photos lead.',
+             g: 'stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"' },
+  hand:    { name: 'Hand-drawn', note: 'The same shapes with a slight wobble, like ink on paper. Closest to the watercolor logo.',
+             g: 'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble)"' },
+  duo:     { name: 'Duotone', note: 'Rounded outline with a soft orange wash inside, like the watercolor petals. Most colorful.',
+             g: 'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"', tone: true },
+};
+function icon(name, style = 'outline', size = 18) {
+  const st = STYLES[style], ic = ICONS[name];
+  const tone = st.tone && ic.tone ? `<g fill="#EE8A1A" fill-opacity=".38" stroke="none">${ic.tone}</g>` : '';
+  const s = ic.s.replaceAll('class="k"', `fill="${st.tone ? '#F3B56E' : 'var(--knob,var(--panel))'}"`);
+  return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24">${tone}<g fill="none" stroke="currentColor" ${st.g}>${s}</g></svg>`;
+}
+const MENU = [['timeline', 'Timeline'], ['lookback', 'Look back'], ['map', 'Map'], ['albums', 'Albums'], 'sep', ['import', 'Import'], ['settings', 'Settings']];
+// below 24 px the logo rules say: flat glyph instead of watercolor, plus the Georgia wordmark
+const GLYPH = `<svg width="18" height="18" viewBox="0 0 24 24">${[0,1,2,3,4,5,6,7].map(i => `<ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(${i * 45} 12 12)" fill="#EE8A1A"/>`).join('')}<circle cx="12" cy="12" r="3.2" fill="var(--acc)"/></svg>`;
+const brand = () => `<span class="brand">${GLYPH}keepdear</span>`;
+const TILE = ['#C6B2A6', '#DEC5AA', '#E3D4B8', '#D6C8B4', '#CEC2D0', '#DEB992', '#A2AFB6', '#ABB5A0', '#C4C0B2', '#D8BFA8', '#B7C1C4', '#E0CFA8', '#C9B6B0', '#BFC7B3', '#D9CBB9'];
+const TILE_DARK = ['#5E534D', '#6B5D4E', '#6E6553', '#655D52', '#5F5864', '#6E5841', '#4A5257', '#4F5649', '#5C5A52', '#665A4E', '#535A5C', '#6B6249', '#5D534F', '#555B4F', '#665D53'];
+const items = (style, rail) => MENU.map(m => m === 'sep' ? '<div class="sep"></div>'
+  : `<div class="item${m[0] === 'timeline' ? ' on' : ''}">${icon(m[0], style)}${rail ? '' : m[1]}</div>`).join('');
+
+function timeline(style = 'outline', bar = true) {
+  const t = document.body.classList.contains('dark') ? TILE_DARK : TILE;
+  return `<div class="scr">
+    ${bar ? `<div class="top">${icon('menu', style, 20)}${brand()}</div>` : ''}
+    <div class="inv">47 new photos since 12 November. Take a few minutes to keep the best ones.<br><b>Start</b></div>
+    <p class="mt">December 2011</p><p class="ms">214 photos · Berlin</p>
+    <div class="grid">${t.map(c => `<i style="background:${c}"></i>`).join('')}</div></div>`;
+}
+const drawer = (style) => `<div class="drawer">${brand()}${items(style)}</div>`;
+const phone = (inner, label) => `<div><div class="phone">${inner}</div><div class="lbl">${label}</div></div>`;
+
+function render() {
+  const H = 'hand', under = (inner) => `<div class="under">${brand()}${inner ?? items(H)}</div>`;
+  const pushed = (style = '', cls = '') => `<div class="pushed ${cls}" style="${style}">${timeline(H, false)}</div>`;
+  const bigMenu = MENU.filter(m => m !== 'sep').map(m => m[0] === 'timeline'
+    ? `<span class="big on">${GLYPH.replace('width="18" height="18"', 'width="13" height="13"')}${m[1]}</span>` : `<span class="big">${m[1]}</span>`).join('');
+  const withProgress = MENU.map(m => m === 'sep' ? '<div class="sep"></div>'
+    : `<div class="item${m[0] === 'timeline' ? ' on' : ''}">${icon(m[0], H)}${m[1]}</div>` + (m[0] === 'lookback' ? '<div class="bar"><i></i></div><p class="note">23% of your past</p>' : '')).join('')
+    + '<p class="foot">214 GB kept<br>about €1.10 this month</p>';
+  const P = [
+    ['1 · Shrink and round', 'The timeline shrinks a little and gets rounded corners, like a card lifted off the table.', under() + pushed()],
+    ['2 · Slide, full height', 'The timeline keeps its size and simply slides right. Plainer and more direct.', under() + pushed('top:0;bottom:0;left:140px;width:200px;border-radius:0;box-shadow:-4px 0 14px rgba(0,0,0,.15)')],
+    ['3 · Tilted print', 'The timeline tilts slightly as it moves away, like a photo pushed aside on a table.', under() + pushed('left:138px;transform:rotate(-5deg)')],
+    ['4 · Polaroid frame', 'The pushed timeline becomes a print with a white border, thicker at the bottom.', under() + pushed('left:134px;top:46px;bottom:46px', 'print')],
+    ['5 · Big type menu', 'No icons in the menu: large Georgia words, the current one marked with the flower. The timeline sits smaller.', under(bigMenu) + pushed('top:70px;bottom:70px;left:150px')],
+    ['6 · Menu with a little status', 'Same as 1, but the menu also shows how much of your past you\'ve looked back at, and what the storage costs.', under(withProgress) + pushed()],
+  ];
+  document.getElementById('push').innerHTML = `<div class="card">${phone(timeline(H), 'closed')}<h3>Closed</h3><p style="max-width:200px">Tap the menu icon or swipe from the left edge.</p></div>`
+    + P.map(([t, p, inner]) => `<div class="card">${phone(inner, 'open')}<h3>${t}</h3><p style="max-width:200px">${p}</p></div>`).join('');
+
+  const allNames = ['menu', ...Object.keys(ICONS).filter(n => n !== 'menu')];
+  const wob = (f, size) => n => icon(n, H, size).replace('url(#wobble)', `url(#${f})`);
+  document.getElementById('wob').innerHTML = [['wobble-strong', 'Before · stronger', 'The version you found too squiggly.'],
+    ['wobble-mid', 'Gentle', 'In between.'], ['wobble-light', '✓ Chosen · Lighter', 'Barely there. Reads almost like clean lines with a human touch. All icons on this page now use it.']]
+    .map(([f, t, p]) => `<div class="card"><div class="strip" style="gap:8px">${['timeline', 'lookback', 'map', 'albums'].map(wob(f, 52)).join('')}</div>
+      <div class="strip">${allNames.map(wob(f, 24)).join('')}</div>
+      <div class="strip inv2" style="--knob:var(--ink)">${allNames.map(wob(f, 24)).join('')}</div>
+      <div style="margin-top:10px;background:var(--panel);border-radius:10px;padding:6px">${items(H).replaceAll('url(#wobble)', `url(#${f})`)}</div>
+      <h3>${t}</h3><p style="max-width:260px">${p}</p></div>`).join('');
+
+  // live demo: the whole screen follows the finger, tilting and shrinking as it goes
+  document.getElementById('live').innerHTML = `<div class="card">${phone(under() + `<div class="sheet" id="sheet">${timeline(H)}</div>`, 'drag sideways or tap')}</div>`;
+  wire();
+
+  const T = document.body.classList.contains('dark') ? TILE_DARK : TILE;
+  const dtl = (bar = true) => `<div class="dt">${bar ? `<div class="top">${icon('menu', H, 22)}${brand()}</div>` : ''}
+    <div class="inv"><span>47 new photos since 12 November. Take a few minutes to keep the best ones.</span><b>Start</b></div>
+    <p class="mt">December 2011</p><p class="ms">214 photos · Berlin</p>
+    <div class="grid">${[...T, ...T].slice(0, 28).map(c => `<i style="background:${c}"></i>`).join('')}</div></div>`;
+  const win = (inner, title, text) => `<div class="card"><div class="win"><div class="tb"><i></i><i></i><i></i></div><div class="area">${inner}</div></div><h3>${title}</h3><p style="max-width:700px">${text}</p></div>`;
+  document.getElementById('desk').innerHTML = [
+    win(dtl(), '✓ Chosen · Closed', 'The timeline fills the window. Open the menu with the menu icon or a keyboard shortcut.'),
+    win(`<div class="dside">${brand()}${items(H)}</div>${dtl(false).replace('class="dt"', 'class="dt" style="left:179px"')}`, '✓ Chosen · Open: sidebar', 'The menu sits on the left and the timeline stays fully scrollable next to it. Closing it gives the full-window view above. Small windows behave like the phone.'),
+    win(`<div class="under" style="padding:20px 16px">${brand()}${items(H)}</div><div class="dpush">${dtl(false)}</div>`, 'Not chosen · Tilted print, as on the phone', 'Dropped for the computer: while the menu is open you can\'t keep scrolling the timeline.'),
+  ].join('');
+
+  const M = [
+    ['A · Slide over', 'Tap the menu icon (or swipe from the left edge). The menu slides over the timeline, which dims behind it. The most common pattern.',
+      phone(timeline(), 'closed'), phone(timeline() + '<div class="dim"></div>' + drawer('outline'), 'open')],
+    ['B · Push aside', 'The timeline slides to the right and shrinks a little, revealing the menu underneath, like moving a photo aside on a table.',
+      phone(timeline(), 'closed'), phone(`<div class="under">${brand()}${items('outline')}</div><div class="pushed">${timeline('outline', false)}</div>`, 'open')],
+    ['C · Icon rail', 'A thin strip of icons stays on the left and widens to show labels. Scrolling the timeline hides it completely.',
+      phone(timeline('outline', false).replace('class="scr"', 'class="scr" style="left:44px;padding-left:8px"') + `<div class="rail">${MENU.filter(m => m !== 'sep').map(m => `<div class="r${m[0] === 'timeline' ? ' on' : ''}">${icon(m[0])}</div>`).join('')}</div>`, 'rail'),
+      phone(timeline('outline', false).replace('class="scr"', 'class="scr" style="left:44px;padding-left:8px"') + '<div class="dim"></div>' + `<div class="rail wide">${items('outline')}</div>`, 'widened')],
+  ];
+  document.getElementById('menus').innerHTML = M.map(([t, p, a, b]) => `<div class="card"><div class="pair">${a}${b}</div><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+  const names = Object.keys(ICONS).filter(n => n !== 'menu');
+  document.getElementById('icons').innerHTML = Object.entries(STYLES).map(([k, st], i) => `<div class="card">
+      ${phone(timeline(k) + '<div class="dim"></div>' + drawer(k), 'menu open')}
+      <div class="strip" style="gap:8px">${['timeline', 'lookback', 'map', 'albums'].map(n => icon(n, k, 44)).join('')}</div>
+      <div class="strip">${['menu', ...names].map(n => icon(n, k, 24)).join('')}</div>
+      <div class="strip inv2" style="--knob:var(--ink)">${['menu', ...names].map(n => icon(n, k, 24)).join('')}</div>
+      <h3>${i + 1} · ${st.name}</h3><p style="max-width:220px">${st.note}</p></div>`).join('');
+}
+function wire() {
+  const ph = document.querySelector('#live .phone'), sh = document.getElementById('sheet'), W = 138;
+  let p = wire.p || 0, x0 = null, p0 = 0;
+  const set = (v, anim) => {
+    p = wire.p = Math.max(0, Math.min(1, v));
+    sh.style.transition = anim ? 'transform .3s cubic-bezier(.2,.8,.2,1), border-radius .3s, box-shadow .3s' : 'none';
+    sh.style.transform = `translateX(${p * W}px) rotate(${-5 * p}deg) scale(${1 - 0.18 * p})`;
+    sh.style.borderRadius = `${22 * p}px`;
+    sh.style.boxShadow = `-6px 0 22px rgba(0,0,0,${0.22 * p})`;
+  };
+  set(p);
+  ph.onpointerdown = e => { x0 = e.clientX; p0 = p; ph.setPointerCapture(e.pointerId); };
+  ph.onpointermove = e => { if (x0 !== null) set(p0 + (e.clientX - x0) / W); };
+  ph.onpointerup = e => {
+    if (x0 === null) return;
+    const moved = Math.abs(e.clientX - x0) > 4; x0 = null;
+    set(moved ? (p > 0.4 ? 1 : 0) : (p > 0.5 ? 0 : 1), true);  // a tap toggles
+  };
+}
+render();
+</script>
+</body>
+</html>
