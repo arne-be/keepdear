@@ -251,6 +251,7 @@ More ideas (not drawn yet):
 ## Swipe ritual screen ❓ (in progress)
 **First question: how many photos at once?** Eight working prototypes in [design/swipe-prototypes.html](design/swipe-prototypes.html): one at a time, blocks of 6, smart groups + Next, smart groups as a vertical scroll (TikTok-like), scroll and tap (a feed where scrolling past means pass), and big photo + filmstrip. **Current favorites (2026-12-06): blocks of 6 combined with smart groups**, without a Next button:
 - **7 · Moments of 6, snap down:** whole moments are packed onto pages of up to six photos; a big moment continues on the next page. A quick flick up (or one scroll) and the next page pops into place with a small overshoot. The page stays still while you decide, and moving on is fast.
+- **Tiles (2026-12-06):** tap a photo to see it large, tap the flower on it to keep. Press and hold for an iPhone-like peek: the photo grows out of its tile over a blurred screen, with "Keep as favorite" and "See full screen" below. No corner arrows. You can always scroll back up, also from the finish.
 - **8 · Same, with zoom:** zoom buttons top right switch between one photo, up to 4, 6 or 12 per page. The photo you're on stays on screen.
 
 "Smart groups" are photos taken within a few minutes of each other (one moment). The goal: see each photo properly and decide easily, without endless swiping.
