@@ -62,7 +62,7 @@
 </svg>
 
 <h1>How many photos at once?</h1>
-<p class="intro">Six working prototypes for the swipe ritual, all with the same <span id="np">31</span> new photos from <span id="nm">12</span> moments (shots from one moment look alike). Try each one and notice: can you see the photos properly, is it easy to decide, and does it feel like swiping forever?</p>
+<p class="intro">Working prototypes for the swipe ritual, all with the same <span id="np">31</span> new photos from <span id="nm">12</span> moments (shots from one moment look alike). Try each one and notice: can you see the photos properly, is it easy to decide, and does it feel like swiping forever?</p>
 <div class="tabs" id="tabs"></div>
 <div class="wrap">
   <div class="phone" id="phone"></div>
@@ -133,6 +133,7 @@ const groupLine = G => G.ids.length > 1 ? `${G.ids.length} photos within ${G.spa
 const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
 const fl = (size, filled) => `<svg width="${size}" height="${size}" ${filled ? '' : 'style="color:var(--sub)"'}><use href="#fl-${filled ? 'fill' : 'line'}"/></svg>`;
 const icon = (d, size = 20, color = 'currentColor') => `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><g fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble)">${d}</g></svg>`;
+const ZIN = '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5M10.5 8v5"/>', ZOUT = '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5"/>';
 const X = '<path d="M7 7l10 10M17 7L7 17"/>', UNDO = '<path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/>', EXPAND = '<path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/>', NEXT = '<path d="M5 12h14M13 6l6 6-6 6"/>';
 const badge = () => `<span class="badge"><span class="line">${fl(16, false)}</span><span class="fill">${fl(16, true)}</span></span>`;
 let kept = new Set();
@@ -151,12 +152,13 @@ function endScreen(root) {
     <button class="btn k" onclick="start(cur)">Start again</button></div>`));
 }
 // tap toggles keep; press and hold (or the corner arrows) opens the photo large
+let dragged = false;  // set by the snap pager (7, 8) while a drag is moving the pages, so it doesn't count as a tap
 function tapOrHold(el, onTap, onHold) {
   let t = null, held = false;
-  el.addEventListener('pointerdown', () => { held = false; t = setTimeout(() => { held = true; onHold(); }, 420); });
+  el.addEventListener('pointerdown', () => { held = false; t = setTimeout(() => { if (!dragged) { held = true; onHold(); } }, 420); });
   el.addEventListener('pointerup', () => clearTimeout(t));
   el.addEventListener('pointerleave', () => clearTimeout(t));
-  el.addEventListener('click', e => { if (!held && !e.target.closest('.exp')) onTap(); });
+  el.addEventListener('click', e => { if (!held && !dragged && !e.target.closest('.exp')) onTap(); });
 }
 // full-screen look at a set of photos: tap left/right half to move, flower to keep
 function viewer(root, ids, i, onClose) {
@@ -332,6 +334,95 @@ function p6(root) {
   draw();
 }
 
+// ---------- 7 + 8 · moments in pages of up to N, snap down to the next page ----------
+// whole moments are packed onto a page while they fit; a moment bigger than a page continues on the next one
+function paginate(N, budget) {
+  const cols = N === 1 ? 1 : N <= 6 ? 2 : 3, t = (316 - (cols - 1) * 6) / cols;
+  const cost = n => 46 + Math.ceil(n / cols) * (t + 6);
+  const pages = []; let pg = null, used = 0, count = 0;
+  GROUPS.forEach(G => {
+    for (let s = 0; s < G.ids.length; s += N) {
+      const ids = G.ids.slice(s, s + N), c = cost(ids.length);
+      if (!pg || count + ids.length > N || used + c > budget) { pg = []; pages.push(pg); used = 0; count = 0; }
+      pg.push({ G, ids, cont: s > 0 }); used += c; count += ids.length;
+    }
+  });
+  return { pages, cols };
+}
+function snapPager(root, zoomable) {
+  const LEVELS = [1, 4, 6, 12], H = 652;  // H: the page area under the top bar
+  let lv = 2, p = 0, P = null, ended = false;
+  const zb = (cls, d) => `<button class="${cls}" style="border:none;background:none;padding:4px;cursor:pointer;color:var(--ink)">${icon(d, 22)}</button>`;
+  root.innerHTML = `<div class="top"><span>${icon(X, 20)}</span><span class="c"></span>${zoomable ? `<span style="display:flex;gap:2px;margin-right:-4px">${zb('zo', ZOUT)}${zb('zi', ZIN)}</span>` : ''}</div>` + prog(0)
+    + `<div class="pager" style="position:absolute;top:72px;left:0;right:0;bottom:0;overflow:hidden;touch-action:none;user-select:none"><div class="stack"></div></div>
+       <div class="toast" style="position:absolute;top:84px;left:50%;transform:translateX(-50%);background:#131415;color:#F5F4F1;border-radius:999px;padding:6px 14px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9"></div>`;
+  const pager = root.querySelector('.pager'), stack = root.querySelector('.stack'), counter = root.querySelector('.c');
+  const page = (pg, i) => {
+    const el = $(`<div style="height:${H}px;padding:6px 14px 0;position:relative;overflow:hidden"></div>`);
+    pg.forEach(({ G, ids, cont }) => {
+      el.appendChild($(`<div style="margin:4px 4px 8px"><p class="gt" style="font-size:16px">${G.day}${cont ? ' <span style="color:var(--sub)">· continued</span>' : ''}</p><p class="gs">${G.time} · ${G.place}${G.ids.length > 1 ? ' · ' + groupLine(G) : ''}</p></div>`));
+      const grid = $(`<div style="display:grid;grid-template-columns:repeat(${P.cols},1fr);gap:6px;margin-bottom:12px"></div>`);
+      ids.forEach(id => {
+        const f = fit(PHOTOS[id], 316, H - 110);
+        grid.appendChild(tile(root, id, G.ids, P.cols === 1 ? `width:${f.w}px;height:${f.h}px;margin:0 auto;border-radius:10px` : 'aspect-ratio:1', build));
+      });
+      el.appendChild(grid);
+    });
+    el.appendChild($(`<p class="hint" style="position:absolute;left:0;right:0;bottom:16px;margin:0">${i === P.pages.length - 1 ? 'swipe up to finish' : '↑ swipe up for the next'}</p>`));
+    return el;
+  };
+  const go = (n, anim = true) => {
+    if (n >= P.pages.length) { if (!ended) { ended = true; endScreen(root); } return; }
+    p = Math.max(0, n);
+    // a short ease that overshoots a little: the page pops into place
+    stack.style.transition = anim ? 'transform .3s cubic-bezier(.2,1.3,.35,1)' : 'none';
+    stack.style.transform = `translateY(${-p * H}px)`;
+    counter.textContent = `${p + 1} of ${P.pages.length}`;
+    root.querySelector('.prog i').style.width = `${p / P.pages.length * 100}%`;
+  };
+  function build() {
+    const first = P ? P.pages[p][0].ids[0] : 0;  // keep the photo you were looking at on screen when zooming
+    P = paginate(LEVELS[lv], H - 52);
+    stack.innerHTML = ''; P.pages.forEach((pg, i) => stack.appendChild(page(pg, i)));
+    go(P.pages.findIndex(pg => pg.some(s => s.ids.includes(first))), false);
+    if (zoomable) { root.querySelector('.zi').style.opacity = lv ? 1 : .3; root.querySelector('.zo').style.opacity = lv < LEVELS.length - 1 ? 1 : .3; }
+  }
+  // drag: the pages follow the finger; a short flick or a third of the way is enough for the next page
+  let y0 = null, dy = 0, samples = [];
+  pager.addEventListener('pointerdown', e => { dragged = false; y0 = e.clientY; dy = 0; samples = [[e.timeStamp, e.clientY]]; });
+  pager.addEventListener('pointermove', e => {
+    if (y0 === null) return; dy = e.clientY - y0;
+    if (!dragged && Math.abs(dy) > 8) { dragged = true; pager.setPointerCapture(e.pointerId); stack.style.transition = 'none'; }
+    if (!dragged) return;
+    samples.push([e.timeStamp, e.clientY]); if (samples.length > 5) samples.shift();
+    stack.style.transform = `translateY(${-p * H + (p === 0 && dy > 0 ? dy * .3 : dy)}px)`;
+  });
+  const up = () => {
+    if (y0 === null) return; y0 = null; if (!dragged) return;
+    const [ta, ya] = samples[0], [tb, yb] = samples[samples.length - 1], v = (yb - ya) / Math.max(1, tb - ta);
+    go(dy < -H * .3 || v < -.3 ? p + 1 : dy > H * .3 || v > .3 ? p - 1 : p);
+  };
+  pager.addEventListener('pointerup', up); pager.addEventListener('pointercancel', up);
+  // mouse wheel / trackpad: one page per gesture, the gesture's trailing scroll is ignored
+  let lock = 0, acc = 0;
+  pager.addEventListener('wheel', e => {
+    e.preventDefault(); const now = Date.now();
+    if (now < lock) { lock = Math.max(lock, now + 180); return; }
+    acc += e.deltaY; if (Math.abs(acc) > 30) { go(p + Math.sign(acc)); acc = 0; lock = now + 350; }
+  }, { passive: false });
+  if (zoomable) {
+    const toast = root.querySelector('.toast'); let tt;
+    const zoom = d => {
+      const n = Math.max(0, Math.min(LEVELS.length - 1, lv + d)); if (n === lv) return; lv = n; build();
+      toast.textContent = LEVELS[lv] === 1 ? 'One photo at a time' : `Up to ${LEVELS[lv]} at a time`;
+      toast.style.opacity = 1; clearTimeout(tt); tt = setTimeout(() => toast.style.opacity = 0, 900);
+    };
+    root.querySelector('.zi').onclick = () => zoom(-1); root.querySelector('.zo').onclick = () => zoom(1);
+  }
+  build();
+}
+const p7 = root => snapPager(root, false), p8 = root => snapPager(root, true);
+
 // ---------- page ----------
 const PROTOS = [
   ['1 · One at a time', p1, 'Every photo on its own, big. Swipe right to keep, left to pass, or use the buttons.', '<b>Try:</b> drag the photo, or tap × / flower. Undo brings back the last one.', `Simple and focused, but ${PHOTOS.length} decisions in a row. With 500 new photos it becomes swiping, swiping, swiping.`],
@@ -340,6 +431,8 @@ const PROTOS = [
   ['4 · Smart groups, scroll down', p4, 'One moment per full screen, like TikTok. Swipe sideways through the shots of a moment, scroll down for the next.', '<b>Try:</b> scroll down. Swipe sideways in a moment. Double-tap or the flower to keep.', 'Photos are huge and it flows. But it\'s easy to scroll past without really deciding.'],
   ['5 · Scroll and tap', p5, 'My idea: a calm vertical feed, like flipping through an album. You only act on what you love. Scrolling past means pass.', '<b>Try:</b> scroll, double-tap or tap the flower on the ones you love, then "I\'m done".', 'The least effort per photo: no "no" decisions at all. Risk: you skim instead of really looking.'],
   ['6 · Big photo + filmstrip', p6, 'My idea: one moment at a time. A big photo on top and the moment\'s other shots in a strip below, to compare the burst.', '<b>Try:</b> tap the left/right half or the strip to move, flower to keep, then Next moment.', 'Best for picking the best shot of a burst while still seeing it large. A bit more tapping for single photos.'],
+  ['7 · Moments of 6, snap down', p7, 'Your mix of 2 and 3: moments packed onto pages of up to six photos, a big moment continues on the next page. No Next button: swipe up and the next page pops into place.', '<b>Try:</b> tap to keep, hold to see large. Swipe up (or scroll once) for the next page; a short flick is enough. Swipe down to go back.', 'Pages stay in place while you decide, and moving on is one quick flick.'],
+  ['8 · Same, with zoom', p8, 'Like 7, plus zoom buttons top right: one photo at a time, up to 4, 6 or 12. The photo you were on stays on screen when you zoom.', '<b>Try:</b> the magnifiers top right. Minus shows more photos per page, plus fewer. Then swipe up as in 7.', 'You pick the pace: one at a time to really look, 12 at a time to fly through a big day.'],
 ];
 let cur = 0;
 function start(n) {
