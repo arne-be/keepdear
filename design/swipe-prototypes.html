@@ -445,7 +445,7 @@ function start(n) {
 }
 document.getElementById('tabs').innerHTML = PROTOS.map((p, j) => `<button class="tab" onclick="start(${j})">${p[0]}</button>`).join('');
 document.getElementById('np').textContent = PHOTOS.length; document.getElementById('nm').textContent = GROUPS.length;
-start(0);
+start(Math.max(0, Math.min(PROTOS.length, +location.hash.slice(1) || 1) - 1));  // #8 opens prototype 8
 </script>
 </body>
 </html>
