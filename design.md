@@ -262,4 +262,4 @@ Options in [design/swipe-options.html](design/swipe-options.html): the layout (f
 
 ## Still to define (later)
 - **Map style:** explicitly postponed (2026-12-05).
-- **Swipe ritual details:** the finish screen (collage / prints on the table / bouquet), the default zoom level.
+- **Swipe ritual details:** the finish screen, five options to try next to prototype 8 (A collage / B prints on the table / C bouquet / D by moment / E then look back), and the default zoom level.

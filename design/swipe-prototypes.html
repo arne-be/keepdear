@@ -41,7 +41,10 @@
   .bottom { position:absolute; left:0; right:0; bottom:0; padding:12px 18px 26px; display:flex; justify-content:center; align-items:center; gap:18px; background:var(--bg); z-index:5; }
   .pop { position:absolute; left:50%; top:45%; transform:translate(-50%,-50%) scale(.4); opacity:0; pointer-events:none; transition:transform .35s cubic-bezier(.2,1.6,.4,1), opacity .35s; z-index:8; }
   .pop.go { transform:translate(-50%,-50%) scale(1); opacity:1; }
-  .end { position:absolute; inset:0; padding:90px 24px; text-align:left; background:var(--bg); z-index:20; }
+  .end { position:absolute; inset:0; padding:90px 24px; text-align:left; background:var(--bg); z-index:20; overflow:hidden; }
+  .stack .end { padding-top:26px; }
+  .fs { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 12px; }
+  .fs .tab { font-size:12px; padding:6px 11px; }
   .end .gt { font-size:26px; }
   .end .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin:18px 0 24px; }
   .end .grid i { aspect-ratio:1; border-radius:4px; background-size:cover; display:block; }
@@ -143,13 +146,65 @@ function pop(root) {  // a flower that pops when you keep something
   requestAnimationFrame(() => p.classList.add('go'));
   setTimeout(() => { p.style.opacity = 0; setTimeout(() => p.remove(), 300); }, 450);
 }
-function endScreen(root) {
-  const ids = [...kept];
-  root.appendChild($(`<div class="end"><p class="gt">${window.REAL_TITLE || 'Your last 3 weeks'}</p>
-    <p class="gs" style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13px">${fl(16, true)}${ids.length} favorites kept · ${PHOTOS.length} photos looked at</p>
-    <div class="grid">${ids.map(i => `<i style="background:${PHOTOS[i].bg}"></i>`).join('')}</div>
-    <button class="btn k" onclick="start(cur)">Start again</button></div>`));
+// ---------- the finish screen, in five styles (picked next to prototype 8) ----------
+let finish = 'A';
+const FINISHES = { A: 'Collage', B: 'Prints on the table', C: 'Bouquet', D: 'By moment', E: 'Then look back' };
+const bgOf = i => `background:${PHOTOS[i].bg};background-size:cover;background-position:center`;
+const more = n => n > 0 ? `<p class="gs" style="margin:6px 0 0">and ${n} more</p>` : '';
+// 12 petals that fill in as more of your past is rediscovered (outline silhouette, fills clipped to each wedge)
+function progressFlower(frac, size) {
+  const P = k => `<ellipse cx="12" cy="6.4" rx="1.8" ry="4.9" transform="rotate(${k * 30} 12 12)"`, n = Math.round(frac * 12);
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><defs><clipPath id="w12"><polygon points="12,12 8.78,0 15.22,0"/></clipPath></defs>`
+    + [...Array(12)].map((_, k) => `${P(k)} fill="none" stroke="#B4B2A9" stroke-width="1.2"/>`).join('')
+    + [...Array(12)].map((_, k) => `${P(k)} fill="var(--bg)"/>`).join('')
+    + [...Array(n)].map((_, k) => `${P(k)} fill="#EE8A1A" clip-path="url(#w12)"/>`).join('')
+    + [...Array(12)].map((_, k) => `<path d="M12 5.6v3.2" stroke="#B4B2A9" stroke-width=".6" transform="rotate(${k * 30 + 15} 12 12)"/>`).join('')
+    + `<circle cx="12" cy="12" r="2.9" fill="var(--bg)" stroke="#B4B2A9" stroke-width=".6"/></svg>`;
 }
+function endScreen(root) {
+  const ids = [...kept], title = window.REAL_TITLE || 'Your last 3 weeks';
+  const head = `<p class="gt" style="font-size:24px">${title}</p><p class="gs" style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13px">${fl(16, true)}${ids.length} favorites kept · ${PHOTOS.length} photos looked at</p>`;
+  const done = (style = '') => `<button class="btn k" style="${style}" onclick="start(cur)">Done</button>`;
+  let body;
+  if (!ids.length) body = head + `<p style="margin:22px 0 24px;color:var(--sub);font-size:14px">Nothing kept this time. That's fine.</p>` + done();
+  else if (finish === 'A') {  // collage: the first favorite large, the rest around it
+    const show = ids.slice(0, 9);
+    body = head + `<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:94px;grid-auto-flow:dense;gap:3px;margin:16px 0 4px">${show.map((i, k) =>
+      `<i style="display:block;border-radius:4px;${bgOf(i)};${k === 0 ? 'grid-column:span 2;grid-row:span 2' : k % 5 === 3 ? 'grid-column:span 2' : ''}"></i>`).join('')}</div>${more(ids.length - show.length)}<div style="margin-top:16px">${done()}</div>`;
+  } else if (finish === 'B') {  // prints: white borders, a little tilted, scattered on the table
+    const show = ids.slice(0, 7), rot = [-7, 5, -3, 8, -6, 4, -9];
+    body = head + `<div style="position:relative;height:380px;margin-top:14px">${show.map((i, k) => {
+      const f = fit(PHOTOS[i], 112, 130);
+      return `<div style="position:absolute;left:${8 + (k % 3) * 92 + (k * 37 % 20) - 10}px;top:${6 + Math.floor(k / 3) * 118 + (k * 53 % 24)}px;background:#fff;padding:6px 6px 16px;box-shadow:0 3px 12px rgba(0,0,0,.2);transform:rotate(${rot[k]}deg)"><i style="display:block;width:${f.w}px;height:${f.h}px;${bgOf(i)}"></i></div>`;
+    }).join('')}</div>${more(ids.length - show.length)}<div style="margin-top:10px">${done()}</div>`;
+  } else if (finish === 'C') {  // bouquet: one flower for every favorite, gathered in a paper cone
+    const n = Math.min(ids.length, 15);
+    const heads = [...Array(n)].map((_, k) => { const a = (n === 1 ? 0 : -52 + 104 * k / (n - 1)) * Math.PI / 180, rr = 150 + (k % 2) * 34 + (k % 3) * 6;
+      return [150 + rr * Math.sin(a), 290 - rr * Math.cos(a)]; });
+    body = `<div style="text-align:center"><p class="gt" style="font-size:24px">${ids.length} new ${ids.length === 1 ? 'flower' : 'flowers'} for your bouquet</p><p class="gs" style="font-size:13px;margin-top:4px">${title} · ${PHOTOS.length} photos looked at</p></div>
+      <svg width="296" height="330" viewBox="0 0 300 330" style="display:block;margin:6px auto 0">
+        ${heads.map(([x, y]) => `<path d="M150 300 Q${(150 + x) / 2} ${(300 + y) / 2 + 20} ${x} ${y}" stroke="#8A9A62" stroke-width="2.2" fill="none"/>`).join('')}
+        <path d="M100 236 L200 236 L156 328 L144 328 Z" fill="#D9B98C"/><path d="M100 236 L200 236" stroke="#B8946A" stroke-width="2"/>
+        ${heads.map(([x, y], k) => `<use href="#fl-fill" x="${x - 19}" y="${y - 19}" width="38" height="38" transform="rotate(${k * 17} ${x} ${y})"/>`).join('')}</svg>
+      <div style="display:flex;gap:4px;justify-content:center;margin:6px 0 16px">${ids.slice(0, 6).map(i => `<i style="display:block;width:42px;height:42px;border-radius:4px;${bgOf(i)}"></i>`).join('')}</div>
+      <div style="text-align:center">${done()}</div>`;
+  } else if (finish === 'D') {  // by moment: the favorites as they now sit in your timeline
+    const gs = GROUPS.filter(G => G.ids.some(i => kept.has(i))), show = gs.slice(0, 4);
+    body = head + show.map(G => `<p class="gt" style="font-size:15px;margin-top:16px">${G.day}</p><p class="gs">${G.time} · ${G.place}</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:6px">${G.ids.filter(i => kept.has(i)).map(i => `<i style="display:block;aspect-ratio:1;border-radius:4px;${bgOf(i)}"></i>`).join('')}</div>`).join('')
+      + (gs.length > show.length ? `<p class="gs" style="margin-top:10px">and ${gs.length - show.length} more moments</p>` : '') + `<div style="margin-top:18px">${done()}</div>`;
+  } else {  // then look back: a short summary, your rediscovery progress, and a random month to look back at
+    const old = PHOTOS.slice(-3).map(p => p.id);
+    body = head + `<div style="display:flex;gap:3px;margin:14px 0 0">${ids.slice(0, 5).map(i => `<i style="display:block;flex:1;aspect-ratio:1;border-radius:4px;${bgOf(i)}"></i>`).join('')}</div>
+      <div style="display:flex;align-items:center;gap:14px;margin:24px 0 18px">${progressFlower(.23, 64)}<div><p style="margin:0;font:400 19px Georgia,serif">23% of your past</p><p class="gs" style="font-size:12.5px">rediscovered so far</p></div></div>
+      <div style="background:#fff;border-radius:14px;padding:14px">
+        <p style="margin:0 0 10px;font-size:14px">Take a look back at <span style="font-family:Georgia,serif;font-size:16px">December 2011</span>.</p>
+        <div style="display:flex;gap:3px;margin-bottom:12px">${old.map(i => `<i style="display:block;flex:1;height:64px;border-radius:4px;${bgOf(i)};filter:sepia(.25)"></i>`).join('')}</div>
+        <button class="btn k" onclick="start(cur)">Look back</button><button class="btn" style="background:none;color:var(--sub)" onclick="start(cur)">Done for today</button></div>`;
+  }
+  root.appendChild($(`<div class="end">${body}</div>`));
+}
+let jumpEnd = null;  // set by prototype 8: jump to its finish page
 // tap and press-and-hold on a tile (the flower badge has its own click)
 let dragged = false;  // set by the snap pager (7, 8) while a drag is moving the pages, so it doesn't count as a tap
 function tapOrHold(el, onTap, onHold) {
@@ -444,9 +499,10 @@ function snapPager(root, zoomable) {
     };
     root.querySelector('.zi').onclick = () => zoom(-1); root.querySelector('.zo').onclick = () => zoom(1);
   }
+  root.jumpEnd = () => go(P.pages.length);
   build();
 }
-const p7 = root => snapPager(root, false), p8 = root => snapPager(root, true);
+const p7 = root => snapPager(root, false), p8 = root => { snapPager(root, true); jumpEnd = root.jumpEnd; };
 
 // ---------- page ----------
 const PROTOS = [
@@ -457,16 +513,17 @@ const PROTOS = [
   ['5 · Scroll and tap', p5, 'My idea: a calm vertical feed, like flipping through an album. You only act on what you love. Scrolling past means pass.', '<b>Try:</b> scroll, double-tap or tap the flower on the ones you love, then "I\'m done".', 'The least effort per photo: no "no" decisions at all. Risk: you skim instead of really looking.'],
   ['6 · Big photo + filmstrip', p6, 'My idea: one moment at a time. A big photo on top and the moment\'s other shots in a strip below, to compare the burst.', '<b>Try:</b> tap the left/right half or the strip to move, flower to keep, then Next moment.', 'Best for picking the best shot of a burst while still seeing it large. A bit more tapping for single photos.'],
   ['7 · Moments of 6, snap down', p7, 'Your mix of 2 and 3: moments packed onto pages of up to six photos, a big moment continues on the next page. No Next button: swipe up and the next page pops into place.', '<b>Try:</b> tap the flower to keep. Tap a photo to see it large, or press and hold for a quick peek (like on the iPhone). Swipe up (or scroll once) for the next page; swipe down to go back, even from the finish.', 'Pages stay in place while you decide, and moving on is one quick flick.'],
-  ['8 · Same, with zoom', p8, 'Like 7, plus zoom buttons top right: one photo at a time, up to 4, 6 or 12. The photo you were on stays on screen when you zoom.', '<b>Try:</b> the magnifiers top right. Minus shows more photos per page, plus fewer. Then swipe up as in 7.', 'You pick the pace: one at a time to really look, 12 at a time to fly through a big day.'],
+  ['8 · Same, with zoom', p8, 'Like 7, plus zoom buttons top right: one photo at a time, up to 4, 6 or 12. The photo you were on stays on screen when you zoom.', '<b>Try:</b> the magnifiers top right. Minus shows more photos per page, plus fewer. Then swipe up as in 7.', 'You pick the pace: one at a time to really look, 12 at a time to fly through a big day.',
+    `<h2 style="margin-top:22px">Finish screen</h2><p style="margin:0 0 6px">Five ways to end the ritual. Pick one, then jump to the finish (or swipe through to the end).</p><div class="fs">${Object.entries(FINISHES).map(([k, n]) => `<button class="tab${k === finish ? ' on' : ''}" onclick="finish='${k}';document.querySelectorAll('.fs .tab').forEach(b=>b.classList.toggle('on',b===this));jumpEnd()">${k} · ${n}</button>`).join('')}</div><button class="restart" onclick="if(!kept.size)PHOTOS.forEach((p,i)=>i%3||kept.add(p.id));jumpEnd()">Jump to the finish</button><p class="gs" style="margin-top:6px">If you haven't kept anything yet, the jump keeps every third photo for you.</p>`],
 ];
 let cur = 0;
 function start(n) {
   cur = n; kept = new Set();
-  const [name, fn, what, how, take] = PROTOS[n];
+  const [name, fn, what, how, take, extra = ''] = PROTOS[n];
   document.querySelectorAll('.tab').forEach((t, j) => t.classList.toggle('on', j === n));
   const phone = document.getElementById('phone'); phone.innerHTML = '<div class="scr"></div>';
   fn(phone.firstChild);
-  document.getElementById('about').innerHTML = `<h2>${name}</h2><p>${what}</p><div class="how">${how}</div><p style="color:var(--sub)">${take}</p><button class="restart" onclick="start(cur)">Start again</button>`;
+  document.getElementById('about').innerHTML = `<h2>${name}</h2><p>${what}</p><div class="how">${how}</div><p style="color:var(--sub)">${take}</p><button class="restart" onclick="start(cur)">Start again</button>${extra}`;
 }
 document.getElementById('tabs').innerHTML = PROTOS.map((p, j) => `<button class="tab" onclick="start(${j})">${p[0]}</button>`).join('');
 document.getElementById('np').textContent = PHOTOS.length; document.getElementById('nm').textContent = GROUPS.length;
