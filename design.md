@@ -248,7 +248,9 @@ More ideas (not drawn yet):
 - **The tilted print is for the phone** (and small windows).
 - Try it: [design/nav-icons-options.html](design/nav-icons-options.html) (drag the phone).
 
-## Swipe ritual screen ❓ (in progress)
+## Swipe ritual screen ✅ how many at once (decided 2026-12-06) · ❓ the rest
+**Decided: prototype 8 · moments in pages, snap down, with zoom.** Photos from one moment are packed onto pages (up to 6 by default). Swipe up and the next page pops into place; swipe down to go back. The magnifiers top right switch between 1, 4, 6 or 12 per page. Tap a photo to see it large, tap its flower to keep, press and hold to peek. Still open: the finish screen, and which of the older options below still apply now that there's no one-by-one swiping.
+
 **First question: how many photos at once?** Eight working prototypes in [design/swipe-prototypes.html](design/swipe-prototypes.html): one at a time, blocks of 6, smart groups + Next, smart groups as a vertical scroll (TikTok-like), scroll and tap (a feed where scrolling past means pass), and big photo + filmstrip. **Current favorites (2026-12-06): blocks of 6 combined with smart groups**, without a Next button:
 - **7 · Moments of 6, snap down:** whole moments are packed onto pages of up to six photos; a big moment continues on the next page. A quick flick up (or one scroll) and the next page pops into place with a small overshoot. The page stays still while you decide, and moving on is fast.
 - **Tiles (2026-12-06):** tap a photo to see it large, tap the flower on it to keep. Press and hold for an iPhone-like peek: the photo grows out of its tile over a blurred screen, with "Keep as favorite" and "See full screen" below. No corner arrows. You can always scroll back up, also from the finish.
@@ -260,4 +262,4 @@ Options in [design/swipe-options.html](design/swipe-options.html): the layout (f
 
 ## Still to define (later)
 - **Map style:** explicitly postponed (2026-12-05).
-- **Swipe interaction feel:** in prototyping.
+- **Swipe ritual details:** the finish screen (collage / prints on the table / bouquet), the default zoom level.
