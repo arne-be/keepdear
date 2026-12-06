@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keepdear — design so far</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap">
+<style>
+  :root { --bg:#F5F4F1; --ink:#131415; --sub:#61676A; --pri:#EE8A1A; --acc:#C8401E; --hi:#F2BC1B; --line:#E2E0DC; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:15px/1.55 'Nunito',sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:40px 28px 80px; }
+  h1 { font:400 40px Georgia,serif; margin:0; }
+  h2 { font:400 28px Georgia,serif; margin:64px 0 6px; padding-top:20px; border-top:1px solid var(--line); }
+  h3 { font:400 19px Georgia,serif; margin:0 0 4px; }
+  .lead { color:var(--sub); max-width:720px; margin:8px 0 0; }
+  .note { color:var(--sub); font-size:13.5px; max-width:720px; }
+  .row { display:flex; flex-wrap:wrap; gap:28px; align-items:flex-start; margin-top:20px; }
+  .cap { font-size:13px; color:var(--sub); margin-top:8px; max-width:300px; }
+  .cap b { color:var(--ink); font-weight:600; }
+  .ok { display:inline-block; font:600 11px 'Nunito'; background:#E7F0DA; color:#3E5226; border-radius:999px; padding:2px 9px; vertical-align:middle; margin-left:8px; }
+  .wip { display:inline-block; font:600 11px 'Nunito'; background:#FCEFC7; color:#6B4E00; border-radius:999px; padding:2px 9px; vertical-align:middle; margin-left:8px; }
+  .toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .toc a { font:600 13px 'Nunito'; color:var(--ink); text-decoration:none; border:1px solid var(--line); background:var(--bg); padding:6px 13px; border-radius:999px; }
+  a { color:var(--ink); }
+
+  /* logo */
+  .logo-tile { width:250px; height:170px; border-radius:16px; display:grid; place-items:center; padding:18px; }
+  .logo-tile svg { width:100%; height:auto; max-height:130px; }
+  span > svg[role=img] { width:100%; height:100%; }
+  .icon-tile svg { width:120px; height:120px; border-radius:27px; box-shadow:0 3px 14px rgba(0,0,0,.12); }
+
+  /* palette */
+  .sw { width:150px; }
+  .sw i { display:block; height:84px; border-radius:12px; border:1px solid rgba(0,0,0,.06); }
+  .sw p { margin:8px 0 0; font-size:13px; } .sw small { color:var(--sub); display:block; font-size:12px; }
+  .rules li { margin:3px 0; }
+
+  /* phones */
+  .phone { width:300px; height:620px; border-radius:36px; border:7px solid #2a2c2e; overflow:hidden; background:var(--bg); position:relative; font-size:12px; flex:none; }
+  .phone.dark { background:#131415; color:#F5F4F1; }
+  .scr { position:absolute; inset:0; overflow:hidden; background:inherit; }
+  .bar { position:absolute; top:0; left:0; right:0; padding:30px 16px 8px; display:flex; align-items:center; justify-content:space-between; background:inherit; z-index:3; }
+  .wm { font:400 19px Georgia,serif; display:flex; align-items:center; gap:5px; }
+  .mt { font:400 22px Georgia,serif; margin:0; }
+  .ms { font-size:11px; color:var(--sub); margin:1px 0 8px; }
+  .dark .ms, .dark .sub { color:#A3A8AA; }
+  .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+  .g3 i, .g7 i, .tiles i { display:block; aspect-ratio:1; border-radius:4px; position:relative; }
+  .fav::after { content:''; position:absolute; right:4px; bottom:4px; width:14px; height:14px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23EE8A1A'%3E%3Cellipse cx='12' cy='6.2' rx='2.4' ry='4.6'/%3E%3Cellipse cx='12' cy='6.2' rx='2.4' ry='4.6' transform='rotate(45 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.4' ry='4.6' transform='rotate(90 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.4' ry='4.6' transform='rotate(135 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.4' ry='4.6' transform='rotate(180 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.4' ry='4.6' transform='rotate(225 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.4' ry='4.6' transform='rotate(270 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.4' ry='4.6' transform='rotate(315 12 12)'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='3.2' fill='%23C8401E'/%3E%3C/svg%3E") center/contain no-repeat; filter:drop-shadow(0 0 2px rgba(255,255,255,.9)); }
+  .card { background:#fff; border-radius:14px; padding:12px 14px; margin:0 0 16px; }
+  .dark .card { background:#1F2123; }
+  .card p { margin:0 0 9px; font-size:12.5px; line-height:1.45; }
+  .btn { display:inline-block; border-radius:999px; font:600 12.5px 'Nunito'; padding:7px 16px; background:var(--pri); color:#131415; }
+  .prog { position:absolute; top:56px; left:16px; right:16px; height:3px; border-radius:2px; background:var(--line); z-index:4; }
+  .prog i { display:block; height:3px; border-radius:2px; background:var(--hi); }
+  .tiles { display:grid; gap:5px; }
+  .tiles i { border-radius:6px; }
+  .tiles i.kept { box-shadow:0 0 0 3px var(--acc); }
+  .badge { position:absolute; right:5px; bottom:5px; width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.85); display:grid; place-items:center; }
+  .hint { position:absolute; left:0; right:0; bottom:18px; text-align:center; font-size:10.5px; color:var(--sub); }
+  .toast { position:absolute; top:70px; left:50%; transform:translateX(-50%); background:#131415; color:#F5F4F1; border-radius:999px; padding:5px 12px; font-size:11px; z-index:5; white-space:nowrap; }
+
+  /* menu under the tilted print */
+  .menu { position:absolute; inset:0; padding:70px 14px; background:var(--bg); }
+  .mi { display:flex; align-items:center; gap:11px; font:400 16px Georgia,serif; padding:8px 11px; border-radius:999px; margin-bottom:3px; width:150px; }
+  .mi.on { background:rgba(238,138,26,.22); }
+  .pushed { position:absolute; inset:0; border-radius:26px; overflow:hidden; box-shadow:0 10px 34px rgba(0,0,0,.22); transform-origin:50% 50%; background:var(--bg); }
+
+  /* desktop */
+  .desk { width:860px; max-width:100%; height:470px; border-radius:12px; border:1px solid #CFCDC8; overflow:hidden; display:flex; background:var(--bg); box-shadow:0 6px 24px rgba(0,0,0,.08); }
+  .desk .side { width:200px; padding:16px 12px; border-right:1px solid var(--line); flex:none; }
+  .desk .side .mi { width:auto; font-size:15px; }
+  .desk .main { flex:1; padding:22px 26px; overflow:hidden; }
+  .g7 { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; }
+  .desk .mt { font-size:28px; }
+
+  /* icons */
+  .ic { display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; font-size:12px; color:var(--sub); }
+  .ic .box { width:64px; height:64px; border-radius:14px; background:var(--bg); display:grid; place-items:center; }
+
+  /* motion demos */
+  @keyframes petal { 0%{fill-opacity:0} 8%,85%{fill-opacity:1} 100%{fill-opacity:0} }
+  @keyframes heart { 0%,70%{fill-opacity:0} 78%,92%{fill-opacity:1} 100%{fill-opacity:0} }
+  @keyframes tilt {
+    0%,12% { transform:none; animation-timing-function:cubic-bezier(.3,.1,.3,1); }
+    40%,70% { transform:translateX(115px) scale(.82) rotate(-5deg); animation-timing-function:cubic-bezier(.3,.1,.3,1); }
+    95%,100% { transform:none; }
+  }
+  @keyframes snap {
+    0%,22% { transform:translateY(0); animation-timing-function:cubic-bezier(.2,1.3,.35,1); }
+    30%,55% { transform:translateY(-528px); animation-timing-function:cubic-bezier(.2,1.3,.35,1); }
+    63%,90% { transform:translateY(-1056px); animation-timing-function:ease-in-out; }
+    100% { transform:translateY(0); }
+  }
+  .demo-tilt { animation:tilt 4.5s infinite; }
+  .demo-snap { animation:snap 6s infinite; }
+  @media (prefers-reduced-motion: reduce) { .demo-tilt, .demo-snap { animation:none; } }
+  .open { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-top:16px; }
+  .open div { background:var(--bg); border-radius:12px; padding:12px 14px; font-size:14px; }
+  .open b { font:400 16px Georgia,serif; display:block; margin-bottom:2px; }
+  table { border-collapse:collapse; margin-top:14px; font-size:14px; }
+  td, th { text-align:left; padding:7px 14px 7px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:600; color:var(--sub); font-size:12.5px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <clipPath id="wedge"><polygon points="12,12 7.03,0 16.97,0"/></clipPath>
+  </defs>
+</svg>
+<main>
+<h1>Keepdear — the design so far</h1>
+<p class="lead">A personal photo app: your own storage, a timeline, and a small ritual to keep your favorites. Everything decided until 6 December 2026, with example screens. Photos are placeholders.</p>
+<div class="toc"><a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Typography</a><a href="#icons">Icons</a><a href="#screens">Screens</a><a href="#interactions">Interactions</a><a href="#swipe">Swipe ritual</a><a href="#open">Still open</a></div>
+
+<h2 id="logo">Logo <span class="ok">decided</span></h2>
+<p class="note">One watercolor gerbera: orange petals, a vermilion heart, a sage stem. The wordmark is lowercase <b>keepdear</b> in Georgia. In dark mode the pigment sits on top in lighter shades, with a yellow center.</p>
+<div class="row">
+  <div><div class="logo-tile" style="background:#fff;border:1px solid var(--line)"><svg xmlns="http://www.w3.org/2000/svg" width="500" height="170" viewBox="0 0 500 170" role="img"><title>Keepdear logo with wordmark</title><defs>
+<filter id="kd-crisp" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.25" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="gr"/><feColorMatrix in="gr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 1.3" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter>
+<filter id="kd-soft" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter>
+</defs><g transform="translate(-58 -2) scale(1.2)"><path style="mix-blend-mode:multiply" d="M100 104 Q97.0 125 102 140" fill="none" stroke="#8A9A62" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round" filter="url(#kd-soft)"/><path style="mix-blend-mode:multiply" d="M103 128 q11 -16.5 30.8 -14.3 q-8.8 16.5 -30.8 14.3z" transform="rotate(-25 103 128)" fill="#8A9A62" fill-opacity="0.7" filter="url(#kd-crisp)"/><g style="mix-blend-mode:multiply"><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(4.7 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(43.3 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(93.8 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(139.9 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(177.8 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(227.1 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(266.8 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(311.9 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><circle cx="100" cy="72" r="12.6" fill="#C8401E" fill-opacity="0.92" filter="url(#kd-crisp)"/><circle cx="100" cy="72" r="5.5" fill="#131415" fill-opacity="0.8" filter="url(#kd-crisp)"/></g></g><text x="130" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="78" fill="#131415">keepdear</text></svg></div><p class="cap"><b>Logo with wordmark</b></p></div>
+  <div><div class="logo-tile" style="background:#131415"><svg xmlns="http://www.w3.org/2000/svg" width="500" height="170" viewBox="0 0 500 170" role="img"><title>Keepdear logo with wordmark, dark mode</title><defs>
+<filter id="kd-crisp" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.25" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="gr"/><feColorMatrix in="gr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 1.3" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter>
+<filter id="kd-soft" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter>
+</defs><g transform="translate(-58 -2) scale(1.2)"><path d="M100 104 Q97.0 125 102 140" fill="none" stroke="#9DAE72" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round" filter="url(#kd-soft)"/><path d="M103 128 q11 -16.5 30.8 -14.3 q-8.8 16.5 -30.8 14.3z" transform="rotate(-25 103 128)" fill="#9DAE72" fill-opacity="0.7" filter="url(#kd-crisp)"/><g><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(4.7 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(43.3 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(93.8 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(139.9 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(177.8 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(227.1 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(266.8 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(311.9 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><circle cx="100" cy="72" r="12.6" fill="#E5603A" fill-opacity="0.92" filter="url(#kd-crisp)"/><circle cx="100" cy="72" r="5.5" fill="#F2BC1B" fill-opacity="0.9" filter="url(#kd-crisp)"/></g></g><text x="130" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="78" fill="#F5F4F1">keepdear</text></svg></div><p class="cap"><b>Dark mode</b></p></div>
+  <div class="icon-tile"><div style="display:flex;gap:16px"><svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img"><title>Keepdear app icon</title><defs>
+<filter id="kd-crisp" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.25" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="gr"/><feColorMatrix in="gr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 1.3" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter>
+<filter id="kd-soft" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter>
+</defs><rect width="1024" height="1024" fill="#FFFFFF"/><g transform="translate(-160.7 -59.8) scale(6.727)"><path style="mix-blend-mode:multiply" d="M100 104 Q97.0 125 102 140" fill="none" stroke="#8A9A62" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round" filter="url(#kd-soft)"/><path style="mix-blend-mode:multiply" d="M103 128 q11 -16.5 30.8 -14.3 q-8.8 16.5 -30.8 14.3z" transform="rotate(-25 103 128)" fill="#8A9A62" fill-opacity="0.7" filter="url(#kd-crisp)"/><g style="mix-blend-mode:multiply"><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(4.7 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(43.3 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(93.8 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(139.9 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(177.8 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(227.1 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(266.8 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(311.9 100 72)" fill="#EE8A1A" fill-opacity="0.8" filter="url(#kd-crisp)"/><circle cx="100" cy="72" r="12.6" fill="#C8401E" fill-opacity="0.92" filter="url(#kd-crisp)"/><circle cx="100" cy="72" r="5.5" fill="#131415" fill-opacity="0.8" filter="url(#kd-crisp)"/></g></g></svg><svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img"><title>Keepdear app icon, dark mode</title><defs>
+<filter id="kd-crisp" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.25" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="gr"/><feColorMatrix in="gr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 1.3" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter>
+<filter id="kd-soft" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter>
+</defs><rect width="1024" height="1024" fill="#131415"/><g transform="translate(-160.7 -59.8) scale(6.727)"><path d="M100 104 Q97.0 125 102 140" fill="none" stroke="#9DAE72" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round" filter="url(#kd-soft)"/><path d="M103 128 q11 -16.5 30.8 -14.3 q-8.8 16.5 -30.8 14.3z" transform="rotate(-25 103 128)" fill="#9DAE72" fill-opacity="0.7" filter="url(#kd-crisp)"/><g><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(4.7 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(43.3 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(93.8 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(139.9 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(177.8 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(227.1 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(266.8 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><ellipse cx="100" cy="51" rx="10.9" ry="21" transform="rotate(311.9 100 72)" fill="#F29A3A" fill-opacity="0.88" filter="url(#kd-crisp)"/><circle cx="100" cy="72" r="12.6" fill="#E5603A" fill-opacity="0.92" filter="url(#kd-crisp)"/><circle cx="100" cy="72" r="5.5" fill="#F2BC1B" fill-opacity="0.9" filter="url(#kd-crisp)"/></g></g></svg></div><p class="cap"><b>App icon</b>, light and dark</p></div>
+</div>
+<div class="row">
+  <div style="display:flex;gap:18px;align-items:center">
+    <span style="width:40px;height:40px;display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img"><title>Keepdear favorite glyph</title><defs>
+<filter id="kd-crisp" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.25" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="gr"/><feColorMatrix in="gr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 1.3" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter>
+<filter id="kd-soft" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter>
+</defs><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(0 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(45 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(90 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(135 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(180 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(225 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(270 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(315 12 12)" fill="#EE8A1A"/><circle cx="12" cy="12" r="3.2" fill="#C8401E"/></svg></span>
+    <span style="width:40px;height:40px;display:inline-block;color:var(--sub)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img"><title>Keepdear favorite glyph, outline</title><defs>
+<filter id="kd-crisp" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.25" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="gr"/><feColorMatrix in="gr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 1.3" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter>
+<filter id="kd-soft" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter>
+</defs><mask id="kd-glyph-outline" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><g fill="none" stroke="#fff" stroke-width="2.6"><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(45 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(90 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(135 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(180 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(225 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(270 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(315 12 12)"/></g><g fill="#000"><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(45 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(90 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(135 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(180 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(225 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(270 12 12)"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(315 12 12)"/><circle cx="12" cy="12" r="3.2"/></g></mask><rect width="24" height="24" fill="currentColor" mask="url(#kd-glyph-outline)"/><g fill="none" stroke="currentColor" stroke-width="1.3"><line x1="12" y1="5" x2="12" y2="8.8" transform="rotate(22.5 12 12)"/><line x1="12" y1="5" x2="12" y2="8.8" transform="rotate(67.5 12 12)"/><line x1="12" y1="5" x2="12" y2="8.8" transform="rotate(112.5 12 12)"/><line x1="12" y1="5" x2="12" y2="8.8" transform="rotate(157.5 12 12)"/><line x1="12" y1="5" x2="12" y2="8.8" transform="rotate(202.5 12 12)"/><line x1="12" y1="5" x2="12" y2="8.8" transform="rotate(247.5 12 12)"/><line x1="12" y1="5" x2="12" y2="8.8" transform="rotate(292.5 12 12)"/><line x1="12" y1="5" x2="12" y2="8.8" transform="rotate(337.5 12 12)"/><circle cx="12" cy="12" r="3.2"/></g></svg></span>
+  </div>
+  <p class="cap" style="margin:0;max-width:520px"><b>The flower glyph replaces the heart.</b> Filled means favorite, outline means not a favorite. It's used at small sizes, where watercolor turns muddy.</p>
+</div>
+
+<h2 id="color">Color <span class="ok">decided</span></h2>
+<p class="note">From two Berlin U-Bahn photos: a yellow train with gerberas and an orange-red tiled stairwell. The interface stays mostly neutral; the warmth comes from the photos and small touches.</p>
+<div class="row">
+  <div class="sw"><i style="background:#EE8A1A"></i><p><b>Orange</b> · primary<small>#EE8A1A · buttons, always black text</small></p></div>
+  <div class="sw"><i style="background:#C8401E"></i><p><b>Vermilion</b> · accent<small>#C8401E / dark #E5603A · only favorites</small></p></div>
+  <div class="sw"><i style="background:#F2BC1B"></i><p><b>Yellow</b> · highlight<small>#F2BC1B · progress, small joys</small></p></div>
+  <div class="sw"><i style="background:#F5F4F1"></i><p><b>Ceiling white</b><small>#F5F4F1 · light background</small></p></div>
+  <div class="sw"><i style="background:#131415"></i><p><b>Tile black</b><small>#131415 · text, dark background</small></p></div>
+  <div class="sw"><i style="background:#61676A"></i><p><b>Slate</b> · secondary<small>#61676A / dark #A3A8AA</small></p></div>
+</div>
+<ul class="rules note">
+  <li><b>Red means favorite.</b> Vermilion is never used for buttons, warnings or decoration.</li>
+  <li><b>Orange is for doing.</b> Every main action is orange with black text, never white.</li>
+  <li>The values live in one file, <code>design/tokens.json</code>, read by the logo generator and later by the apps.</li>
+</ul>
+
+<h2 id="type">Typography <span class="ok">decided</span></h2>
+<div class="row" style="gap:48px">
+  <div><p style="font:400 40px Georgia,serif;margin:0">December 2011</p><p class="cap" style="max-width:340px"><b>Georgia is the voice:</b> the wordmark, titles, dates as headings, names of places in the app (Timeline, Look back). Its oldstyle numbers are part of the look.</p></div>
+  <div><p style="font:600 15px Nunito;margin:12px 0 2px">Keep the best ones</p><p style="font:400 13px Nunito;color:var(--sub);margin:0">47 photos · Berlin · 9 favorites kept</p><p class="cap" style="max-width:340px"><b>Nunito is the worker:</b> buttons, counts, labels, body text, settings. Rounded and soft at small sizes.</p></div>
+</div>
+<p class="note"><b>Tone of voice:</b> warm and quiet. Invite, don't ask. No exclamation marks. "47 new photos since 12 November. Take a few minutes to keep the best ones." English only for now.</p>
+
+<h2 id="icons">Icons <span class="ok">decided</span></h2>
+<p class="note">Hand-drawn: rounded lines with a light wobble, like ink on paper, so they belong with the watercolor logo. In the app they'll be drawn once as fixed paths.</p>
+<div class="row" id="icon-set" style="gap:14px"></div>
+
+<h2 id="screens">Example screens</h2>
+<p class="note">The timeline is the app. No tab bar: everything else sits in a side menu. Photo grid: 3 px gaps, 4 px corners, three columns grouped by month (about seven on a computer). The month title is the biggest text.</p>
+<div class="row">
+  <div>
+    <div class="phone"><div class="scr">
+      <div class="bar"><span class="i-menu"></span><span class="wm"><span class="glyph" style="width:18px;height:18px"></span>keepdear</span><span style="width:20px"></span></div>
+      <div style="position:absolute;top:66px;left:0;right:0;padding:0 10px">
+        <div class="card"><p>47 new photos since 12 November. Take a few minutes to keep the best ones.</p><span class="btn">Start</span></div>
+        <p class="mt">November 2026</p><p class="ms">47 photos · Berlin</p>
+        <div class="g3" data-tiles="15" data-favs="1,5,9"></div>
+        <p class="mt" style="margin-top:14px">October 2026</p><p class="ms">128 photos · Lisbon, Berlin</p>
+        <div class="g3" data-tiles="9" data-favs="2" data-seed="3"></div>
+      </div>
+    </div></div>
+    <p class="cap"><b>Timeline.</b> The ritual invitation sits on top when there are new photos. Small flowers mark favorites.</p>
+  </div>
+  <div>
+    <div class="phone dark"><div class="scr">
+      <div class="bar"><span class="i-menu" style="color:#F5F4F1"></span><span class="wm"><span class="glyph" style="width:18px;height:18px"></span>keepdear</span><span style="width:20px"></span></div>
+      <div style="position:absolute;top:66px;left:0;right:0;padding:0 10px">
+        <div class="card"><p>Nothing new since last time. Take a look back at December 2011.</p><span class="btn">Look back</span></div>
+        <p class="mt">November 2026</p><p class="ms">47 photos · Berlin</p>
+        <div class="g3" data-tiles="15" data-favs="1,5,9"></div>
+        <p class="mt" style="margin-top:14px">October 2026</p><p class="ms">128 photos · Lisbon, Berlin</p>
+        <div class="g3" data-tiles="9" data-favs="2" data-seed="3"></div>
+      </div>
+    </div></div>
+    <p class="cap"><b>Dark mode.</b> Tile black background, the same orange, a lifted vermilion.</p>
+  </div>
+  <div>
+    <div class="phone"><div class="scr">
+      <div class="menu"><div class="wm" style="margin:0 0 18px 10px"><span class="glyph" style="width:20px;height:20px"></span>keepdear</div><div class="menu-items"></div></div>
+      <div class="pushed" style="transform:translateX(115px) scale(.82) rotate(-5deg)"><div class="bar"><span class="i-menu"></span><span class="wm">keepdear</span><span style="width:20px"></span></div>
+        <div style="position:absolute;top:66px;left:0;right:0;padding:0 10px"><p class="mt">November 2026</p><p class="ms">47 photos · Berlin</p><div class="g3" data-tiles="24" data-favs="1,5,9,14"></div></div></div>
+    </div></div>
+    <p class="cap"><b>Menu open: the tilted print.</b> The whole screen moves right, shrinks and tilts, like a photo pushed aside on a table. Menu items in Georgia, the current one in a soft orange pill.</p>
+  </div>
+</div>
+<div class="row">
+  <div>
+    <div class="desk">
+      <div class="side"><div class="wm" style="margin:2px 0 20px 8px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img"><title>Keepdear favorite glyph</title><defs>
+<filter id="kd-crisp" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.25" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="gr"/><feColorMatrix in="gr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 1.3" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter>
+<filter id="kd-soft" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.5"/></filter>
+</defs><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(0 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(45 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(90 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(135 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(180 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(225 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(270 12 12)" fill="#EE8A1A"/><ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(315 12 12)" fill="#EE8A1A"/><circle cx="12" cy="12" r="3.2" fill="#C8401E"/></svg>keepdear</div><div class="menu-items"></div></div>
+      <div class="main"><p class="mt">November 2026</p><p class="ms" style="font-size:12px">47 photos · Berlin</p><div class="g7" data-tiles="21" data-favs="1,5,9,16"></div>
+        <p class="mt" style="margin-top:18px">October 2026</p><p class="ms" style="font-size:12px">128 photos · Lisbon, Berlin</p><div class="g7" data-tiles="14" data-favs="3" data-seed="3"></div></div>
+    </div>
+    <p class="cap" style="max-width:700px"><b>On the computer: a sidebar.</b> You can keep scrolling the timeline while the menu is open. Closed, the timeline fills the window. The tilted print is only for the phone.</p>
+  </div>
+</div>
+
+<h2 id="interactions">Interactions</h2>
+<p class="note"><b>Motion: almost none.</b> The app is static and instant. The exceptions are the core gestures and the loader. With "reduce motion" on, these demos stop.</p>
+<div class="row">
+  <div>
+    <div class="phone"><div class="scr">
+      <div class="menu"><div class="wm" style="margin:0 0 18px 10px"><span class="glyph" style="width:20px;height:20px"></span>keepdear</div><div class="menu-items"></div></div>
+      <div class="pushed demo-tilt"><div class="bar"><span class="i-menu"></span><span class="wm">keepdear</span><span style="width:20px"></span></div>
+        <div style="position:absolute;top:66px;left:0;right:0;padding:0 10px"><p class="mt">November 2026</p><p class="ms">47 photos · Berlin</p><div class="g3" data-tiles="24" data-favs="1,5,9,14"></div></div></div>
+    </div></div>
+    <p class="cap"><b>Tilted print follows your finger.</b> Pulled from the left edge, like the iPhone app switcher sideways. Past about 40% it settles open; tap or drag back to close.</p>
+  </div>
+  <div>
+    <div class="phone"><div class="scr">
+      <div class="bar"><span class="i-x"></span><span class="sub" style="color:var(--sub)">Moments</span><span style="width:20px"></span></div><div class="prog"><i style="width:30%"></i></div>
+      <div style="position:absolute;top:64px;left:0;right:0;bottom:0;overflow:hidden"><div class="demo-snap" id="snapstack"></div></div>
+    </div></div>
+    <p class="cap"><b>Snap to the next page.</b> A quick flick (or one scroll) and the next page pops into place with a small overshoot. Pages stay still while you decide.</p>
+  </div>
+  <div>
+    <div style="width:300px;height:300px;border-radius:24px;background:var(--bg);display:grid;place-items:center" id="loader"></div>
+    <p class="cap"><b>The petal loader.</b> The only decorative motion: petals fill in one by one, then the heart turns vermilion, and it starts again.</p>
+  </div>
+</div>
+
+<h2 id="swipe">Swipe ritual <span class="wip">in progress</span></h2>
+<p class="note">How many photos at once? Eight working prototypes in <a href="swipe-prototypes.html">swipe-prototypes.html</a>. Current favorites: <b>moments packed into pages of up to six</b> (a mix of blocks of 6 and smart groups), with snap paging instead of a Next button, and a version with zoom.</p>
+<div class="row">
+  <div>
+    <div class="phone"><div class="scr">
+      <div class="bar"><span class="i-x"></span><span style="color:var(--sub);font-size:11px">2 of 6</span><span style="width:20px"></span></div><div class="prog"><i style="width:17%"></i></div>
+      <div style="position:absolute;top:66px;left:0;right:0;padding:0 12px">
+        <p class="mt" style="font-size:15px">Saturday 12 November</p><p class="ms">16:52 · Landwehrkanal · 4 photos within 3 minutes</p>
+        <div class="tiles" style="grid-template-columns:1fr 1fr" data-tiles="4" data-kept="1" data-seed="2" data-badges></div>
+        <p class="mt" style="font-size:15px;margin-top:12px">Sunday 13 November</p><p class="ms">09:05 · Grunewald</p>
+        <div class="tiles" style="grid-template-columns:1fr 1fr" data-tiles="1" data-seed="5" data-badges></div>
+      </div>
+      <div class="hint">↑ swipe up for the next</div>
+    </div></div>
+    <p class="cap"><b>7 · Moments of 6, snap down.</b> Whole moments are packed onto a page; a big moment continues on the next. Tap to keep, hold to see large, swipe up for the next page.</p>
+  </div>
+  <div>
+    <div class="phone"><div class="scr">
+      <div class="bar"><span class="i-x"></span><span style="color:var(--sub);font-size:11px">1 of 3</span><span><span class="i-zout"></span> <span class="i-zin"></span></span></div><div class="prog"><i style="width:0"></i></div>
+      <div class="toast">Up to 12 at a time</div>
+      <div style="position:absolute;top:66px;left:0;right:0;padding:0 12px">
+        <p class="mt" style="font-size:15px">Saturday 12 November</p><p class="ms">13:40 · Café Liebling · 4 photos within a minute</p>
+        <div class="tiles" style="grid-template-columns:repeat(3,1fr)" data-tiles="4" data-kept="2" data-seed="3"></div>
+        <p class="mt" style="font-size:15px;margin-top:10px">Saturday 12 November</p><p class="ms">16:52 · Landwehrkanal · 6 photos within 3 minutes</p>
+        <div class="tiles" style="grid-template-columns:repeat(3,1fr)" data-tiles="6" data-kept="0,4" data-seed="1"></div>
+      </div>
+      <div class="hint">↑ swipe up for the next</div>
+    </div></div>
+    <p class="cap"><b>8 · With zoom.</b> The magnifiers top right switch between one photo at a time, 4, 6 or 12. The photo you're on stays on screen.</p>
+  </div>
+  <div>
+    <div class="phone"><div class="scr">
+      <div style="padding:70px 20px 0">
+        <p class="mt" style="font-size:24px">Your last 3 weeks</p>
+        <p class="ms" style="display:flex;gap:5px;align-items:center;font-size:12px"><span class="glyph" style="width:14px;height:14px"></span>9 favorites kept · 47 photos looked at</p>
+        <div class="tiles" style="grid-template-columns:repeat(4,1fr);gap:3px;margin:14px 0 22px" data-tiles="9" data-seed="4"></div>
+        <span class="btn">Done</span>
+      </div>
+    </div></div>
+    <p class="cap"><b>The finish.</b> A calm summary of what you kept. The finish screen style (collage, prints on a table, bouquet) is still open.</p>
+  </div>
+</div>
+
+<h2 id="open">Still open</h2>
+<div class="open">
+  <div><b>Swipe ritual</b>Pick between prototypes 7 and 8 (or a mix), then the layout, buttons, swipe feel and finish screen.</div>
+  <div><b>Photo viewer</b>How a single photo looks full screen, and where the favorite flower sits.</div>
+  <div><b>Map</b>The style of the map. Postponed on purpose.</div>
+  <div><b>Type scale</b>Exact sizes and weights, settled during prototyping.</div>
+  <div><b>Logo, for real</b>Painted by hand or by an illustrator, then scanned. The wordmark gets outlined.</div>
+</div>
+<p class="note" style="margin-top:22px">All the decisions and how we got there: <a href="../design.md">design.md</a> and <a href="../logo.md">logo.md</a>. Option pages: <a href="typography-options.html">typography</a>, <a href="ui-options.html">grid and motion</a>, <a href="nav-icons-options.html">navigation and icons</a>, <a href="swipe-options.html">swipe screen options</a>.</p>
+</main>
+
+<script>
+// placeholder photos: soft painted scenes, so no real photos end up in the repo
+const SCENES = [
+  { sky: ['#9DB7CC', '#C9D6DE'], g: ['#B9A88A', '#8E7F63'], h: 58 },
+  { sky: ['#E9B98A', '#C97F5B'], g: ['#5C4A3F', '#3E342D'], h: 62, sun: '#F6D48A' },
+  { sky: ['#C9D9C0', '#9DB08A'], g: ['#5E7A5A', '#41573F'], h: 48, trees: true },
+  { sky: ['#8D9BA6', '#C8CDD0'], g: ['#B8B2A6', '#9A9488'], h: 80, subj: ['#E5C3A4', '#7C6A86'] },
+  { sky: ['#2E3A4F', '#6C6F86'], g: ['#E2A86B', '#B9784A'], h: 55, lights: true },
+  { sky: ['#D9E2E6', '#A9B9C2'], g: ['#7C8F78', '#56684F'], h: 45 },
+  { sky: ['#8EC3D9', '#CDE6EE'], g: ['#3F7FA0', '#E8D7B0'], h: 50, sun: '#FFF3C4' },
+  { sky: ['#C9A27E', '#A27F62'], g: ['#6B5040', '#4A372C'], h: 70, lamp: '#F7D9A0', subj: ['#E0B896', '#5E6E7A'] },
+];
+function scene(s, v) {
+  const p = [];
+  if (s.sun) p.push(`radial-gradient(circle at ${50 + v * 7}% ${24 + v * 2}%, ${s.sun} 0 7%, transparent 7.5%)`);
+  if (s.lamp) p.push(`radial-gradient(circle at ${24 + v * 4}% 30%, ${s.lamp} 0 5%, transparent 20%)`);
+  if (s.subj) { const x = 38 + v * 6; p.push(`radial-gradient(ellipse 13% 9% at ${x}% ${44 - v}%, ${s.subj[0]} 97%, transparent 100%)`, `radial-gradient(ellipse 27% 22% at ${x}% 88%, ${s.subj[1]} 97%, transparent 100%)`); }
+  if (s.trees) p.push(`radial-gradient(ellipse 16% 30% at ${18 + v * 9}% 46%, #4E6A4A 97%, transparent 100%)`, `radial-gradient(ellipse 12% 22% at ${70 - v * 5}% 50%, #5B7A56 97%, transparent 100%)`);
+  if (s.lights) p.push(...[0, 1, 2].map(k => `radial-gradient(circle at ${20 + k * 25 + v * 4}% 54%, #F6D48A 0 1.4%, transparent 2%)`));
+  const h = s.h + (v % 2 ? 2 : -2);
+  p.push(`linear-gradient(180deg, ${s.sky[0]}, ${s.sky[1]} ${h}%, ${s.g[0]} ${h + 0.5}%, ${s.g[1]})`);
+  return p.join(',');
+}
+const P8 = [0,1,2,3,4,5,6,7].map(i => `<ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(${i * 45} 12 12)"/>`).join('');
+const glyph = (filled) => filled ? `<svg viewBox="0 0 24 24" width="100%" height="100%"><g fill="#EE8A1A">${P8}</g><circle cx="12" cy="12" r="3.2" fill="#C8401E"/></svg>`
+  // outline: one silhouette (thick stroke covered by white petals) plus dividers, so overlapping petals show no crossing lines
+  : `<svg viewBox="0 0 24 24" width="100%" height="100%"><g fill="none" stroke="#61676A" stroke-width="2.6">${P8}</g><g fill="#fff">${P8}</g><g stroke="#61676A" stroke-width="1.3" fill="#fff">${[0,1,2,3,4,5,6,7].map(i => `<path d="M12 5v3.8" transform="rotate(${i * 45 + 22.5} 12 12)"/>`).join('')}<circle cx="12" cy="12" r="3.2"/></g></svg>`;
+const tiles = (el, n, seed, favs, kept, badges) => {
+  el.innerHTML = Array.from({ length: n }, (_, k) => {
+    const s = SCENES[(k * 3 + seed) % SCENES.length], fav = favs.includes(k), kp = kept.includes(k);
+    return `<i class="${fav ? 'fav' : ''}${kp ? ' kept' : ''}" style="background:${scene(s, (k + seed) % 4)};background-size:cover">${badges || kept.length || el.dataset.kept !== undefined ? `<span class="badge"><span style="width:14px;height:14px;display:block">${glyph(kp)}</span></span>` : ''}</i>`;
+  }).join('');
+};
+const nums = v => v ? v.split(',').map(Number) : [];
+document.querySelectorAll('[data-tiles]').forEach(el => tiles(el, +el.dataset.tiles, +(el.dataset.seed || 0), nums(el.dataset.favs), nums(el.dataset.kept), el.hasAttribute('data-badges')));
+document.querySelectorAll('.glyph').forEach(el => { el.style.display = 'inline-block'; el.innerHTML = glyph(true); });
+
+// hand-drawn icons (light wobble)
+const ICONS = {
+  menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+  timeline: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>',
+  'look back': '<path d="M9 3.5h8a3 3 0 0 1 3 3v10"/><rect x="4" y="7" width="12" height="14" rx="2.5"/>',
+  map: '<path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  albums: '<path d="M6 4h11a2 2 0 0 1 2 2v14H7.5A2.5 2.5 0 0 1 5 17.5V5a1 1 0 0 1 1-1z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H19"/>',
+  import: '<path d="M12 4v10M8 10.5l4 4 4-4M4.5 15v2.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V15"/>',
+  settings: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--bg)"/><circle cx="15" cy="12" r="2" fill="var(--bg)"/><circle cx="8" cy="17" r="2" fill="var(--bg)"/>',
+  close: '<path d="M7 7l10 10M17 7L7 17"/>',
+  undo: '<path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/>',
+  'see large': '<path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/>',
+  'zoom in': '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5M10.5 8v5"/>',
+  'zoom out': '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5"/>',
+};
+const icon = (d, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="vertical-align:middle"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble)">${d}</g></svg>`;
+document.getElementById("icon-set").innerHTML = Object.entries(ICONS).map(([n, d]) => `<div class="ic"><div class="box">${icon(d, 32)}</div>${n}</div>`).join('');
+const fill = (cls, d, size) => document.querySelectorAll(cls).forEach(el => el.innerHTML = icon(d, size));
+fill('.i-menu', ICONS.menu, 20); fill('.i-x', ICONS.close, 18); fill('.i-zin', ICONS['zoom in'], 19); fill('.i-zout', ICONS['zoom out'], 19);
+document.querySelectorAll('.menu-items').forEach(el => el.innerHTML = ['timeline', 'look back', 'map', 'albums', 'import', 'settings'].map((n, k) =>
+  `<div class="mi${k ? '' : ' on'}">${icon(ICONS[n], 20)}${n[0].toUpperCase() + n.slice(1)}</div>`).join(''));
+
+// snap paging demo: three pages stacked, each 528 px tall
+document.getElementById('snapstack').innerHTML = [['Saturday 12 November', '13:40 · Café Liebling', 4, 3], ['Saturday 12 November', '16:52 · Landwehrkanal', 6, 1], ['Sunday 13 November', '11:20 · Grunewald', 3, 2]].map(([d, l, n, seed]) =>
+  `<div style="height:528px;padding:4px 12px"><p class="mt" style="font-size:15px">${d}</p><p class="ms">${l} · ${n} photos</p><div class="tiles" style="grid-template-columns:1fr 1fr" data-n="${n}" data-s="${seed}"></div><p class="hint" style="position:static;margin-top:14px">↑ swipe up for the next</p></div>`).join('');
+document.querySelectorAll('#snapstack .tiles').forEach(el => tiles(el, +el.dataset.n, +el.dataset.s, [], [], true));
+
+// petal loader: outline silhouette, dividers, fills clipped to each petal's wedge
+document.getElementById('loader').innerHTML = `<svg viewBox="0 0 24 24" style="width:110px">${[0, 1, 2].map(layer => Array.from({ length: 8 }, (_, k) => {
+  const a = [' fill="none" stroke="#B4B2A9" stroke-width="1.4"', ' fill="#F5F4F1"', ` fill="#EE8A1A" fill-opacity="0" clip-path="url(#wedge)" style="animation:petal 1.6s ${k * 0.15}s infinite"`][layer];
+  return `<ellipse cx="12" cy="6.2" rx="2.4" ry="4.6" transform="rotate(${k * 45} 12 12)"${a}/>`;
+}).join('')).join('')}${Array.from({ length: 8 }, (_, k) => `<line x1="12" y1="5.0" x2="12" y2="12" transform="rotate(${k * 45 + 22.5} 12 12)" stroke="#B4B2A9" stroke-width="0.7"/>`).join('')}<circle cx="12" cy="12" r="3.6" fill="#F5F4F1"/><circle cx="12" cy="12" r="3.2" fill="#C8401E" fill-opacity="0" stroke="#B4B2A9" stroke-width="0.7" style="animation:heart 1.6s infinite"/></svg>`;
+</script>
+</body>
+</html>

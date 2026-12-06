@@ -2,6 +2,8 @@
 
 _Status: draft v2 (2026-12-05). Open topics are marked ❓._
 
+**Overview with example screens:** [design/summary.html](design/summary.html)
+
 ## Feel
 - **Warm but clean.** Warm oranges, yellows and a clean red, held together by white and gray-black.
 - Sleek and simple, with nothing complex. The photos are the main content, and the interface stays quiet around them.
@@ -247,7 +249,11 @@ More ideas (not drawn yet):
 - Try it: [design/nav-icons-options.html](design/nav-icons-options.html) (drag the phone).
 
 ## Swipe ritual screen ❓ (in progress)
-**First question: how many photos at once?** Six working prototypes in [design/swipe-prototypes.html](design/swipe-prototypes.html): one at a time, blocks of 6, smart groups + Next, smart groups as a vertical scroll (TikTok-like), scroll and tap (a feed where scrolling past means pass), and big photo + filmstrip. "Smart groups" are photos taken within a few minutes of each other (one moment). The goal: see each photo properly and decide easily, without endless swiping.
+**First question: how many photos at once?** Eight working prototypes in [design/swipe-prototypes.html](design/swipe-prototypes.html): one at a time, blocks of 6, smart groups + Next, smart groups as a vertical scroll (TikTok-like), scroll and tap (a feed where scrolling past means pass), and big photo + filmstrip. **Current favorites (2026-12-06): blocks of 6 combined with smart groups**, without a Next button:
+- **7 · Moments of 6, snap down:** whole moments are packed onto pages of up to six photos; a big moment continues on the next page. A quick flick up (or one scroll) and the next page pops into place with a small overshoot. The page stays still while you decide, and moving on is fast.
+- **8 · Same, with zoom:** zoom buttons top right switch between one photo, up to 4, 6 or 12 per page. The photo you're on stays on screen.
+
+"Smart groups" are photos taken within a few minutes of each other (one moment). The goal: see each photo properly and decide easily, without endless swiping.
 
 Options in [design/swipe-options.html](design/swipe-options.html): the layout (full photo / print on the table / calm card), the buttons (round icons / words / just swiping), how a swipe looks while dragging (stamp / blooming flower / quiet tilt), and the finish screen (collage / prints on the table / bouquet).
 
